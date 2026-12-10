@@ -103,15 +103,13 @@ Switch the entire mod's feel in one click from the Settings screen (no config ed
 - [**JEI (Just Enough Items)**](https://modrinth.com/mod/jei) — Displays custom recipe categories for the **Pech Stove**, **Pech Niche Drying**, **Samovar Brewing**, and **Winter Ice Fishing** catch tables.
 - [**Mod Menu**](https://modrinth.com/mod/modmenu) *(Fabric)* — Adds a direct button to open the Christmas Survival Settings & Playstyle Preset screen (also accessible via keybind on both loaders).
 
-### Shaders — Complementary Unbound (and Iris / Oculus)
-For the best winter lighting and atmosphere, pair the mod with:
-- **Shader Loader:** [**Iris Shaders**](https://modrinth.com/mod/iris) *(Fabric)* or **Oculus** *(NeoForge)*
-- **Recommended Shader Pack:** **Complementary Shaders - Unbound** *(also supports **Complementary Reimagined** and **Rethinking Voxels**)*
+### Shaders — Built for Complementary Unbound
+Christmas Survival was **built specifically for Complementary Shaders - Unbound** via [**Iris Shaders**](https://modrinth.com/mod/iris) *(Fabric)* or **Oculus** *(NeoForge)*. Other shader packs will still work, though their lighting, sky blending, and festive glow will look worse than **Complementary Unbound**.
 
 **Zero manual patching required:**
-- Christmas Survival automatically registers its **Wall Christmas Lights**, **Draped Garland Nodes**, and **lit Festive Fir Trees** (across all 8 glow colors and dim/full brightness states) into Complementary's colored-candle voxel lighting IDs in memory as Iris loads the shader pack — your shader zip is never modified on disk.
-- On first launch with a supported pack, if colored lighting is off and you haven't overridden those shader options, the mod enables `COLORED_LIGHTING` and `COLORED_CANDLE_LIGHT` automatically (you can toggle **Shader Coloured Lights** off anytime in the mod or shader settings).
-- Sky rendering adapts cleanly when a shader pack is active so Complementary Unbound keeps its own atmospheric sky, clouds, and storm lighting while **Santa's Flying Sleigh** remains visible overhead.
+- Christmas Survival automatically registers its **Wall Christmas Lights**, **Draped Garland Nodes**, and **lit Festive Fir Trees** (across all 8 glow colors and dim/full brightness states) into Complementary's colored-candle voxel lighting IDs in memory as Iris loads the pack — your shader zip is never modified on disk.
+- On first launch with Complementary Unbound (or another Complementary-family pack such as Complementary Reimagined / Rethinking Voxels), if colored lighting is off and you haven't overridden those shader options, the mod enables `COLORED_LIGHTING` and `COLORED_CANDLE_LIGHT` automatically (you can toggle **Shader Coloured Lights** off anytime in the mod or shader settings).
+- Sky rendering adapts cleanly when a shader pack is active so **Complementary Unbound** keeps its own atmospheric sky, clouds, and storm lighting while **Santa's Flying Sleigh** remains visible overhead.
 
 ---
 
