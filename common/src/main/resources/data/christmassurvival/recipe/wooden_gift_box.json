@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PBP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "christmassurvival:paper_gift_box"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:wooden_gift_box",
+    "count": 1
+  }
+}

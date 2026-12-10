@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "christmassurvival:block/banya_bench"
+    },
+    "facing=east": {
+      "model": "christmassurvival:block/banya_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "christmassurvival:block/banya_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "christmassurvival:block/banya_bench",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "christmassurvival:pech",
+  "category": "food",
+  "ingredient": {
+    "item": "christmassurvival:bliny_batter"
+  },
+  "result": {
+    "id": "christmassurvival:bliny"
+  },
+  "experience": 0.3,
+  "cookingtime": 200
+}

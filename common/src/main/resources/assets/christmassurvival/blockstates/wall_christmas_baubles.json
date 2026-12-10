@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,hanging=false": { "model": "christmassurvival:block/wall_christmas_baubles" },
+    "facing=east,hanging=false": { "model": "christmassurvival:block/wall_christmas_baubles", "y": 90 },
+    "facing=south,hanging=false": { "model": "christmassurvival:block/wall_christmas_baubles", "y": 180 },
+    "facing=west,hanging=false": { "model": "christmassurvival:block/wall_christmas_baubles", "y": 270 },
+    "facing=north,hanging=true": { "model": "christmassurvival:block/wall_christmas_baubles" },
+    "facing=east,hanging=true": { "model": "christmassurvival:block/wall_christmas_baubles", "y": 90 },
+    "facing=south,hanging=true": { "model": "christmassurvival:block/wall_christmas_baubles", "y": 180 },
+    "facing=west,hanging=true": { "model": "christmassurvival:block/wall_christmas_baubles", "y": 270 }
+  }
+}

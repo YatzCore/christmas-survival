@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "christmassurvival:item/ice_fishing_tent",
+    "layer1": "christmassurvival:item/ice_fishing_tent_overlay"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "christmassurvival:vehicle_upgrade_shapeless",
+  "category": "transportation",
+  "ingredients": [
+    {
+      "item": "christmassurvival:sleigh"
+    },
+    {
+      "item": "minecraft:chest"
+    }
+  ],
+  "result": {
+    "id": "christmassurvival:chest_sleigh",
+    "count": 1
+  }
+}

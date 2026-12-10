@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "christmassurvival:block/pitka_top",
+    "crust": "christmassurvival:block/pitka_crust",
+    "crumb": "christmassurvival:block/pitka_crumb",
+    "particle": "christmassurvival:block/pitka_top"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crust"
+        },
+        "south": {
+          "texture": "#crust"
+        },
+        "east": {
+          "texture": "#crust"
+        },
+        "west": {
+          "texture": "#crumb"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#crust",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        5,
+        5
+      ],
+      "to": [
+        13,
+        6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crust"
+        },
+        "south": {
+          "texture": "#crust"
+        },
+        "east": {
+          "texture": "#crust"
+        },
+        "west": {
+          "texture": "#crumb"
+        },
+        "up": {
+          "texture": "#top"
+        }
+      }
+    }
+  ]
+}

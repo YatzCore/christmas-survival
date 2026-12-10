@@ -1,0 +1,12 @@
+{
+  "type": "christmassurvival:pech",
+  "category": "food",
+  "ingredient": {
+    "item": "christmassurvival:raw_pirozhki"
+  },
+  "result": {
+    "id": "christmassurvival:pirozhki"
+  },
+  "experience": 0.3,
+  "cookingtime": 300
+}

@@ -1,0 +1,75 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "christmassurvival:block/placed_cozonac_top",
+    "crust": "christmassurvival:block/placed_cozonac_crust",
+    "crumb": "christmassurvival:block/placed_cozonac_crumb",
+    "particle": "christmassurvival:block/placed_cozonac_top"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        0,
+        4
+      ],
+      "to": [
+        14,
+        5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crust"
+        },
+        "south": {
+          "texture": "#crust"
+        },
+        "east": {
+          "texture": "#crust"
+        },
+        "west": {
+          "texture": "#crumb"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#crust"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        5,
+        5
+      ],
+      "to": [
+        13.2,
+        6.2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crust"
+        },
+        "south": {
+          "texture": "#crust"
+        },
+        "east": {
+          "texture": "#crust"
+        },
+        "west": {
+          "texture": "#crumb"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#crust"
+        }
+      }
+    }
+  ]
+}

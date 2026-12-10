@@ -1,0 +1,58 @@
+{
+  "ambient.winter_breeze": {
+    "subtitle": "subtitles.christmassurvival.ambient.winter_breeze",
+    "sounds": [
+      {
+        "name": "christmassurvival:ambient/winter_breeze_loop",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.blizzard_howl": {
+    "subtitle": "subtitles.christmassurvival.ambient.blizzard_howl",
+    "sounds": [
+      {
+        "name": "christmassurvival:ambient/blizzard_howl_loop",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.blizzard_indoor": {
+    "subtitle": "subtitles.christmassurvival.ambient.blizzard_indoor",
+    "sounds": [
+      {
+        "name": "christmassurvival:ambient/blizzard_indoor_loop",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.blizzard_gust": {
+    "subtitle": "subtitles.christmassurvival.ambient.blizzard_gust",
+    "sounds": [
+      "christmassurvival:ambient/blizzard_gust_1",
+      "christmassurvival:ambient/blizzard_gust_2",
+      "christmassurvival:ambient/blizzard_gust_3"
+    ]
+  },
+  "ambient.winter_calm_chime": {
+    "subtitle": "subtitles.christmassurvival.ambient.winter_calm_chime",
+    "sounds": [
+      "christmassurvival:ambient/winter_calm_chime_1",
+      "christmassurvival:ambient/winter_calm_chime_2"
+    ]
+  },
+  "ambient.sleigh_bells": {
+    "subtitle": "subtitles.christmassurvival.ambient.sleigh_bells",
+    "sounds": [
+      "christmassurvival:ambient/sleigh_bells_1",
+      "christmassurvival:ambient/sleigh_bells_2",
+      "christmassurvival:ambient/sleigh_bells_3"
+    ]
+  },
+  "ambient.santa_ho_ho_ho": {
+    "subtitle": "subtitles.christmassurvival.ambient.santa_ho_ho_ho",
+    "sounds": [
+      "christmassurvival:ambient/santa_ho_ho_ho_1"
+    ]
+  }
+}

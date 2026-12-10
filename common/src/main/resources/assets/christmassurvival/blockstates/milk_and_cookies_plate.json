@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,eaten=false": {
+      "model": "christmassurvival:block/milk_and_cookies_plate",
+      "y": 0
+    },
+    "facing=north,eaten=true": {
+      "model": "christmassurvival:block/milk_and_cookies_plate_eaten",
+      "y": 0
+    },
+    "facing=east,eaten=false": {
+      "model": "christmassurvival:block/milk_and_cookies_plate",
+      "y": 90
+    },
+    "facing=east,eaten=true": {
+      "model": "christmassurvival:block/milk_and_cookies_plate_eaten",
+      "y": 90
+    },
+    "facing=south,eaten=false": {
+      "model": "christmassurvival:block/milk_and_cookies_plate",
+      "y": 180
+    },
+    "facing=south,eaten=true": {
+      "model": "christmassurvival:block/milk_and_cookies_plate_eaten",
+      "y": 180
+    },
+    "facing=west,eaten=false": {
+      "model": "christmassurvival:block/milk_and_cookies_plate",
+      "y": 270
+    },
+    "facing=west,eaten=true": {
+      "model": "christmassurvival:block/milk_and_cookies_plate_eaten",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "christmassurvival:block/paper_gift_box",
+  "overrides": [
+    {
+      "predicate": {
+        "christmassurvival:wrap": 1.0
+      },
+      "model": "christmassurvival:block/wrapped_gift_red"
+    },
+    {
+      "predicate": {
+        "christmassurvival:wrap": 2.0
+      },
+      "model": "christmassurvival:block/wrapped_gift_green"
+    },
+    {
+      "predicate": {
+        "christmassurvival:wrap": 3.0
+      },
+      "model": "christmassurvival:block/wrapped_gift_blue"
+    },
+    {
+      "predicate": {
+        "christmassurvival:wrap": 4.0
+      },
+      "model": "christmassurvival:block/wrapped_gift_gold"
+    }
+  ]
+}

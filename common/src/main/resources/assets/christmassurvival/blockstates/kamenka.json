@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,lit=false,steaming=false": {
+      "model": "christmassurvival:block/kamenka"
+    },
+    "facing=north,lit=false,steaming=true": {
+      "model": "christmassurvival:block/kamenka_steaming"
+    },
+    "facing=north,lit=true,steaming=false": {
+      "model": "christmassurvival:block/kamenka_lit"
+    },
+    "facing=north,lit=true,steaming=true": {
+      "model": "christmassurvival:block/kamenka_lit_steaming"
+    },
+    "facing=east,lit=false,steaming=false": {
+      "model": "christmassurvival:block/kamenka",
+      "y": 90
+    },
+    "facing=east,lit=false,steaming=true": {
+      "model": "christmassurvival:block/kamenka_steaming",
+      "y": 90
+    },
+    "facing=east,lit=true,steaming=false": {
+      "model": "christmassurvival:block/kamenka_lit",
+      "y": 90
+    },
+    "facing=east,lit=true,steaming=true": {
+      "model": "christmassurvival:block/kamenka_lit_steaming",
+      "y": 90
+    },
+    "facing=south,lit=false,steaming=false": {
+      "model": "christmassurvival:block/kamenka",
+      "y": 180
+    },
+    "facing=south,lit=false,steaming=true": {
+      "model": "christmassurvival:block/kamenka_steaming",
+      "y": 180
+    },
+    "facing=south,lit=true,steaming=false": {
+      "model": "christmassurvival:block/kamenka_lit",
+      "y": 180
+    },
+    "facing=south,lit=true,steaming=true": {
+      "model": "christmassurvival:block/kamenka_lit_steaming",
+      "y": 180
+    },
+    "facing=west,lit=false,steaming=false": {
+      "model": "christmassurvival:block/kamenka",
+      "y": 270
+    },
+    "facing=west,lit=false,steaming=true": {
+      "model": "christmassurvival:block/kamenka_steaming",
+      "y": 270
+    },
+    "facing=west,lit=true,steaming=false": {
+      "model": "christmassurvival:block/kamenka_lit",
+      "y": 270
+    },
+    "facing=west,lit=true,steaming=true": {
+      "model": "christmassurvival:block/kamenka_lit_steaming",
+      "y": 270
+    }
+  }
+}

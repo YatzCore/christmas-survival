@@ -1,0 +1,12 @@
+{
+  "type": "christmassurvival:pech",
+  "category": "food",
+  "ingredient": {
+    "item": "christmassurvival:raw_uzvar"
+  },
+  "result": {
+    "id": "christmassurvival:uzvar"
+  },
+  "experience": 0.3,
+  "cookingtime": 400
+}

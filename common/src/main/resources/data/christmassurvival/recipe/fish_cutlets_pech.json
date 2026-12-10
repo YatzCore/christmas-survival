@@ -1,0 +1,12 @@
+{
+  "type": "christmassurvival:pech",
+  "category": "food",
+  "ingredient": {
+    "item": "christmassurvival:raw_fish_cutlets"
+  },
+  "result": {
+    "id": "christmassurvival:fish_cutlets"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

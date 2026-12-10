@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "christmassurvival:festive_sapling"
+    }
+  ],
+  "result": {
+    "id": "christmassurvival:sweater_stencil_christmas_tree",
+    "count": 1
+  }
+}

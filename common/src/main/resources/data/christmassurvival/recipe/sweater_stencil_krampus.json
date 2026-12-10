@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "christmassurvival:cursed_coal"
+    }
+  ],
+  "result": {
+    "id": "christmassurvival:sweater_stencil_krampus",
+    "count": 1
+  }
+}

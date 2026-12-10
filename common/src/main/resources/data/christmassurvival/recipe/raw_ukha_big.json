@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "christmassurvival:clay_pot"
+    },
+    {
+      "item": "christmassurvival:clay_pot"
+    },
+    {
+      "tag": "christmassurvival:big_winter_fish"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:carrot"
+    }
+  ],
+  "result": {
+    "id": "christmassurvival:raw_ukha",
+    "count": 2
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "GIY",
+    "   "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "I": {
+      "item": "minecraft:ice"
+    },
+    "Y": {
+      "item": "minecraft:sweet_berries"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:festive_ornaments",
+    "count": 1
+  }
+}

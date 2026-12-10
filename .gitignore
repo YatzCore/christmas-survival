@@ -1,0 +1,40 @@
+# Gradle and Build Outputs
+.gradle/
+**/.gradle/
+build/
+**/build/
+out/
+bin/
+
+# IDE and Editor Files
+.idea/
+*.ipr
+*.iws
+*.iml
+.vscode/
+.settings/
+.project/
+.classpath/
+
+# Minecraft Run & Log Directories
+run/
+runs/
+**/runs/
+logs/
+**/logs/
+crash-reports/
+*.log
+
+# Internal Dev & Tooling Files
+.superpowers/
+docs/
+tools/
+
+# OS & Python Caches
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+*.bak
+*.tmp

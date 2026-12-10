@@ -1,0 +1,12 @@
+{
+  "type": "christmassurvival:pech",
+  "category": "food",
+  "ingredient": {
+    "item": "christmassurvival:raw_borscht"
+  },
+  "result": {
+    "id": "christmassurvival:borscht"
+  },
+  "experience": 0.4,
+  "cookingtime": 600
+}

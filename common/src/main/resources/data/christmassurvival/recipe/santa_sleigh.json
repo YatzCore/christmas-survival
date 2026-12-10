@@ -1,0 +1,30 @@
+{
+  "type": "christmassurvival:vehicle_upgrade_shaped",
+  "category": "transportation",
+  "pattern": [
+    "LNL",
+    "BCB",
+    "GGG"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "B": {
+      "item": "christmassurvival:sled_bells"
+    },
+    "C": {
+      "item": "christmassurvival:chest_sleigh"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:santa_sleigh",
+    "count": 1
+  }
+}

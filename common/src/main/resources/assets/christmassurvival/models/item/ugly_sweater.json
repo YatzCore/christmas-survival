@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "christmassurvival:item/ugly_sweater",
+    "layer1": "christmassurvival:item/ugly_sweater_overlay"
+  }
+}

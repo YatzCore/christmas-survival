@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,wrap=none": {
+      "model": "christmassurvival:block/reinforced_gift_box"
+    },
+    "facing=north,wrap=red": {
+      "model": "christmassurvival:block/wrapped_gift_red"
+    },
+    "facing=north,wrap=green": {
+      "model": "christmassurvival:block/wrapped_gift_green"
+    },
+    "facing=north,wrap=blue": {
+      "model": "christmassurvival:block/wrapped_gift_blue"
+    },
+    "facing=north,wrap=gold": {
+      "model": "christmassurvival:block/wrapped_gift_gold"
+    },
+    "facing=east,wrap=none": {
+      "model": "christmassurvival:block/reinforced_gift_box",
+      "y": 90
+    },
+    "facing=east,wrap=red": {
+      "model": "christmassurvival:block/wrapped_gift_red",
+      "y": 90
+    },
+    "facing=east,wrap=green": {
+      "model": "christmassurvival:block/wrapped_gift_green",
+      "y": 90
+    },
+    "facing=east,wrap=blue": {
+      "model": "christmassurvival:block/wrapped_gift_blue",
+      "y": 90
+    },
+    "facing=east,wrap=gold": {
+      "model": "christmassurvival:block/wrapped_gift_gold",
+      "y": 90
+    },
+    "facing=south,wrap=none": {
+      "model": "christmassurvival:block/reinforced_gift_box",
+      "y": 180
+    },
+    "facing=south,wrap=red": {
+      "model": "christmassurvival:block/wrapped_gift_red",
+      "y": 180
+    },
+    "facing=south,wrap=green": {
+      "model": "christmassurvival:block/wrapped_gift_green",
+      "y": 180
+    },
+    "facing=south,wrap=blue": {
+      "model": "christmassurvival:block/wrapped_gift_blue",
+      "y": 180
+    },
+    "facing=south,wrap=gold": {
+      "model": "christmassurvival:block/wrapped_gift_gold",
+      "y": 180
+    },
+    "facing=west,wrap=none": {
+      "model": "christmassurvival:block/reinforced_gift_box",
+      "y": 270
+    },
+    "facing=west,wrap=red": {
+      "model": "christmassurvival:block/wrapped_gift_red",
+      "y": 270
+    },
+    "facing=west,wrap=green": {
+      "model": "christmassurvival:block/wrapped_gift_green",
+      "y": 270
+    },
+    "facing=west,wrap=blue": {
+      "model": "christmassurvival:block/wrapped_gift_blue",
+      "y": 270
+    },
+    "facing=west,wrap=gold": {
+      "model": "christmassurvival:block/wrapped_gift_gold",
+      "y": 270
+    }
+  }
+}

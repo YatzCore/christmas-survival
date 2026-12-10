@@ -1,0 +1,144 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "south": "single"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_single"
+      }
+    },
+    {
+      "when": {
+        "south": "left"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_left"
+      }
+    },
+    {
+      "when": {
+        "south": "right"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_right"
+      }
+    },
+    {
+      "when": {
+        "south": "both"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_both"
+      }
+    },
+    {
+      "when": {
+        "west": "single"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_single",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "left"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "right"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "both"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_both",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "north": "single"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_single",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "left"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "right"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "both"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_both",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "east": "single"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_single",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "left"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "right"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "east": "both"
+      },
+      "apply": {
+        "model": "christmassurvival:block/wall_christmas_tinsel_both",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "canvas": "christmassurvival:block/ice_tent_canvas",
+    "trim": "christmassurvival:block/ice_tent_trim",
+    "pole": "christmassurvival:block/ice_tent_pole",
+    "win": "christmassurvival:block/ice_tent_window",
+    "particle": "christmassurvival:block/ice_tent_canvas"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3.2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#canvas",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#canvas",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#canvas",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#canvas",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#canvas",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#canvas",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3.2,
+        0
+      ],
+      "to": [
+        16,
+        4.0,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#trim"
+        },
+        "south": {
+          "texture": "#trim"
+        },
+        "east": {
+          "texture": "#trim"
+        },
+        "west": {
+          "texture": "#trim"
+        },
+        "up": {
+          "texture": "#trim"
+        },
+        "down": {
+          "texture": "#trim"
+        }
+      }
+    }
+  ]
+}

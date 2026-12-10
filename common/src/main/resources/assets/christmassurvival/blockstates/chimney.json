@@ -1,0 +1,324 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "through": "false",
+        "pipe": "false",
+        "top": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_core"
+      }
+    },
+    {
+      "when": {
+        "through": "false",
+        "pipe": "false",
+        "top": "true"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_core_top"
+      }
+    },
+    {
+      "when": {
+        "through": "false",
+        "pipe": "true",
+        "top": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe"
+      }
+    },
+    {
+      "when": {
+        "through": "false",
+        "pipe": "true",
+        "top": "true"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe_top"
+      }
+    },
+    {
+      "when": {
+        "through": "true",
+        "pipe": "false",
+        "top": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_through"
+      }
+    },
+    {
+      "when": {
+        "through": "true",
+        "pipe": "false",
+        "top": "true"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_through_top"
+      }
+    },
+    {
+      "when": {
+        "through": "true",
+        "pipe": "true"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe_through"
+      }
+    },
+    {
+      "when": {
+        "through": "false",
+        "base": "ground",
+        "pipe": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_base_ground"
+      }
+    },
+    {
+      "when": {
+        "through": "false",
+        "base": "pech"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_base_pech"
+      }
+    },
+    {
+      "when": {
+        "through": "false",
+        "base": "kamenka"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_base_kamenka"
+      }
+    },
+    {
+      "when": {
+        "north": "chimney",
+        "pipe": "false",
+        "top": "false",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_arm"
+      }
+    },
+    {
+      "when": {
+        "north": "chimney",
+        "pipe": "false",
+        "top": "true",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_arm_top"
+      }
+    },
+    {
+      "when": {
+        "north": "chimney",
+        "pipe": "true",
+        "top": "false",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe_arm"
+      }
+    },
+    {
+      "when": {
+        "north": "chimney",
+        "pipe": "true",
+        "top": "true",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe_arm_top"
+      }
+    },
+    {
+      "when": {
+        "north": "stove"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_stub"
+      }
+    },
+    {
+      "when": {
+        "east": "chimney",
+        "pipe": "false",
+        "top": "false",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "chimney",
+        "pipe": "false",
+        "top": "true",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_arm_top",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "chimney",
+        "pipe": "true",
+        "top": "false",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "chimney",
+        "pipe": "true",
+        "top": "true",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe_arm_top",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "stove"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_stub",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "chimney",
+        "pipe": "false",
+        "top": "false",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "chimney",
+        "pipe": "false",
+        "top": "true",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_arm_top",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "chimney",
+        "pipe": "true",
+        "top": "false",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "chimney",
+        "pipe": "true",
+        "top": "true",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe_arm_top",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "stove"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_stub",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "chimney",
+        "pipe": "false",
+        "top": "false",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "chimney",
+        "pipe": "false",
+        "top": "true",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_arm_top",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "chimney",
+        "pipe": "true",
+        "top": "false",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "chimney",
+        "pipe": "true",
+        "top": "true",
+        "through": "false"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_pipe_arm_top",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "stove"
+      },
+      "apply": {
+        "model": "christmassurvival:block/chimney_stub",
+        "y": 270
+      }
+    }
+  ]
+}

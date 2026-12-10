@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,servings=0": {
+      "model": "christmassurvival:block/placed_empty_bowl"
+    },
+    "facing=east,servings=0": {
+      "model": "christmassurvival:block/placed_empty_bowl",
+      "y": 90
+    },
+    "facing=south,servings=0": {
+      "model": "christmassurvival:block/placed_empty_bowl",
+      "y": 180
+    },
+    "facing=west,servings=0": {
+      "model": "christmassurvival:block/placed_empty_bowl",
+      "y": 270
+    },
+    "facing=north,servings=1": {
+      "model": "christmassurvival:block/placed_jellied_fish_1"
+    },
+    "facing=east,servings=1": {
+      "model": "christmassurvival:block/placed_jellied_fish_1",
+      "y": 90
+    },
+    "facing=south,servings=1": {
+      "model": "christmassurvival:block/placed_jellied_fish_1",
+      "y": 180
+    },
+    "facing=west,servings=1": {
+      "model": "christmassurvival:block/placed_jellied_fish_1",
+      "y": 270
+    },
+    "facing=north,servings=2": {
+      "model": "christmassurvival:block/placed_jellied_fish_2"
+    },
+    "facing=east,servings=2": {
+      "model": "christmassurvival:block/placed_jellied_fish_2",
+      "y": 90
+    },
+    "facing=south,servings=2": {
+      "model": "christmassurvival:block/placed_jellied_fish_2",
+      "y": 180
+    },
+    "facing=west,servings=2": {
+      "model": "christmassurvival:block/placed_jellied_fish_2",
+      "y": 270
+    },
+    "facing=north,servings=3": {
+      "model": "christmassurvival:block/placed_jellied_fish_3"
+    },
+    "facing=east,servings=3": {
+      "model": "christmassurvival:block/placed_jellied_fish_3",
+      "y": 90
+    },
+    "facing=south,servings=3": {
+      "model": "christmassurvival:block/placed_jellied_fish_3",
+      "y": 180
+    },
+    "facing=west,servings=3": {
+      "model": "christmassurvival:block/placed_jellied_fish_3",
+      "y": 270
+    }
+  }
+}

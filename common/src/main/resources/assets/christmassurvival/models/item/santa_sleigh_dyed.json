@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "christmassurvival:item/santa_sleigh_body",
+    "layer1": "christmassurvival:item/santa_sleigh_frame"
+  }
+}

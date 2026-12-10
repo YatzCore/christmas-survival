@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "christmassurvival:item/cat_knit_sweater",
+    "layer1": "christmassurvival:item/cat_knit_sweater_overlay"
+  }
+}

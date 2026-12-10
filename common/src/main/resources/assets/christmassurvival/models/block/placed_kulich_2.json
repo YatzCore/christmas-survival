@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "crust": "christmassurvival:block/placed_kulich_crust",
+    "glaze": "christmassurvival:block/placed_kulich_glaze",
+    "crumb": "christmassurvival:block/placed_kulich_crumb",
+    "particle": "christmassurvival:block/placed_kulich_glaze"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        8.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crust"
+        },
+        "south": {
+          "texture": "#crust"
+        },
+        "east": {
+          "texture": "#crust"
+        },
+        "west": {
+          "texture": "#crumb"
+        },
+        "up": {
+          "texture": "#glaze"
+        },
+        "down": {
+          "texture": "#crust"
+        }
+      }
+    },
+    {
+      "from": [
+        6.7,
+        8.5,
+        3.7
+      ],
+      "to": [
+        12.3,
+        10.5,
+        12.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glaze"
+        },
+        "south": {
+          "texture": "#glaze"
+        },
+        "east": {
+          "texture": "#glaze"
+        },
+        "west": {
+          "texture": "#crumb"
+        },
+        "up": {
+          "texture": "#glaze"
+        },
+        "down": {
+          "texture": "#crust"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        10.5,
+        5
+      ],
+      "to": [
+        11,
+        11.2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glaze"
+        },
+        "south": {
+          "texture": "#glaze"
+        },
+        "east": {
+          "texture": "#glaze"
+        },
+        "west": {
+          "texture": "#crumb"
+        },
+        "up": {
+          "texture": "#glaze"
+        },
+        "down": {
+          "texture": "#glaze"
+        }
+      }
+    }
+  ]
+}

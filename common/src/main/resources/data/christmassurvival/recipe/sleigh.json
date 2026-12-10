@@ -1,0 +1,27 @@
+{
+  "type": "christmassurvival:vehicle_upgrade_shaped",
+  "category": "transportation",
+  "pattern": [
+    "G G",
+    "PSP",
+    "III"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "christmassurvival:sled"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:sleigh",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LGL",
+    "LSL",
+    "B B"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lead"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "S": {
+      "item": "christmassurvival:sleigh"
+    },
+    "B": {
+      "item": "minecraft:blue_wool"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:troika_sleigh",
+    "count": 1
+  }
+}

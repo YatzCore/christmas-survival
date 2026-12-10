@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "christmassurvival:chestnut"
+  },
+  "result": {
+    "id": "christmassurvival:roasted_chestnuts"
+  }
+}

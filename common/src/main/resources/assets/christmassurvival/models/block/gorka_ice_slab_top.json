@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "christmassurvival:block/gorka_ice",
+    "top": "christmassurvival:block/gorka_ice",
+    "side": "christmassurvival:block/gorka_ice"
+  }
+}

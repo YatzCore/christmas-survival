@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "christmassurvival:clay_pot"
+    },
+    {
+      "item": "christmassurvival:dried_fruit"
+    },
+    {
+      "item": "christmassurvival:dried_fruit"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    }
+  ],
+  "result": {
+    "id": "christmassurvival:raw_uzvar",
+    "count": 1
+  }
+}

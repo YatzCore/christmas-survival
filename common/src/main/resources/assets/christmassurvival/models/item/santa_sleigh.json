@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "christmassurvival:item/santa_sleigh"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "christmassurvival:dyed": 1
+      },
+      "model": "christmassurvival:item/santa_sleigh_dyed"
+    }
+  ]
+}

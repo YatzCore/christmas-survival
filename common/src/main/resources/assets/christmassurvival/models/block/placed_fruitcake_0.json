@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "crust": "christmassurvival:block/placed_fruitcake_crust",
+    "crumb": "christmassurvival:block/placed_fruitcake_crumb",
+    "particle": "christmassurvival:block/placed_fruitcake_crust"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        4.2
+      ],
+      "to": [
+        14,
+        5.5,
+        11.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crust"
+        },
+        "south": {
+          "texture": "#crust"
+        },
+        "east": {
+          "texture": "#crust"
+        },
+        "west": {
+          "texture": "#crust"
+        },
+        "up": {
+          "texture": "#crust"
+        },
+        "down": {
+          "texture": "#crust"
+        }
+      }
+    }
+  ]
+}

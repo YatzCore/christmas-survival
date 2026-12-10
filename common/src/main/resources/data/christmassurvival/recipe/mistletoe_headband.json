@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "VbV",
+    "g g"
+  ],
+  "key": {
+    "V": {
+      "item": "minecraft:vine"
+    },
+    "b": {
+      "item": "minecraft:sweet_berries"
+    },
+    "g": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:mistletoe_headband",
+    "count": 1
+  }
+}

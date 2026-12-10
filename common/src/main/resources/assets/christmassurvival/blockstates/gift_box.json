@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=0": { "model": "christmassurvival:block/gift_box_red" },
+    "variant=1": { "model": "christmassurvival:block/gift_box_green" },
+    "variant=2": { "model": "christmassurvival:block/gift_box_blue" }
+  }
+}

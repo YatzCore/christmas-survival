@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "GBS",
+    "   "
+  ],
+  "key": {
+    "R": { "item": "minecraft:red_dye" },
+    "G": { "item": "minecraft:gold_nugget" },
+    "B": { "item": "minecraft:book" },
+    "S": { "item": "minecraft:spruce_sapling" }
+  },
+  "result": {
+    "id": "christmassurvival:santas_ledger",
+    "count": 1
+  }
+}

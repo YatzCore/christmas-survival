@@ -1,0 +1,105 @@
+{
+  "textures": {
+    "plate": "christmassurvival:block/milk_plate",
+    "cookie": "christmassurvival:block/plate_cookie",
+    "particle": "christmassurvival:block/milk_plate"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#plate"
+        },
+        "down": {
+          "texture": "#plate"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        1,
+        6
+      ],
+      "to": [
+        6,
+        1.4,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cookie"
+        },
+        "south": {
+          "texture": "#cookie"
+        },
+        "east": {
+          "texture": "#cookie"
+        },
+        "west": {
+          "texture": "#cookie"
+        },
+        "up": {
+          "texture": "#cookie"
+        },
+        "down": {
+          "texture": "#cookie"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        1,
+        9
+      ],
+      "to": [
+        9,
+        1.4,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cookie"
+        },
+        "south": {
+          "texture": "#cookie"
+        },
+        "east": {
+          "texture": "#cookie"
+        },
+        "west": {
+          "texture": "#cookie"
+        },
+        "up": {
+          "texture": "#cookie"
+        },
+        "down": {
+          "texture": "#cookie"
+        }
+      }
+    }
+  ]
+}

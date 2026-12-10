@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.2,
+  "ingredient": {
+    "item": "christmassurvival:unfired_clay_mug"
+  },
+  "result": {
+    "id": "christmassurvival:ceramic_mug"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "has_tipup=false,slush=0": {
+      "model": "christmassurvival:block/ice_hole_0"
+    },
+    "has_tipup=true,slush=0": {
+      "model": "christmassurvival:block/ice_hole_0"
+    },
+    "has_tipup=false,slush=1": {
+      "model": "christmassurvival:block/ice_hole_1"
+    },
+    "has_tipup=true,slush=1": {
+      "model": "christmassurvival:block/ice_hole_1"
+    },
+    "has_tipup=false,slush=2": {
+      "model": "christmassurvival:block/ice_hole_2"
+    },
+    "has_tipup=true,slush=2": {
+      "model": "christmassurvival:block/ice_hole_2"
+    },
+    "has_tipup=false,slush=3": {
+      "model": "christmassurvival:block/ice_hole_3"
+    },
+    "has_tipup=true,slush=3": {
+      "model": "christmassurvival:block/ice_hole_3"
+    }
+  }
+}

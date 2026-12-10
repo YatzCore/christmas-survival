@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "christmassurvival:block/placed_clay_pot"
+    },
+    "facing=east": {
+      "model": "christmassurvival:block/placed_clay_pot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "christmassurvival:block/placed_clay_pot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "christmassurvival:block/placed_clay_pot",
+      "y": 270
+    }
+  }
+}

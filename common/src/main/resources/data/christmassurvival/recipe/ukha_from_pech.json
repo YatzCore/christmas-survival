@@ -1,0 +1,12 @@
+{
+  "type": "christmassurvival:pech",
+  "category": "food",
+  "ingredient": {
+    "item": "christmassurvival:raw_ukha"
+  },
+  "result": {
+    "id": "christmassurvival:ukha"
+  },
+  "experience": 0.45,
+  "cookingtime": 500
+}

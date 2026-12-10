@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "christmassurvival:block/thin_ice_2"
+  }
+}

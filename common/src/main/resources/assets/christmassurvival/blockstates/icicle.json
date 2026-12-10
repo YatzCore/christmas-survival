@@ -1,0 +1,22 @@
+{
+    "variants":  {
+                     "column=false,size=1":  {
+                                                 "model":  "christmassurvival:block/icicle_small"
+                                             },
+                     "column=false,size=2":  {
+                                                 "model":  "christmassurvival:block/icicle_medium"
+                                             },
+                     "column=false,size=3":  {
+                                                 "model":  "christmassurvival:block/icicle_large"
+                                             },
+                     "column=true,size=1":  {
+                                                "model":  "christmassurvival:block/icicle_column"
+                                            },
+                     "column=true,size=2":  {
+                                                "model":  "christmassurvival:block/icicle_column"
+                                            },
+                     "column=true,size=3":  {
+                                                "model":  "christmassurvival:block/icicle_column"
+                                            }
+                 }
+}

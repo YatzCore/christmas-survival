@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "christmassurvival:item/dog_winter_parka",
+    "layer1": "christmassurvival:item/dog_winter_parka_overlay"
+  }
+}

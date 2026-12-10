@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "cracks=0": {
+      "model": "christmassurvival:block/thin_ice_0"
+    },
+    "cracks=1": {
+      "model": "christmassurvival:block/thin_ice_1"
+    },
+    "cracks=2": {
+      "model": "christmassurvival:block/thin_ice_2"
+    }
+  }
+}

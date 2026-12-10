@@ -1,0 +1,102 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "christmassurvival:block/pech_plaster",
+    "brick": "christmassurvival:block/pech_brick",
+    "plaster": "christmassurvival:block/pech_plaster",
+    "niche": "christmassurvival:block/pech_plaster_niche",
+    "soot": "christmassurvival:block/pech_soot_brick",
+    "lintel": "christmassurvival:block/pech_lintel",
+    "hearth": "christmassurvival:block/pech_hearth_off",
+    "tile": "christmassurvival:block/pech_tile_top",
+    "tile_side": "christmassurvival:block/pech_tile_side",
+    "flue": "christmassurvival:block/pech_flue_top"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#brick",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#brick",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#brick"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#brick",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        15.5
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.5,
+            0,
+            16,
+            13
+          ],
+          "texture": "#plaster"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            15.5,
+            13
+          ],
+          "texture": "#niche"
+        }
+      }
+    }
+  ]
+}

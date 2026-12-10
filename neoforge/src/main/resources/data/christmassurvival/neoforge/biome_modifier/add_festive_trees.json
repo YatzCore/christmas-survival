@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:snowy_taiga",
+    "minecraft:grove",
+    "minecraft:snowy_plains"
+  ],
+  "features": [
+    "christmassurvival:festive_tree_small",
+    "christmassurvival:festive_tree_medium",
+    "christmassurvival:festive_tree_big",
+    "christmassurvival:festive_tree_huge"
+  ],
+  "step": "vegetal_decoration"
+}

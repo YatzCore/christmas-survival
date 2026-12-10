@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "W W",
+    "Q Q"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:pink_wool"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:cozy_slippers",
+    "count": 1
+  }
+}

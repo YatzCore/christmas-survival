@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "KKK",
+    "  K"
+  ],
+  "key": {
+    "K": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:knit_scarf",
+    "count": 1
+  }
+}

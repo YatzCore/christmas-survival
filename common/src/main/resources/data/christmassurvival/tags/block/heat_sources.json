@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:campfires",
+    "minecraft:furnace",
+    "minecraft:smoker",
+    "minecraft:blast_furnace",
+    "christmassurvival:wall_christmas_lights",
+    "christmassurvival:christmas_tree",
+    "christmassurvival:christmas_tree_part",
+    "christmassurvival:samovar",
+    "christmassurvival:pech",
+    "christmassurvival:kamenka"
+  ]
+}

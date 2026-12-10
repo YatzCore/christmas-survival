@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:bell"
+    },
+    {
+      "item": "christmassurvival:cursed_coal"
+    },
+    {
+      "item": "christmassurvival:cursed_coal"
+    },
+    {
+      "item": "minecraft:chain"
+    }
+  ],
+  "result": {
+    "id": "christmassurvival:krampus_bell",
+    "count": 1
+  }
+}

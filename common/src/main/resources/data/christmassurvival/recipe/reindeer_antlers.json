@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SXS",
+    "S S",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:brown_wool"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "christmassurvival:christmas_lights"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:reindeer_antlers",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "christmassurvival:bliny"
+    },
+    {
+      "item": "christmassurvival:black_caviar"
+    }
+  ],
+  "result": {
+    "id": "christmassurvival:caviar_bliny",
+    "count": 1
+  }
+}

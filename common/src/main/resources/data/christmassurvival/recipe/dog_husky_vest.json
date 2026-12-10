@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " E ",
+    "KKK",
+    "LbL"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:light_blue_stained_glass_pane"
+    },
+    "K": {
+      "tag": "minecraft:wool"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "b": {
+      "item": "minecraft:bone"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:dog_husky_vest",
+    "count": 1
+  }
+}

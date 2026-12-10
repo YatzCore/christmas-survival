@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "textures": {
+    "bottom": "christmassurvival:block/banya_door_bottom",
+    "top": "christmassurvival:block/banya_door_top"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "T T",
+    "DhD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:brown_wool"
+    },
+    "T": {
+      "item": "minecraft:string"
+    },
+    "h": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:santas_sack",
+    "count": 1
+  }
+}

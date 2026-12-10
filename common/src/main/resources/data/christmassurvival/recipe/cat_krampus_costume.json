@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "C C",
+    "FgF",
+    "FTF"
+  ],
+  "key": {
+    "C": {
+      "item": "christmassurvival:cursed_coal"
+    },
+    "F": {
+      "item": "christmassurvival:krampus_fur"
+    },
+    "T": {
+      "item": "minecraft:string"
+    },
+    "g": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:cat_krampus_costume",
+    "count": 1
+  }
+}

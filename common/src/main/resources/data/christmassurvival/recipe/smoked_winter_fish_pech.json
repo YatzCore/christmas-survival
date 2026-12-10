@@ -1,0 +1,12 @@
+{
+  "type": "christmassurvival:pech",
+  "category": "food",
+  "ingredient": {
+    "tag": "christmassurvival:winter_fish"
+  },
+  "result": {
+    "id": "christmassurvival:smoked_winter_fish"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

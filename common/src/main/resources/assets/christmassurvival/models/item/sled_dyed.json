@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "christmassurvival:item/sled_slats",
+    "layer1": "christmassurvival:item/sled_frame"
+  }
+}

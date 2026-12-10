@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "christmassurvival:wooden_snow_shovel",
+    "christmassurvival:stone_snow_shovel",
+    "christmassurvival:iron_snow_shovel",
+    "christmassurvival:golden_snow_shovel",
+    "christmassurvival:diamond_snow_shovel",
+    "christmassurvival:netherite_snow_shovel"
+  ]
+}

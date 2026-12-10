@@ -1,0 +1,48 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+}
+
+base {
+    archivesName = "${mod_id}-common"
+}
+
+neoForge {
+    neoFormVersion = neoform_version
+    addModdingDependenciesTo sourceSets.test
+}
+
+dependencies {
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.3.5'
+    annotationProcessor 'io.github.llamalad7:mixinextras-common:0.3.5'
+    // Optional Accessories support (only touched behind Services.PLATFORM.isModLoaded("accessories"))
+    compileOnly("io.wispforest:accessories-common:${accessories_version}-mojmap") { transitive = false }
+    // Optional JEI support (only invoked when JEI loads its IModPlugin entrypoint)
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}") { transitive = false }
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    // Christmas tree preview renders: ./gradlew :common:test -PtreePreview=true  (writes common/build/tree-preview)
+    systemProperty 'christmassurvival.treePreview', providers.gradleProperty('treePreview').getOrElse('false')
+}
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}

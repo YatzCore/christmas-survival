@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,servings=0": {
+      "model": "christmassurvival:block/placed_clay_pot"
+    },
+    "facing=east,servings=0": {
+      "model": "christmassurvival:block/placed_clay_pot",
+      "y": 90
+    },
+    "facing=south,servings=0": {
+      "model": "christmassurvival:block/placed_clay_pot",
+      "y": 180
+    },
+    "facing=west,servings=0": {
+      "model": "christmassurvival:block/placed_clay_pot",
+      "y": 270
+    },
+    "facing=north,servings=1": {
+      "model": "christmassurvival:block/placed_ukha_1"
+    },
+    "facing=east,servings=1": {
+      "model": "christmassurvival:block/placed_ukha_1",
+      "y": 90
+    },
+    "facing=south,servings=1": {
+      "model": "christmassurvival:block/placed_ukha_1",
+      "y": 180
+    },
+    "facing=west,servings=1": {
+      "model": "christmassurvival:block/placed_ukha_1",
+      "y": 270
+    },
+    "facing=north,servings=2": {
+      "model": "christmassurvival:block/placed_ukha_2"
+    },
+    "facing=east,servings=2": {
+      "model": "christmassurvival:block/placed_ukha_2",
+      "y": 90
+    },
+    "facing=south,servings=2": {
+      "model": "christmassurvival:block/placed_ukha_2",
+      "y": 180
+    },
+    "facing=west,servings=2": {
+      "model": "christmassurvival:block/placed_ukha_2",
+      "y": 270
+    },
+    "facing=north,servings=3": {
+      "model": "christmassurvival:block/placed_ukha_3"
+    },
+    "facing=east,servings=3": {
+      "model": "christmassurvival:block/placed_ukha_3",
+      "y": 90
+    },
+    "facing=south,servings=3": {
+      "model": "christmassurvival:block/placed_ukha_3",
+      "y": 180
+    },
+    "facing=west,servings=3": {
+      "model": "christmassurvival:block/placed_ukha_3",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "K K",
+    "KTK"
+  ],
+  "key": {
+    "K": {
+      "tag": "minecraft:wool"
+    },
+    "T": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:mittens",
+    "count": 1
+  }
+}

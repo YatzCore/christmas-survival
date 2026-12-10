@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OGO",
+    "OBO",
+    "OGO"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "christmassurvival:iron_gift_box"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:reinforced_gift_box",
+    "count": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "textures": {
+    "particle": "christmassurvival:block/chimney_side",
+    "t0": "christmassurvival:block/chimney_side",
+    "t1": "christmassurvival:block/chimney_cap"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        0
+      ],
+      "to": [
+        14,
+        16,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t0"
+        },
+        "south": {
+          "texture": "#t0"
+        },
+        "up": {
+          "texture": "#t1"
+        },
+        "down": {
+          "texture": "#t1"
+        }
+      }
+    }
+  ]
+}

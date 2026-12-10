@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "facing=north,lit=false,part=mouth_left": {
+      "model": "christmassurvival:block/pech_mouth_left"
+    },
+    "facing=north,lit=true,part=mouth_left": {
+      "model": "christmassurvival:block/pech_mouth_left_lit"
+    },
+    "facing=north,lit=false,part=mouth_right": {
+      "model": "christmassurvival:block/pech_mouth_right"
+    },
+    "facing=north,lit=true,part=mouth_right": {
+      "model": "christmassurvival:block/pech_mouth_right_lit"
+    },
+    "facing=north,lit=false,part=base_left": {
+      "model": "christmassurvival:block/pech_base_left"
+    },
+    "facing=north,lit=true,part=base_left": {
+      "model": "christmassurvival:block/pech_base_left"
+    },
+    "facing=north,lit=false,part=base_right": {
+      "model": "christmassurvival:block/pech_base_right"
+    },
+    "facing=north,lit=true,part=base_right": {
+      "model": "christmassurvival:block/pech_base_right"
+    },
+    "facing=north,lit=false,part=ledge_front": {
+      "model": "christmassurvival:block/pech_ledge_front"
+    },
+    "facing=north,lit=true,part=ledge_front": {
+      "model": "christmassurvival:block/pech_ledge_front"
+    },
+    "facing=north,lit=false,part=flue": {
+      "model": "christmassurvival:block/pech_flue"
+    },
+    "facing=north,lit=true,part=flue": {
+      "model": "christmassurvival:block/pech_flue"
+    },
+    "facing=north,lit=false,part=ledge_back": {
+      "model": "christmassurvival:block/pech_ledge_back"
+    },
+    "facing=north,lit=true,part=ledge_back": {
+      "model": "christmassurvival:block/pech_ledge_back"
+    },
+    "facing=north,lit=false,part=top_back": {
+      "model": "christmassurvival:block/pech_top_back"
+    },
+    "facing=north,lit=true,part=top_back": {
+      "model": "christmassurvival:block/pech_top_back"
+    },
+    "facing=east,lit=false,part=mouth_left": {
+      "model": "christmassurvival:block/pech_mouth_left",
+      "y": 90
+    },
+    "facing=east,lit=true,part=mouth_left": {
+      "model": "christmassurvival:block/pech_mouth_left_lit",
+      "y": 90
+    },
+    "facing=east,lit=false,part=mouth_right": {
+      "model": "christmassurvival:block/pech_mouth_right",
+      "y": 90
+    },
+    "facing=east,lit=true,part=mouth_right": {
+      "model": "christmassurvival:block/pech_mouth_right_lit",
+      "y": 90
+    },
+    "facing=east,lit=false,part=base_left": {
+      "model": "christmassurvival:block/pech_base_left",
+      "y": 90
+    },
+    "facing=east,lit=true,part=base_left": {
+      "model": "christmassurvival:block/pech_base_left",
+      "y": 90
+    },
+    "facing=east,lit=false,part=base_right": {
+      "model": "christmassurvival:block/pech_base_right",
+      "y": 90
+    },
+    "facing=east,lit=true,part=base_right": {
+      "model": "christmassurvival:block/pech_base_right",
+      "y": 90
+    },
+    "facing=east,lit=false,part=ledge_front": {
+      "model": "christmassurvival:block/pech_ledge_front",
+      "y": 90
+    },
+    "facing=east,lit=true,part=ledge_front": {
+      "model": "christmassurvival:block/pech_ledge_front",
+      "y": 90
+    },
+    "facing=east,lit=false,part=flue": {
+      "model": "christmassurvival:block/pech_flue",
+      "y": 90
+    },
+    "facing=east,lit=true,part=flue": {
+      "model": "christmassurvival:block/pech_flue",
+      "y": 90
+    },
+    "facing=east,lit=false,part=ledge_back": {
+      "model": "christmassurvival:block/pech_ledge_back",
+      "y": 90
+    },
+    "facing=east,lit=true,part=ledge_back": {
+      "model": "christmassurvival:block/pech_ledge_back",
+      "y": 90
+    },
+    "facing=east,lit=false,part=top_back": {
+      "model": "christmassurvival:block/pech_top_back",
+      "y": 90
+    },
+    "facing=east,lit=true,part=top_back": {
+      "model": "christmassurvival:block/pech_top_back",
+      "y": 90
+    },
+    "facing=south,lit=false,part=mouth_left": {
+      "model": "christmassurvival:block/pech_mouth_left",
+      "y": 180
+    },
+    "facing=south,lit=true,part=mouth_left": {
+      "model": "christmassurvival:block/pech_mouth_left_lit",
+      "y": 180
+    },
+    "facing=south,lit=false,part=mouth_right": {
+      "model": "christmassurvival:block/pech_mouth_right",
+      "y": 180
+    },
+    "facing=south,lit=true,part=mouth_right": {
+      "model": "christmassurvival:block/pech_mouth_right_lit",
+      "y": 180
+    },
+    "facing=south,lit=false,part=base_left": {
+      "model": "christmassurvival:block/pech_base_left",
+      "y": 180
+    },
+    "facing=south,lit=true,part=base_left": {
+      "model": "christmassurvival:block/pech_base_left",
+      "y": 180
+    },
+    "facing=south,lit=false,part=base_right": {
+      "model": "christmassurvival:block/pech_base_right",
+      "y": 180
+    },
+    "facing=south,lit=true,part=base_right": {
+      "model": "christmassurvival:block/pech_base_right",
+      "y": 180
+    },
+    "facing=south,lit=false,part=ledge_front": {
+      "model": "christmassurvival:block/pech_ledge_front",
+      "y": 180
+    },
+    "facing=south,lit=true,part=ledge_front": {
+      "model": "christmassurvival:block/pech_ledge_front",
+      "y": 180
+    },
+    "facing=south,lit=false,part=flue": {
+      "model": "christmassurvival:block/pech_flue",
+      "y": 180
+    },
+    "facing=south,lit=true,part=flue": {
+      "model": "christmassurvival:block/pech_flue",
+      "y": 180
+    },
+    "facing=south,lit=false,part=ledge_back": {
+      "model": "christmassurvival:block/pech_ledge_back",
+      "y": 180
+    },
+    "facing=south,lit=true,part=ledge_back": {
+      "model": "christmassurvival:block/pech_ledge_back",
+      "y": 180
+    },
+    "facing=south,lit=false,part=top_back": {
+      "model": "christmassurvival:block/pech_top_back",
+      "y": 180
+    },
+    "facing=south,lit=true,part=top_back": {
+      "model": "christmassurvival:block/pech_top_back",
+      "y": 180
+    },
+    "facing=west,lit=false,part=mouth_left": {
+      "model": "christmassurvival:block/pech_mouth_left",
+      "y": 270
+    },
+    "facing=west,lit=true,part=mouth_left": {
+      "model": "christmassurvival:block/pech_mouth_left_lit",
+      "y": 270
+    },
+    "facing=west,lit=false,part=mouth_right": {
+      "model": "christmassurvival:block/pech_mouth_right",
+      "y": 270
+    },
+    "facing=west,lit=true,part=mouth_right": {
+      "model": "christmassurvival:block/pech_mouth_right_lit",
+      "y": 270
+    },
+    "facing=west,lit=false,part=base_left": {
+      "model": "christmassurvival:block/pech_base_left",
+      "y": 270
+    },
+    "facing=west,lit=true,part=base_left": {
+      "model": "christmassurvival:block/pech_base_left",
+      "y": 270
+    },
+    "facing=west,lit=false,part=base_right": {
+      "model": "christmassurvival:block/pech_base_right",
+      "y": 270
+    },
+    "facing=west,lit=true,part=base_right": {
+      "model": "christmassurvival:block/pech_base_right",
+      "y": 270
+    },
+    "facing=west,lit=false,part=ledge_front": {
+      "model": "christmassurvival:block/pech_ledge_front",
+      "y": 270
+    },
+    "facing=west,lit=true,part=ledge_front": {
+      "model": "christmassurvival:block/pech_ledge_front",
+      "y": 270
+    },
+    "facing=west,lit=false,part=flue": {
+      "model": "christmassurvival:block/pech_flue",
+      "y": 270
+    },
+    "facing=west,lit=true,part=flue": {
+      "model": "christmassurvival:block/pech_flue",
+      "y": 270
+    },
+    "facing=west,lit=false,part=ledge_back": {
+      "model": "christmassurvival:block/pech_ledge_back",
+      "y": 270
+    },
+    "facing=west,lit=true,part=ledge_back": {
+      "model": "christmassurvival:block/pech_ledge_back",
+      "y": 270
+    },
+    "facing=west,lit=false,part=top_back": {
+      "model": "christmassurvival:block/pech_top_back",
+      "y": 270
+    },
+    "facing=west,lit=true,part=top_back": {
+      "model": "christmassurvival:block/pech_top_back",
+      "y": 270
+    }
+  }
+}

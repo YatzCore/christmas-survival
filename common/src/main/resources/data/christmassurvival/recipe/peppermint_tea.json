@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "christmassurvival:ceramic_mug"
+    },
+    {
+      "item": "christmassurvival:candy_cane"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "christmassurvival:peppermint_tea",
+    "count": 1
+  }
+}

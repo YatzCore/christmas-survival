@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "christmassurvival:block/ice_stool"
+    },
+    "facing=east": {
+      "model": "christmassurvival:block/ice_stool",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "christmassurvival:block/ice_stool",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "christmassurvival:block/ice_stool",
+      "y": 270
+    }
+  }
+}

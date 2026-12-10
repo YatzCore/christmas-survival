@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "top": "christmassurvival:block/placed_karavai_top",
+    "crust": "christmassurvival:block/placed_karavai_crust",
+    "crumb": "christmassurvival:block/placed_karavai_crumb",
+    "salt": "christmassurvival:block/placed_salt_cellar",
+    "particle": "christmassurvival:block/placed_karavai_top"
+  },
+  "elements": [
+    {
+      "from": [
+        9,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crust"
+        },
+        "south": {
+          "texture": "#crust"
+        },
+        "east": {
+          "texture": "#crust"
+        },
+        "west": {
+          "texture": "#crumb"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#crust"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        5,
+        4
+      ],
+      "to": [
+        12,
+        6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crust"
+        },
+        "south": {
+          "texture": "#crust"
+        },
+        "east": {
+          "texture": "#crust"
+        },
+        "west": {
+          "texture": "#crumb"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#crust"
+        }
+      }
+    }
+  ]
+}

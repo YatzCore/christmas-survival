@@ -1,0 +1,12 @@
+{
+  "type": "christmassurvival:pech",
+  "category": "food",
+  "ingredient": {
+    "item": "christmassurvival:raw_fish_pie"
+  },
+  "result": {
+    "id": "christmassurvival:fish_pie"
+  },
+  "experience": 0.6,
+  "cookingtime": 200
+}

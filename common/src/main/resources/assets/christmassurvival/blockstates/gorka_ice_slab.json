@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "christmassurvival:block/gorka_ice_slab"
+    },
+    "type=double": {
+      "model": "christmassurvival:block/gorka_ice"
+    },
+    "type=top": {
+      "model": "christmassurvival:block/gorka_ice_slab_top"
+    }
+  }
+}

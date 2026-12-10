@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CHC",
+    "F F"
+  ],
+  "key": {
+    "C": {
+      "item": "christmassurvival:cursed_coal"
+    },
+    "F": {
+      "item": "christmassurvival:krampus_fur"
+    },
+    "H": {
+      "item": "christmassurvival:krampus_horn"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:krampus_horn_crown",
+    "count": 1
+  }
+}

@@ -1,0 +1,80 @@
+plugins {
+    id 'fabric-loom'
+}
+
+base {
+    archivesName = "${mod_id}-fabric"
+}
+
+configurations {
+    commonJava {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    commonResources {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    modCompileOnly("com.terraformersmc:modmenu:11.0.5") { transitive = false }
+
+    compileOnly project(':common')
+    modCompileOnly("io.wispforest:accessories-fabric:${accessories_version}") { transitive = false }
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}") { transitive = false }
+    if (project.hasProperty('with_accessories') && project.with_accessories.toBoolean()) {
+        modLocalRuntime "io.wispforest:accessories-fabric:${accessories_version}"
+    }
+    commonJava project(path: ':common', configuration: 'commonJava')
+    commonResources project(path: ':common', configuration: 'commonResources')
+}
+
+loom {
+    mixin {
+        defaultRefmapName.set("${mod_id}.refmap.json")
+    }
+    runs {
+        client {
+            client()
+            setConfigName('Fabric Client')
+            ideConfigGenerated(true)
+            runDir('runs/client')
+        }
+        server {
+            server()
+            setConfigName('Fabric Server')
+            ideConfigGenerated(true)
+            runDir('runs/server')
+        }
+    }
+}
+
+tasks.named('compileJava', JavaCompile) {
+    dependsOn(configurations.commonJava)
+    source(configurations.commonJava)
+}
+
+tasks.named('processResources', ProcessResources) {
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources)
+    // The mixin config is shared with NeoForge (Mojang names at runtime, no refmap). On Fabric the game
+    // runs with intermediary names, so point the config at Loom's refmap or no injection can find its target.
+    inputs.property("fabricRefmap", "${mod_id}.refmap.json")
+    filesMatching("${mod_id}.mixins.json") {
+        filter { String line ->
+            line.contains('"package"') ? line + "\n  \"refmap\": \"${mod_id}.refmap.json\"," : line
+        }
+    }
+}
+
+tasks.named('sourcesJar', Jar) {
+    dependsOn(configurations.commonJava)
+    from(configurations.commonJava)
+    dependsOn(configurations.commonResources)
+    from(configurations.commonResources)
+}

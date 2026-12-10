@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "christmassurvival:hot_cocoa"
+    },
+    {
+      "item": "christmassurvival:marshmallow"
+    }
+  ],
+  "result": {
+    "id": "christmassurvival:marshmallow_cocoa",
+    "count": 1
+  }
+}

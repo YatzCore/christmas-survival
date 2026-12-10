@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G  ",
+    "GG ",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "christmassurvival:gorka_ice"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:gorka_ice_stairs",
+    "count": 4
+  }
+}

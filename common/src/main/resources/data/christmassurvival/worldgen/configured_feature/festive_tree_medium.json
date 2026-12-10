@@ -1,0 +1,7 @@
+{
+  "type": "christmassurvival:festive_tree",
+  "config": {
+    "stage": "medium",
+    "companions": 1
+  }
+}

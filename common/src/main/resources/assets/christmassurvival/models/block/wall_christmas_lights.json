@@ -1,0 +1,23 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "christmassurvival:block/wall_gold",
+    "probe": "christmassurvival:block/shader_light_probe"
+  },
+  "elements": [
+    {
+      "__comment": "Invisible 1px probe: gives shader packs (Iris) a chunk vertex so they voxelize this block as a coloured light source",
+      "from": [7.5, 7.5, 7.5],
+      "to": [8.5, 8.5, 8.5],
+      "shade": false,
+      "faces": {
+        "north": {"uv": [0, 0, 1, 1], "texture": "#probe"},
+        "south": {"uv": [0, 0, 1, 1], "texture": "#probe"},
+        "east": {"uv": [0, 0, 1, 1], "texture": "#probe"},
+        "west": {"uv": [0, 0, 1, 1], "texture": "#probe"},
+        "up": {"uv": [0, 0, 1, 1], "texture": "#probe"},
+        "down": {"uv": [0, 0, 1, 1], "texture": "#probe"}
+      }
+    }
+  ]
+}

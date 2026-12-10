@@ -1,0 +1,12 @@
+{
+  "type": "christmassurvival:pech",
+  "category": "food",
+  "ingredient": {
+    "item": "christmassurvival:kulich_dough"
+  },
+  "result": {
+    "id": "christmassurvival:kulich"
+  },
+  "experience": 0.7,
+  "cookingtime": 900
+}

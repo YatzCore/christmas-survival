@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cookie",
+    "minecraft:milk_bucket",
+    "christmassurvival:sugar_cookie",
+    "christmassurvival:gingerbread_man"
+  ]
+}

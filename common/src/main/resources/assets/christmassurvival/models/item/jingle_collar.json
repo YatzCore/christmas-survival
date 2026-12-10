@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "christmassurvival:item/jingle_collar",
+    "layer1": "christmassurvival:item/jingle_collar_overlay"
+  }
+}
