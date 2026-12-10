@@ -15,7 +15,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License" /></a>
 </p>
 
-Winter survival, dynamic weather, programmable Christmas lights, thermal mechanics, banya, ice fishing, and sleds for Minecraft 1.21.1.
+Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, programmable holiday lights, thermal survival, banya, festive food, ice fishing, and sleds.
 
 ---
 
@@ -55,6 +55,13 @@ Winter survival, dynamic weather, programmable Christmas lights, thermal mechani
 - **Wearables & Pets:** Dye **Ugly Sweaters** and apply up to 3 stencil layers (*Snowflake, Reindeer, Creeper, Krampus, Evil Snowman, Christmas Tree*) for themed set bonuses. Dye **Knit Scarves**, **Mittens**, and **Pop-Up Ice Tents**; equip wolves, cats, and mounts with winter outfits, collars, and **Reindeer Tack**.
 - **Gift Boxes & Vehicles:** Pack items, mobs, or prank traps into 4 gift box tiers with colored **Wrapping Paper**. Craft **Ledyankas**, dog-pulled **Sleds**, horse **Sleighs**, 3-horse **Troikas**, and **Santa's Flying Sleigh**.
 - **Playstyle Presets:** Switch in-game between **Balanced Winter** *(default)*, **Normal**, **Cozy Builder** *(no frost damage, blizzards, or raids)*, **Harsh Survival**, and **Purely Decorative** *(visuals/items only)*.
+
+---
+
+## Food & Drinks
+
+- **Warm Drinks:** **Hot Cocoa**, **Marshmallow Hot Cocoa**, **Mulled Cider** *(shareable with villagers)*, **Peppermint Tea**, **Eggnog**, **Samovar Tea**, and **Uzvar** — clear frost, dry soaked clothes, and grant Hearth Glow. Ceramic mugs can be placed up to 4 per block.
+- **Holiday Treats & Table Feast:** **Sugar Cookies**, **Candy Canes**, **Gingerbread Men**, **Mandarins**, **Roasted Chestnuts**, **Dense Fruitcake** *(throwable)*, and **Plate of Milk & Cookies** — plus **Pech Stove** & festive dishes: **Borscht**, **Kasha**, **Pirozhki**, **Karavai**, **Bliny** *(and **Bliny with Caviar**)*, **Kulich**, **Olivier Salad**, **Herring Under a Fur Coat**, **Kutia**, **Pryaniki**, **Cozonac**, **Banitsa** *(gives a New Year fortune)*, **Pitka** *(hidden lucky coin)*, and fish dishes (**Ukha**, **Kulebyaka**, **Zalivnoe**, **Fish Cutlets**, **Smoked/Cured Fish**). Most meals and pots can be placed directly on tables.
 
 ---
 
