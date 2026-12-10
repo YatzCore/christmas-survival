@@ -53,8 +53,18 @@ Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, pro
 - **Garland Controller & Lights:** Place lights on walls, ceilings, or drape strands up to 24 blocks apart. Link them to a **Garland Controller** to configure **8 modes** (*Steady, Twinkle, Chase, Fade, Waves, Flash, Cycle, Combo*), **8 presets**, custom 9-color swatches, speed, brightness, and optional password locks. **Reindeer Antlers** can sync with any light group.
 - **Festive Fir Trees:** Grow 5 sizes (*Potted Mini* up to 2×2 *Huge* via **Frostbloom Fertilizer**) and fill 7 functional decoration slots (baubles, ornaments, tinsel, garland, lights, bows, and size-matched stars).
 - **Wearables & Pets:** Dye **Ugly Sweaters** and apply up to 3 stencil layers (*Snowflake, Reindeer, Creeper, Krampus, Evil Snowman, Christmas Tree*) for themed set bonuses. Dye **Knit Scarves**, **Mittens**, and **Pop-Up Ice Tents**; equip wolves, cats, and mounts with winter outfits, collars, and **Reindeer Tack**.
-- **Gift Boxes & Vehicles:** Pack items, mobs, or prank traps into 4 gift box tiers with colored **Wrapping Paper**. Craft **Ledyankas**, dog-pulled **Sleds**, horse **Sleighs**, 3-horse **Troikas**, and **Santa's Flying Sleigh**.
-- **Playstyle Presets:** Switch in-game between **Balanced Winter** *(default)*, **Normal**, **Cozy Builder** *(no frost damage, blizzards, or raids)*, **Harsh Survival**, and **Purely Decorative** *(visuals/items only)*.
+- **Gift Boxes & Presets:** Pack items, mobs, or prank traps into 4 gift box tiers with colored **Wrapping Paper**. Switch playstyle presets in-game between **Balanced Winter** *(default)*, **Normal**, **Cozy Builder** *(no frost damage, blizzards, or raids)*, **Harsh Survival**, and **Purely Decorative** *(visuals/items only)*.
+
+---
+
+## Winter Transport & Sledding
+
+- **Sled:** 2-seat dyeable sled with downhill momentum, handbrake drifting, and drift-boost physics. Pull it with a lead or hitch a **dog team** of tamed wolves (equip **Harness Bells** on wolves and tie **Sled Bells** onto the sled).
+- **Ledyanka:** Light spinning saucer sled that glides safely over **Thin Ice**.
+- **Sleigh & Chest Sleigh:** 2-seat sleighs pulled by up to 2 tamed horses, donkeys, or mules (**Chest Sleigh** adds a built-in chest).
+- **Troika Sleigh:** Ornate sleigh pulled by up to 3 abreast horses, donkeys, or mules under a painted duga.
+- **Santa's Flying Sleigh:** 4 seats, 54-slot rear trunk, swaying lanterns, and a 5-reindeer V-team led by Rudolph — lift off (`Space`), descend (`Ctrl`), and trigger **Starlight Boost** (`Shift`).
+- **Gorka Ice Slides:** Build custom sled runs and ramps using **Gorka Ice** blocks, slabs, and stairs.
 
 ---
 
