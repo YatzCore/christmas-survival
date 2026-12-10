@@ -44,7 +44,7 @@ Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, pro
 - **6 Weather Phases:** *Crisp Winter → Light Snowfall → Heavy Snowfall → Blizzard → Easing Blizzard → After-Blizzard Calm*.
 - **Snow & Ice:** Snow accumulates up to 15 layers, forms windward drifts, and clears in swaths with **Snow Shovels** without breaking paths. Lakes freeze into **Lake Ice** and cracking **Thin Ice**, tree canopies frost over, and **Hanging Icicles** grow under eaves (break size-3 icicles without Silk Touch for an **Icicle Sword**).
 - **Audio & Visuals:** Real-time 3D acoustics muffle storms indoors and let wind/snow leak through open doors. Frost patterns grow on real windows and melt near stoves or fires. Clear nights show auroras and 3D sleigh flyovers; new villages spawn with holiday decor.
-- **Cold & Hearth:** Track air temperature with a **Thermometer**. Warm up, cook clay-pot dishes, and dry wet clothes using a chimney-vented **Pech Stove** and **Samovar**, or build a sealed **Russian Banya** with a **Kamenka** stove, veniks, and cold-water plunge. Use `/christmas hardmode on` for lethal frostbite.
+- **Cold & Hearth:** Track air temperature with a **Thermometer** and toggle `/christmas hardmode on` for lethal frostbite. Warm up indoors using a **Pech Stove**, **Samovar**, or **Russian Banya** (detailed below).
 
 ---
 
@@ -65,10 +65,27 @@ Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, pro
 
 ---
 
-## Ice Fishing & Seasonal Events
+## Hearth & Russian Banya
 
-- **Ice Fishing:** Drill **Ice Holes** with an **Ice Auger**, set **Tip-Up Flags**, rig an **Ice Fishing Rod** with lures (*Mormyshka, Blesna, Stukalka*) and bait, and catch 5 species (*Perch, Frost Smelt, Pike, Burbot, Sturgeon*) across 4 lake depths.
-- **Naughty or Nice & Ded Moroz:** **Santa's Ledger** tracks deeds for nightly Stocking/Tree deliveries (gifts, **Cursed Coal**, **Evil Snowmen**, or **Krampus** raids). **Ded Moroz & Snegurochka** also visit seasonally with the *Morozko* trial.
+- **Pech Stove:** 2×2×2 masonry stove vented with a **Chimney** (no chimney fills the room with smoke and cooks at half speed). Heats sealed rooms, bakes clay-pot dishes, and dries soaked winter clothes in its warm niches.
+- **Samovar:** Fill with water, stoke with coal or charcoal, and boil 10 mugs of **Samovar Tea** (pair with **Pryaniki** for extra Hearth Glow).
+- **Russian Banya:** Build a sealed steam room with a **Banya Door**, **Banya Benches**, and a **Kamenka Sauna Stove** (supports vented *white banya* or unvented *black banya*). Splash water on hot stones for steam and soak **Birch** (heals & warms), **Oak** (Resistance), or **Nettle** (Strength & Haste) **Veniks** to steam yourself or friends.
+- **Contrast Rounds:** Alternate heat rounds with cold contrast — an **Ushat** cold-water tub, snow, or an icy **Prorub** plunge — for *Hardened* and regeneration buffs. Equip a **Banya Towel** to slow overheating and cool off faster.
+
+---
+
+## Winter Ice Fishing
+
+- **Ice Holes & Shelters:** Drill **Ice Holes** in thick lake ice with an **Ice Auger** (watch out for Thin Ice), set down a **Folding Ice Stool**, or pop up a dyeable 3×3×3 windproof **Ice Fishing Tent** over your holes.
+- **Rods, Lures & Tip-Ups:** Customize an **Ice Fishing Rod** with lures (**Mormyshka**, **Blesna**, **Stukalka**) and bait (*grain, berries, insects, live fish*), or leave baited **Tip-Up Flags (Zherlitsa)** on open holes that snap up when a predator strikes.
+- **Reeling & Catches:** Keep tension in the green zone during fish surges across 4 lake depths (*Shallows, Mid-Water, Drop-off, Deep Lake*) to land **Winter Perch**, **Frost Smelt**, **Northern Pike**, **Winter Burbot**, and **Royal Sturgeon** — complete with catch weights, Trophy variants, **Fish Trophy Plaques**, catch-and-release, and **Black Caviar**.
+
+---
+
+## Seasonal Events (Naughty or Nice & Ded Moroz)
+
+- **Naughty or Nice:** **Santa's Ledger** tracks deeds for nightly Stocking/Tree deliveries (gifts, **Cursed Coal**, **Evil Snowmen**, or **Krampus** raids).
+- **Ded Moroz & Snegurochka:** Arrive seasonally by **Troika** with the *Morozko* trial (`/moroz answer warm|cold`) and **Posokh (Frost Staff)**.
 
 <details>
 <summary><b>Commands</b></summary>
