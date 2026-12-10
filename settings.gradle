@@ -22,4 +22,4 @@ plugins {
 }
 
 rootProject.name = 'christmassurvival'
-include('common', 'fabric', 'neoforge')
+include('common', 'fabric')
