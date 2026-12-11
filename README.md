@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Loaders-NeoForge%20%7C%20Fabric-orange?style=flat-square" alt="Loaders: NeoForge | Fabric" />
   <img src="https://img.shields.io/badge/Java-21-red?style=flat-square" alt="Java 21" />
   <img src="https://img.shields.io/badge/Shaders-Complementary%20Unbound-blueviolet?style=flat-square" alt="Complementary Unbound" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-yellow?style=flat-square" alt="CC BY-NC-SA 4.0 License" /></a>
 </p>
 
 Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, programmable holiday lights, thermal survival, banya, festive food, ice fishing, and sleds.
@@ -131,4 +131,4 @@ Download `.jar` files from [**GitHub Releases**](https://github.com/YatzCore/chr
 
 Output jars are placed in `neoforge/build/libs/` and `fabric/build/libs/`.
 
-Licensed under [MIT](LICENSE).
+Licensed under [CC BY-NC-SA 4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
