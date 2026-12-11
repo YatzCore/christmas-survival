@@ -260,6 +260,7 @@ public class KamenkaBlockEntity extends BlockEntity {
         com.christmassurvival.thermal.ChimneyTrace.Result smoke = ChimneyBlock.traceStove(sl, pos);
         chimney = smoke.draught().good;
         if (fuelTicks > 0) ChimneyBlock.warm(sl, smoke);
+        else if (stoneHeat >= 40) ChimneyBlock.warmAtLeast(sl, smoke, 1);
         if (room.sealed()) {
             lastSealed = room;
             breach = null;

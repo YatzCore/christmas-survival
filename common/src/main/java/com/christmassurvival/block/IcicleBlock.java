@@ -102,7 +102,8 @@ public class IcicleBlock extends Block implements Fallable {
         if (!ModConfig.get().hangingIciclesEnabled) return;
         boolean tip = !state.getValue(COLUMN);
         boolean cold = isCold(level, pos);
-        boolean warmLight = level.getBrightness(LightLayer.BLOCK, pos) >= 12;
+        boolean warmLight = level.getBrightness(LightLayer.BLOCK, pos) >= 12
+                || com.christmassurvival.thermal.HeatMelt.meltsAt(level, pos);
 
         // Melting: only the tip shrinks, dripping, until the icicle is gone
         if (!cold || warmLight) {

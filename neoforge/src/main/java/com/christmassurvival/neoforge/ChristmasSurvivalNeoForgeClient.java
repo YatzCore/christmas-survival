@@ -5,6 +5,7 @@ import com.christmassurvival.client.ChristmasTreeRenderer;
 import com.christmassurvival.client.SniperGlintRenderer;
 import com.christmassurvival.client.SnowloggedBlockEntityRenderer;
 import com.christmassurvival.client.SnowyFoliageColor;
+import com.christmassurvival.client.SnowyGrassColor;
 import com.christmassurvival.client.WallLightsRenderer;
 import com.christmassurvival.client.WinterAmbienceClient;
 import com.christmassurvival.client.entity.EvilSnowmanModel;
@@ -150,6 +151,17 @@ public final class ChristmasSurvivalNeoForgeClient {
                     Blocks.DARK_OAK_LEAVES,
                     Blocks.MANGROVE_LEAVES,
                     Blocks.VINE
+            );
+            event.register(
+                    new SnowyGrassColor(SnowyGrassColor.GrassKind.GRASS_BLADE),
+                    Blocks.SHORT_GRASS,
+                    Blocks.TALL_GRASS,
+                    Blocks.FERN,
+                    Blocks.LARGE_FERN
+            );
+            event.register(
+                    new SnowyGrassColor(SnowyGrassColor.GrassKind.GRASS_BLOCK),
+                    Blocks.GRASS_BLOCK
             );
             event.register(
                     (state, level, pos, tintIndex) -> tintIndex == 0 && level != null && pos != null

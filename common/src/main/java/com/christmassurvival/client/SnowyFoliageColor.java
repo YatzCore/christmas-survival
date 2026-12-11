@@ -94,9 +94,7 @@ public final class SnowyFoliageColor implements BlockColor {
             int biomeSample = this.species == LeafSpecies.BIOME_FOLIAGE
                     ? baseRgb
                     : BiomeColors.getAverageFoliageColor(level, pos);
-            int br = (biomeSample >> 16) & 0xFF;
-            int bg = (biomeSample >> 8) & 0xFF;
-            if (br > bg + 4) {
+            if (isDryBiomeSample(biomeSample)) {
                 dryBiomeNoSnow = true;
             }
         }
@@ -122,11 +120,24 @@ public final class SnowyFoliageColor implements BlockColor {
         };
     }
 
-    private static int getSnowLayers(BlockState state) {
+    static int getSnowLayers(BlockState state) {
         if (state.is(Blocks.SNOW)) return state.getValue(SnowLayerBlock.LAYERS);
         if (state.getBlock() instanceof SnowloggedBlock) return state.getValue(SnowloggedBlock.LAYERS);
         if (state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.POWDER_SNOW)) return 8;
         return 0;
+    }
+
+    static boolean isDryBiomeSample(int rgb) {
+        int br = (rgb >> 16) & 0xFF;
+        int bg = (rgb >> 8) & 0xFF;
+        return br > bg + 4;
+    }
+
+    static float heatMask(int blockLight) {
+        if (blockLight <= 9) return 1.0f;
+        if (blockLight == 10) return 0.55f;
+        if (blockLight == 11) return 0.20f;
+        return 0.0f;
     }
 
     /**
@@ -145,16 +156,8 @@ public final class SnowyFoliageColor implements BlockColor {
         if (skyLight < 4 && directSnowLayers == 0 && nearbySnowCount == 0) return 0.0f;
 
         // Warm hearth / torch / lantern melt falloff
-        float heatMask;
-        if (blockLight <= 9) {
-            heatMask = 1.0f;
-        } else if (blockLight == 10) {
-            heatMask = 0.55f;
-        } else if (blockLight == 11) {
-            heatMask = 0.20f;
-        } else {
-            return 0.0f;
-        }
+        float heatMask = heatMask(blockLight);
+        if (heatMask <= 0.0f) return 0.0f;
 
         float winterRamp = Mth.clamp((worldSnowDepth - 0.05f) / 0.90f, 0.0f, 1.0f);
         if (directSnowLayers > 0) {

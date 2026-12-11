@@ -51,6 +51,25 @@ public final class PechRooms {
         return best;
     }
 
+    @FunctionalInterface
+    public interface RoomVisitor {
+        void visit(BlockPos stovePos, RoomScan.Result room, float roomC);
+    }
+
+    /** Visits every warm enclosed stove house in {@code level}, filtering out distant stoves cleanly. */
+    public static void visitWarmRooms(ServerLevel level, BlockPos near, int maxDistManhattan, RoomVisitor visitor) {
+        Set<BlockPos> stoves = STOVES.get(level.dimension());
+        if (stoves == null || stoves.isEmpty()) return;
+        for (BlockPos s : stoves) {
+            if (near != null && s.distManhattan(near) > maxDistManhattan) continue;
+            if (!level.isLoaded(s) || !(level.getBlockEntity(s) instanceof PechBlockEntity be)) continue;
+            float c = be.roomC();
+            if (Float.isNaN(c) || c <= 2.0f) continue;
+            RoomScan.Result room = be.thermalRoom();
+            if (room != null) visitor.visit(s, room, c);
+        }
+    }
+
     public static void clear() {
         STOVES.clear();
     }
