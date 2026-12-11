@@ -157,6 +157,10 @@ public final class ChristmasSeasonManager {
         int minX = chunk.getPos().getMinBlockX();
         int minZ = chunk.getPos().getMinBlockZ();
         WinterWeatherPhase phase = ChristmasSeason.getServerPhase();
+        float progress = 0f;
+        if (level.getServer() != null) {
+            progress = NaughtyListSavedData.get(level.getServer()).getPhaseProgress();
+        }
 
         switch (phase) {
             case LIGHT_SNOW -> {
@@ -165,19 +169,25 @@ public final class ChristmasSeasonManager {
                 }
             }
             case HEAVY_SNOW -> {
+                if (rand.nextInt(28) == 0) {
+                    tryExtinguishExposedFlameAt(level, minX + rand.nextInt(16), minZ + rand.nextInt(16), phase, progress);
+                }
                 if (rand.nextInt(32) == 0) {
                     SnowIcePhysics.tryGrowIcicleUnderEave(level, minX + rand.nextInt(16), minZ + rand.nextInt(16));
                 }
             }
             case BLIZZARD -> {
                 if (rand.nextInt(12) == 0) {
-                    tryExtinguishExposedFlameAt(level, minX + rand.nextInt(16), minZ + rand.nextInt(16));
+                    tryExtinguishExposedFlameAt(level, minX + rand.nextInt(16), minZ + rand.nextInt(16), phase, progress);
                 }
                 if (rand.nextInt(22) == 0) {
                     SnowIcePhysics.tryGrowIcicleUnderEave(level, minX + rand.nextInt(16), minZ + rand.nextInt(16));
                 }
             }
             case BLIZZARD_EASING -> {
+                if (flameSnuffChance(phase, progress, false) > 0f && rand.nextInt(28) == 0) {
+                    tryExtinguishExposedFlameAt(level, minX + rand.nextInt(16), minZ + rand.nextInt(16), phase, progress);
+                }
                 if (rand.nextInt(40) == 0) {
                     SnowIcePhysics.tryGrowIcicleUnderEave(level, minX + rand.nextInt(16), minZ + rand.nextInt(16));
                 }
@@ -360,40 +370,75 @@ public final class ChristmasSeasonManager {
     // ==================== OUTDOOR FLAME SNUFFING (STRICTLY SKY-EXPOSED ONLY) ====================
 
     /**
-     * Blows out sky-exposed open fires, campfires, candles, and torches during a Blizzard.
-     * Strictly requires {@code level.canSeeSky(pos)} so indoor & covered-porch lights are 100% safe!
+     * Probability per 2-second sweep that an unsheltered outdoor open flame (fire, torch, candle, or uncovered campfire)
+     * gets blown out during Heavy Snow, Blizzard, or early Blizzard Easing.
      */
-    private static void tryExtinguishExposedFlameAt(ServerLevel level, int x, int z) {
+    public static float flameSnuffChance(WinterWeatherPhase phase, float phaseProgress, boolean campfire) {
+        if (phase == null) return 0f;
+        float p = Math.max(0f, Math.min(1f, phaseProgress));
+        return switch (phase) {
+            case HEAVY_SNOW -> campfire ? 0.08f : 0.18f;
+            case BLIZZARD -> campfire ? 0.32f : 0.55f;
+            case BLIZZARD_EASING -> {
+                if (p >= 0.65f) yield 0f;
+                float ramp = 1f - p / 0.65f;
+                yield ramp * (campfire ? 0.14f : 0.28f);
+            }
+            default -> 0f;
+        };
+    }
+
+    /** True for open non-enclosed flames (fire, soul fire, torches, candles, and lit campfires). */
+    public static boolean isExtinguishableOpenFlame(BlockState state) {
+        return state.is(Blocks.FIRE)
+                || state.is(Blocks.SOUL_FIRE)
+                || (state.getBlock() instanceof CampfireBlock && state.getValue(CampfireBlock.LIT))
+                || (state.getBlock() instanceof AbstractCandleBlock && state.getValue(AbstractCandleBlock.LIT))
+                || state.is(Blocks.TORCH)
+                || state.is(Blocks.WALL_TORCH)
+                || state.is(Blocks.SOUL_TORCH)
+                || state.is(Blocks.SOUL_WALL_TORCH);
+    }
+
+    /**
+     * Extinguishes an unsheltered outdoor flame at {@code pos} if exposed to precipitation/sky; protected indoor,
+     * slab-covered, and glass-roofed flames return {@code false} and stay lit.
+     */
+    public static boolean tryExtinguishExposedFlameBlock(ServerLevel level, BlockPos pos, BlockState state) {
+        if (!isExtinguishableOpenFlame(state) || !com.christmassurvival.thermal.HeatSources.isWeatherExposed(level, pos)) {
+            return false;
+        }
+        if (state.is(Blocks.FIRE) || state.is(Blocks.SOUL_FIRE)) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        } else if (state.getBlock() instanceof CampfireBlock) {
+            level.setBlock(pos, state.setValue(CampfireBlock.LIT, false), Block.UPDATE_ALL);
+        } else if (state.getBlock() instanceof AbstractCandleBlock) {
+            level.setBlock(pos, state.setValue(AbstractCandleBlock.LIT, false), Block.UPDATE_ALL);
+        } else {
+            level.destroyBlock(pos, true);
+        }
+        com.christmassurvival.thermal.HeatMelt.markChunkDirty(level, pos);
+        playExtinguishEffect(level, pos);
+        return true;
+    }
+
+    /**
+     * Blows out sky-exposed open fires, campfires, candles, and torches during Heavy Snow and Blizzards.
+     * Strictly checks {@link com.christmassurvival.thermal.HeatSources#isWeatherExposed} so covered lights stay safe!
+     */
+    private static void tryExtinguishExposedFlameAt(ServerLevel level, int x, int z,
+                                                    WinterWeatherPhase phase, float phaseProgress) {
         BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, new BlockPos(x, 0, z));
         Biome biome = level.getBiome(top).value();
         if (!biome.hasPrecipitation()) return;
 
         BlockPos[] candidates = {top, top.below(), top.above()};
         for (BlockPos pos : candidates) {
-            if (!level.canSeeSky(pos)) continue; // STRICT INDOOR & ROOF PROTECTION!
             BlockState state = level.getBlockState(pos);
-
-            if (state.is(Blocks.FIRE) || state.is(Blocks.SOUL_FIRE)) {
-                level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-                playExtinguishEffect(level, pos);
-                return;
-            }
-            if (state.getBlock() instanceof CampfireBlock && state.getValue(CampfireBlock.LIT)) {
-                level.setBlock(pos, state.setValue(CampfireBlock.LIT, false), Block.UPDATE_ALL);
-                playExtinguishEffect(level, pos);
-                return;
-            }
-            if (state.getBlock() instanceof AbstractCandleBlock && state.getValue(AbstractCandleBlock.LIT)) {
-                level.setBlock(pos, state.setValue(AbstractCandleBlock.LIT, false), Block.UPDATE_ALL);
-                playExtinguishEffect(level, pos);
-                return;
-            }
-            if (state.is(Blocks.TORCH) || state.is(Blocks.WALL_TORCH)
-                    || state.is(Blocks.SOUL_TORCH) || state.is(Blocks.SOUL_WALL_TORCH)) {
-                level.destroyBlock(pos, true);
-                playExtinguishEffect(level, pos);
-                return;
-            }
+            if (!isExtinguishableOpenFlame(state)) continue;
+            if (phase == WinterWeatherPhase.HEAVY_SNOW && level.random.nextFloat() >= 0.45f) return;
+            if (phase == WinterWeatherPhase.BLIZZARD_EASING && level.random.nextFloat() >= (1f - phaseProgress)) return;
+            if (tryExtinguishExposedFlameBlock(level, pos, state)) return;
         }
     }
 

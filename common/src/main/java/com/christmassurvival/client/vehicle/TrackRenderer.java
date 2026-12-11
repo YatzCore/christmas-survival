@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.christmassurvival.ChristmasSurvival;
 import com.christmassurvival.season.ChristmasSeason;
+import com.christmassurvival.season.SnowIcePhysics;
 import com.christmassurvival.vehicle.SledEntity;
 import com.christmassurvival.vehicle.SleighEntity;
 import com.christmassurvival.vehicle.Surface;
@@ -22,7 +23,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -36,8 +37,10 @@ public final class TrackRenderer {
     private static final ResourceLocation TRACK_TEXTURE = ChristmasSurvival.id("textures/entity/sled/track.png");
     private static final double RENDER_RADIUS_SQR = 96.0 * 96.0;
     private static final double SURFACE_LIFT = 0.018;
+    private static final double SUPPORT_TOLERANCE = 0.08;
 
     private static final TrackTrail TRAIL = new TrackTrail();
+    private static final BlockPos.MutableBlockPos SUPPORT_PROBE = new BlockPos.MutableBlockPos();
     private static ClientLevel lastLevel;
 
     private TrackRenderer() {}
@@ -64,6 +67,9 @@ public final class TrackRenderer {
         float blizzard = ChristmasSeason.getClientBlizzardIntensity();
         long tick = level.getGameTime();
         TRAIL.tick(rain, snowRate, blizzard, tick);
+        if (TRAIL.size() > 0) {
+            TRAIL.pruneUnsupported(seg -> isSegmentSupported(level, seg, SUPPORT_PROBE));
+        }
 
         // Also record tracks for any other visible players wearing Ice Skates (multiplayer support).
         for (Player p : level.players()) {
@@ -124,14 +130,9 @@ public final class TrackRenderer {
         double rxPos = sled.getX() - fx * halfLength + rx * halfWidth;
         double rzPos = sled.getZ() - fz * halfLength + rz * halfWidth;
 
-        double ly = surfaceY(level, lx, sled.getY(), lz);
-        double ry = surfaceY(level, rxPos, sled.getY(), rzPos);
-        boolean exposedL = level.canSeeSky(BlockPos.containing(lx, ly + 0.25, lz));
-        boolean exposedR = level.canSeeSky(BlockPos.containing(rxPos, ry + 0.25, rzPos));
         long tick = level.getGameTime();
-
-        TRAIL.record(keyLeft, lx, ly + SURFACE_LIFT, lz, trackHalfWidth, surfaceKind, style, exposedL, intensity, tick);
-        TRAIL.record(keyRight, rxPos, ry + SURFACE_LIFT, rzPos, trackHalfWidth, surfaceKind, style, exposedR, intensity, tick);
+        recordPoint(level, keyLeft, lx, sled.getY(), lz, trackHalfWidth, surfaceKind, style, intensity, tick);
+        recordPoint(level, keyRight, rxPos, sled.getY(), rzPos, trackHalfWidth, surfaceKind, style, intensity, tick);
     }
 
     /** Records crisp etched twin skate-blade lines for a player wearing Ice Skates. */
@@ -157,13 +158,20 @@ public final class TrackRenderer {
         double rxPos = x + rx * bladeSep;
         double rzPos = z + rz * bladeSep;
 
-        double ly = surfaceY(level, lx, y, lz);
-        double ry = surfaceY(level, rxPos, y, rzPos);
-        boolean exposedL = level.canSeeSky(BlockPos.containing(lx, ly + 0.25, lz));
-        boolean exposedR = level.canSeeSky(BlockPos.containing(rxPos, ry + 0.25, rzPos));
+        recordPoint(level, keyLeft, lx, y, lz, halfWidth, surfaceKind, TrackTrail.Style.SKATE_BLADE, intensity, gameTick);
+        recordPoint(level, keyRight, rxPos, y, rzPos, halfWidth, surfaceKind, TrackTrail.Style.SKATE_BLADE, intensity, gameTick);
+    }
 
-        TRAIL.record(keyLeft, lx, ly + SURFACE_LIFT, lz, halfWidth, surfaceKind, TrackTrail.Style.SKATE_BLADE, exposedL, intensity, gameTick);
-        TRAIL.record(keyRight, rxPos, ry + SURFACE_LIFT, rzPos, halfWidth, surfaceKind, TrackTrail.Style.SKATE_BLADE, exposedR, intensity, gameTick);
+    private static void recordPoint(Level level, long key, double x, double baseY, double z,
+                                    float halfWidth, TrackTrail.SurfaceKind surfaceKind,
+                                    TrackTrail.Style style, float intensity, long tick) {
+        double y = surfaceY(level, x, baseY, z);
+        if (Double.isNaN(y)) {
+            TRAIL.breakTrack(key);
+            return;
+        }
+        boolean exposed = level.canSeeSky(BlockPos.containing(x, y + 0.25, z));
+        TRAIL.record(key, x, y + SURFACE_LIFT, z, halfWidth, surfaceKind, style, exposed, intensity, tick);
     }
 
     public static void breakSkates(int entityId) {
@@ -248,28 +256,71 @@ public final class TrackRenderer {
         buffers.endBatch(RenderType.entityTranslucent(TRACK_TEXTURE));
     }
 
-    /** Finds the visual top Y of the snow/ice surface directly under (x, baseY, z), including 1-layer snow carpets. */
+    /** Finds the visual top Y of the snow/ice surface directly under (x, baseY, z), or NaN when unsupported. */
     private static double surfaceY(Level level, double x, double baseY, double z) {
-        BlockPos pos = BlockPos.containing(x, baseY + 0.15, z);
-        BlockState here = level.getBlockState(pos);
-        if (here.getBlock() instanceof SnowLayerBlock) {
-            return pos.getY() + here.getValue(SnowLayerBlock.LAYERS) * 0.125;
+        return findSurfaceTopY(level, x, baseY, z, baseY - 0.75, baseY + 0.6, SUPPORT_PROBE);
+    }
+
+    private static boolean isSegmentSupported(ClientLevel level, TrackTrail.Segment seg, BlockPos.MutableBlockPos cursor) {
+        double y0 = seg.y0 - SURFACE_LIFT;
+        double y1 = seg.y1 - SURFACE_LIFT;
+        if (!isPointSupported(level, seg.x0, y0, seg.z0, SUPPORT_TOLERANCE, SUPPORT_TOLERANCE, cursor)) {
+            return false;
         }
-        VoxelShape shape = here.getCollisionShape(level, pos);
+        if (!isPointSupported(level, seg.x1, y1, seg.z1, SUPPORT_TOLERANCE, SUPPORT_TOLERANCE, cursor)) {
+            return false;
+        }
+        double midX = (seg.x0 + seg.x1) * 0.5;
+        double midZ = (seg.z0 + seg.z1) * 0.5;
+        double minMid = Math.min(y0, y1) - 0.25;
+        double maxMid = Math.max(y0, y1) + 0.15;
+        return hasLoadedSurfaceInRange(level, midX, Math.max(y0, y1), midZ, minMid, maxMid, cursor);
+    }
+
+    private static boolean isPointSupported(ClientLevel level, double x, double trackSurfaceY, double z,
+                                            double downTol, double upTol, BlockPos.MutableBlockPos cursor) {
+        return hasLoadedSurfaceInRange(level, x, trackSurfaceY, z,
+                trackSurfaceY - downTol, trackSurfaceY + upTol, cursor);
+    }
+
+    private static boolean hasLoadedSurfaceInRange(ClientLevel level, double x, double refY, double z,
+                                                   double minY, double maxY, BlockPos.MutableBlockPos cursor) {
+        int bx = (int) Math.floor(x);
+        int bz = (int) Math.floor(z);
+        if (!level.hasChunk(bx >> 4, bz >> 4)) {
+            return true;
+        }
+        return !Double.isNaN(findSurfaceTopY(level, x, refY, z, minY, maxY, cursor));
+    }
+
+    private static double findSurfaceTopY(Level level, double x, double refY, double z,
+                                          double minY, double maxY, BlockPos.MutableBlockPos cursor) {
+        int bx = (int) Math.floor(x);
+        int bz = (int) Math.floor(z);
+        int startY = (int) Math.floor(refY + 0.15);
+        for (int dy = 0; dy >= -1; dy--) {
+            cursor.set(bx, startY + dy, bz);
+            double top = blockSurfaceTop(level, cursor);
+            if (!Double.isNaN(top) && top >= minY && top <= maxY) {
+                return top;
+            }
+        }
+        return Double.NaN;
+    }
+
+    private static double blockSurfaceTop(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        int snowLayers = SnowIcePhysics.getSnowLayers(state);
+        if (snowLayers > 0) {
+            return pos.getY() + snowLayers * 0.125;
+        }
+        if (state.is(Blocks.POWDER_SNOW)) {
+            return pos.getY() + 1.0;
+        }
+        VoxelShape shape = state.getCollisionShape(level, pos);
         if (!shape.isEmpty()) {
-            double top = pos.getY() + shape.max(Direction.Axis.Y);
-            if (Math.abs(top - baseY) <= 0.6) return top;
+            return pos.getY() + shape.max(Direction.Axis.Y);
         }
-        BlockPos below = pos.below();
-        BlockState belowState = level.getBlockState(below);
-        if (belowState.getBlock() instanceof SnowLayerBlock) {
-            return below.getY() + belowState.getValue(SnowLayerBlock.LAYERS) * 0.125;
-        }
-        VoxelShape belowShape = belowState.getCollisionShape(level, below);
-        if (!belowShape.isEmpty()) {
-            double top = below.getY() + belowShape.max(Direction.Axis.Y);
-            if (Math.abs(top - baseY) <= 0.75) return top;
-        }
-        return baseY;
+        return Double.NaN;
     }
 }

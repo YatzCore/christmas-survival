@@ -8,9 +8,9 @@
     "soot": "christmassurvival:block/pech_soot_brick",
     "lintel": "christmassurvival:block/pech_lintel",
     "hearth": "christmassurvival:block/pech_hearth_off",
-    "tile": "christmassurvival:block/pech_tile_top",
+    "tile": "christmassurvival:block/pech_item_tile_top",
     "tile_side": "christmassurvival:block/pech_tile_side",
-    "flue": "christmassurvival:block/pech_flue_top"
+    "flue": "christmassurvival:block/pech_item_flue_top"
   },
   "elements": [
     {

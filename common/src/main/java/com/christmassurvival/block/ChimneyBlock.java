@@ -203,16 +203,33 @@ public class ChimneyBlock extends Block {
      * before they knew how to join take their shape too).
      */
     public static void warm(ServerLevel level, ChimneyTrace.Result r) {
+        warmAtLeast(level, r, 2);
+    }
+
+    /** Ensures every chimney block on an active/cooling flue path is at least {@code minHeat} (1 warm, 2 hot). */
+    public static void warmAtLeast(ServerLevel level, ChimneyTrace.Result r, int minHeat) {
         if (r.draught() != ChimneyTrace.Draught.CHIMNEY) return;
+        int target = Math.max(0, Math.min(2, minHeat));
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int[] p = r.path();
         for (int i = 0; i + 2 < p.length; i += 3) {
             m.set(p[i], p[i + 1], p[i + 2]);
             BlockState st = level.getBlockState(m);
             if (!(st.getBlock() instanceof ChimneyBlock chimney)) continue;
-            BlockState hot = chimney.fitted(level, m, st).setValue(HEAT, 2);
-            if (hot != st) level.setBlock(m.immutable(), hot, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            int nextHeat = Math.max(st.getValue(HEAT), target);
+            BlockState hot = chimney.fitted(level, m, st).setValue(HEAT, nextHeat);
+            if (hot != st) {
+                BlockPos pos = m.immutable();
+                level.setBlock(pos, hot, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                com.christmassurvival.thermal.HeatMelt.markChunkDirty(level, pos);
+            }
         }
+    }
+
+    /** Warms any brick chimney stacked directly atop a lit furnace, campfire, or open fire. */
+    public static void warmChimneyAbove(ServerLevel level, BlockPos heatSourcePos) {
+        if (!(level.getBlockState(heatSourcePos.above()).getBlock() instanceof ChimneyBlock)) return;
+        warm(level, trace(level, heatSourcePos));
     }
 
     @Override
@@ -235,6 +252,7 @@ public class ChimneyBlock extends Block {
             }
         }
         level.setBlock(pos, state.setValue(HEAT, state.getValue(HEAT) - 1), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        com.christmassurvival.thermal.HeatMelt.markChunkDirty(level, pos);
     }
 
     // ---- smoke -------------------------------------------------------------------------------------------------

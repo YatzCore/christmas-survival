@@ -383,6 +383,23 @@ public final class BanyaManager {
         LAST_SENT.remove(id);
     }
 
+    /** Visits every warm sealed banya room in {@code level} (never leaks unsealed outdoor space). */
+    public static void visitWarmRooms(ServerLevel level, @Nullable BlockPos near, int maxDistManhattan,
+                                      PechRooms.RoomVisitor visitor) {
+        Set<BlockPos> stoves = STOVES.get(level.dimension());
+        if (stoves == null || stoves.isEmpty()) return;
+        for (BlockPos stove : stoves) {
+            if (near != null && stove.distManhattan(near) > maxDistManhattan) continue;
+            if (!level.isLoaded(stove) || !(level.getBlockEntity(stove) instanceof KamenkaBlockEntity be)) continue;
+            float c = be.roomC();
+            if (Float.isNaN(c) || c <= 2.0f) continue;
+            RoomScan.Result room = be.room(), heat = be.heatRoom();
+            if (room == null) continue;
+            RoomScan.Result enclosed = room.sealed() ? room : (heat != null && heat != room ? heat : null);
+            if (enclosed != null) visitor.visit(stove, enclosed, c);
+        }
+    }
+
     public static void clear() {
         STOVES.clear();
         LAST_COUGH.clear();

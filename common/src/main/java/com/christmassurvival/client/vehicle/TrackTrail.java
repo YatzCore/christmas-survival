@@ -5,6 +5,7 @@ import java.util.Deque;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.function.Predicate;
 
 /**
  * Pure data model & lifecycle manager for persistent snow and ice tracks left by Ice Skates, Sleds, and Horse
@@ -180,6 +181,19 @@ public final class TrackTrail {
         if (gameTick % 100 == 0 && !anchors.isEmpty()) {
             anchors.values().removeIf(a -> gameTick - a.tick > MAX_ANCHOR_GAP_TICKS * 4 || gameTick < a.tick);
         }
+    }
+
+    /** Removes track segments whose supporting snow or ice surface no longer exists (e.g. broken or thawed blocks). */
+    public int pruneUnsupported(Predicate<Segment> isSupported) {
+        int removed = 0;
+        Iterator<Segment> it = segments.iterator();
+        while (it.hasNext()) {
+            if (!isSupported.test(it.next())) {
+                it.remove();
+                removed++;
+            }
+        }
+        return removed;
     }
 
     public Iterable<Segment> segments() {

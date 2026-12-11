@@ -7,6 +7,7 @@ import com.christmassurvival.block.ThinIceBlock;
 import com.christmassurvival.config.ModConfig;
 import com.christmassurvival.karma.NaughtyListSavedData;
 import com.christmassurvival.registry.ModBlocks;
+import com.christmassurvival.thermal.HeatMelt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
@@ -129,7 +130,7 @@ public final class WorldSnowEngine {
     // ==================== CONTINUOUS WORLD-SPACE SNOW NOISE ====================
 
     /** Deterministic fast integer hash -> [0.0, 1.0]. */
-    private static float hash2D(int ix, int iz) {
+    public static float hash2D(int ix, int iz) {
         int h = ix * 374761393 + iz * 668265263;
         h = (h ^ (h >>> 13)) * 1274126177;
         h = h ^ (h >>> 16);
@@ -137,7 +138,7 @@ public final class WorldSnowEngine {
     }
 
     /** Allocation-free 2D smooth value noise in [0.0, 1.0], continuous across all chunk borders. */
-    private static float valueNoise2D(float x, float z) {
+    public static float valueNoise2D(float x, float z) {
         int x0 = (int) Math.floor(x);
         int z0 = (int) Math.floor(z);
         float fx = x - x0;
@@ -575,7 +576,7 @@ public final class WorldSnowEngine {
                 g.cellPos[i] = icePos;
                 if (!precipGrid[lx >> 2][lz >> 2]) continue; // dry biome: never freezes
                 int light = level.getBrightness(LightLayer.BLOCK, icePos);
-                if (light >= lightCutoff) continue; // lit: never freezes
+                if (light >= lightCutoff || HeatMelt.preventsIce(level, icePos)) continue; // lit or warmed: never freezes
                 any = true;
                 g.cellMax[i] = IceField.maxStageForLight(light, lakeIceLightBlock(level, icePos));
                 g.depth[i] = waterDepth(chunk, icePos);
@@ -983,7 +984,7 @@ public final class WorldSnowEngine {
     private static ColumnTarget resolveSnowTarget(ServerLevel level, LevelChunk chunk,
                                                   BlockPos top, BlockPos belowPos, BlockState belowState,
                                                   int lightCutoff) {
-        if (level.getBrightness(LightLayer.BLOCK, top) >= lightCutoff) return null;
+        if (level.getBrightness(LightLayer.BLOCK, top) >= lightCutoff || HeatMelt.preventsSnow(level, top)) return null;
 
         BlockState hereState = chunk.getBlockState(top);
         int hereLayers = SnowIcePhysics.getSnowLayers(hereState);
@@ -997,7 +998,7 @@ public final class WorldSnowEngine {
             belowPos = top.below();
             belowState = chunk.getBlockState(belowPos);
             belowLayers = SnowIcePhysics.getSnowLayers(belowState);
-            if (level.getBrightness(LightLayer.BLOCK, top) >= lightCutoff) return null;
+            if (level.getBrightness(LightLayer.BLOCK, top) >= lightCutoff || HeatMelt.preventsSnow(level, top)) return null;
         }
         return new ColumnTarget(top, hereState, belowState, belowLayers);
     }
@@ -1057,7 +1058,7 @@ public final class WorldSnowEngine {
         if (seasonOn) {
             if (cur == IceField.Stage.LAKE) return false;
             int light = level.getBrightness(LightLayer.BLOCK, icePos);
-            if (light >= lightCutoff) return false; // lit water never freezes
+            if (light >= lightCutoff || HeatMelt.preventsIce(level, icePos)) return false; // lit or warmed water never freezes
             int depth = waterDepth(chunk, icePos);
             boolean flowing = isFlowing(level, icePos, st);
             int snowOnTop = SnowIcePhysics.getSnowLayers(chunk.getBlockState(icePos.above()));
@@ -1239,7 +1240,7 @@ public final class WorldSnowEngine {
                 if (directJump && target > 8 && baseTarget == 8) {
                     BlockPos above = top.above();
                     if (com.christmassurvival.block.GarlandLightNodeBlock.isOpen(level.getBlockState(above)) && level.canSeeSky(above)
-                            && level.getBrightness(LightLayer.BLOCK, above) < lightCutoff) {
+                            && level.getBrightness(LightLayer.BLOCK, above) < lightCutoff && !HeatMelt.preventsSnow(level, above)) {
                         int upper = Math.min(7, target - 8);
                         level.setBlock(above, Blocks.SNOW.defaultBlockState().setValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS, upper), Block.UPDATE_CLIENTS);
                     }
@@ -1257,7 +1258,7 @@ public final class WorldSnowEngine {
         if (hereLayers == 8 && target > 8) {
             BlockPos above = top.above();
             if (com.christmassurvival.block.GarlandLightNodeBlock.isOpen(level.getBlockState(above)) && level.canSeeSky(above)
-                    && level.getBrightness(LightLayer.BLOCK, above) < lightCutoff) {
+                    && level.getBrightness(LightLayer.BLOCK, above) < lightCutoff && !HeatMelt.preventsSnow(level, above)) {
                 int nextUpper = directJump ? Math.min(7, target - 8) : SnowRules.nextLayersToward(0, Math.min(7, target - 8));
                 level.setBlock(above, Blocks.SNOW.defaultBlockState().setValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS, nextUpper), Block.UPDATE_CLIENTS);
                 return true;
