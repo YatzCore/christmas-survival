@@ -125,7 +125,8 @@ public class PechBlockEntity extends BlockEntity {
     private void setLit(boolean lit) {
         if (level == null) return;
         BlockState here = getBlockState();
-        if (!(here.getBlock() instanceof PechBlock) || here.getValue(PechBlock.LIT) == lit) return;
+        if (!(here.getBlock() instanceof PechBlock) || here.getValue(PechBlock.PART) != PechPart.CONTROLLER) return;
+        if (here.getValue(PechBlock.LIT) == lit) return;
         Direction f = here.getValue(PechBlock.FACING);
         for (PechPart p : PechPart.values()) {
             BlockPos c = PechBlock.cell(worldPosition, f, p);
@@ -134,6 +135,7 @@ public class PechBlockEntity extends BlockEntity {
                 level.setBlock(c, st.setValue(PechBlock.LIT, lit), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             }
         }
+        if (level instanceof ServerLevel sl) com.christmassurvival.thermal.HeatMelt.markChunkDirty(sl, worldPosition);
     }
 
     // ---- cooking -------------------------------------------------------------------------------------------
@@ -240,6 +242,7 @@ public class PechBlockEntity extends BlockEntity {
     private void traceDraught(ServerLevel sl) {
         ChimneyTrace.Result r = trace(sl, worldPosition, getBlockState());
         if (fuelTicks > 0) ChimneyBlock.warm(sl, r);
+        else if (heat >= 40) ChimneyBlock.warmAtLeast(sl, r, 1);
         if (r.draught() != draught || r.length() != draughtLength) {
             draught = r.draught();
             draughtLength = r.length();
@@ -272,8 +275,14 @@ public class PechBlockEntity extends BlockEntity {
     /** Whether {@code pos} is in this stove's house (its last closed shape), warm or not. */
     public boolean inside(BlockPos pos) {
         if (Float.isNaN(roomC)) return false;
-        RoomScan.Result r = room != null && room.sealed() ? room : lastSealed;
+        RoomScan.Result r = thermalRoom();
         return r != null && r.contains(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    /** Enclosed room shape around the stove (never returns an unsealed outdoor spill). */
+    @Nullable
+    public RoomScan.Result thermalRoom() {
+        return room != null && room.sealed() ? room : lastSealed;
     }
 
     public float roomC() {
@@ -286,7 +295,7 @@ public class PechBlockEntity extends BlockEntity {
         if (!(level instanceof ServerLevel sl)) return;
         long time = sl.getGameTime();
         long phase = time + (pos.asLong() & 31L);
-        if (phase % 40L == 0L) {
+        if (be.room == null || phase % 40L == 0L) {
             // A stove missing its parts (an old one-block pech, or one cut by a mod) falls apart and drops itself
             if (!PechBlock.isComplete(sl, pos, state)) {
                 sl.destroyBlock(pos, true);

@@ -170,9 +170,16 @@ public class ChristmasSurvivalJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(ModItems.ICE_AUGER.get(), IceFishingCategory.TYPE);
     }
 
+    public static final int PECH_RECIPE_CLICK_X = 52;
+    public static final int PECH_RECIPE_CLICK_Y = 19;
+    public static final int PECH_RECIPE_CLICK_W = 72;
+    public static final int PECH_RECIPE_CLICK_H = 11;
+
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
-        registration.addRecipeClickArea(PechScreen.class, 48, 50, 80, 12,
+        // Upper oven arch above the 4 baking pots: avoids colliding with the hearth fuel tooltip at y=50
+        registration.addRecipeClickArea(PechScreen.class,
+                PECH_RECIPE_CLICK_X, PECH_RECIPE_CLICK_Y, PECH_RECIPE_CLICK_W, PECH_RECIPE_CLICK_H,
                 PechBakingCategory.TYPE, PechNicheDryingCategory.TYPE, RecipeTypes.SMOKING);
     }
 }

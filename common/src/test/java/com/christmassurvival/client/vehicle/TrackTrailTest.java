@@ -48,4 +48,23 @@ class TrackTrailTest {
         }
         assertEquals(0, trail.size(), "blizzard should bury exposed tracks well before 2000 ticks");
     }
+
+    @Test
+    void pruneUnsupportedRemovesSegmentsOverBrokenBlocks() {
+        TrackTrail trail = new TrackTrail();
+        for (int i = 0; i < 8; i++) {
+            trail.record(1L, i * 0.5, 64.018, 0.5, 0.04f,
+                    TrackTrail.SurfaceKind.ICE, TrackTrail.Style.SLEIGH_RUNNER, true, 1.0f, i);
+        }
+        assertEquals(7, trail.size());
+
+        // Simulate breaking the ice blocks between x = 1.0 and x = 2.5
+        int removed = trail.pruneUnsupported(seg -> !(seg.x0 >= 1.0 && seg.x0 <= 2.5) && !(seg.x1 >= 1.0 && seg.x1 <= 2.5));
+        assertTrue(removed >= 3);
+        assertEquals(7 - removed, trail.size());
+        for (TrackTrail.Segment seg : trail.segments()) {
+            assertFalse(seg.x0 >= 1.0 && seg.x0 <= 2.5);
+            assertFalse(seg.x1 >= 1.0 && seg.x1 <= 2.5);
+        }
+    }
 }

@@ -264,7 +264,8 @@ public final class SnowIcePhysics {
         }
 
         BlockPos hangPos = eavePos.below();
-        if (level.getBrightness(LightLayer.BLOCK, hangPos) >= 11) return;
+        if (level.getBrightness(LightLayer.BLOCK, hangPos) >= 11
+                || com.christmassurvival.thermal.HeatMelt.meltsAt(level, hangPos)) return;
         // Require open drop space underneath so icicles hang under real overhangs, not buried underground
         if (!level.getBlockState(hangPos.below()).isAir()) return;
 
@@ -423,7 +424,8 @@ public final class SnowIcePhysics {
         if (getSnowLayers(hitState) > 0) {
             dustPos = hitPos;
         }
-        if (level.getBrightness(LightLayer.BLOCK, dustPos) < 12) {
+        if (level.getBrightness(LightLayer.BLOCK, dustPos) < 12
+                && !com.christmassurvival.thermal.HeatMelt.meltsAt(level, dustPos)) {
             if (placeOrStackSnow(level, dustPos, 3, true, true)) {
                 level.sendParticles(ParticleTypes.SNOWFLAKE,
                         dustPos.getX() + 0.5, dustPos.getY() + 0.25, dustPos.getZ() + 0.5,

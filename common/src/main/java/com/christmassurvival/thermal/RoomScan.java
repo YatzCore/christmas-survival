@@ -52,6 +52,7 @@ public final class RoomScan {
         /** Open doors, trapdoors and gates inside the room. */
         public final long[] openings;
         public final int topY;
+        public final int minX, maxX, minY, maxY, minZ, maxZ;
 
         Result(Seal seal, LongOpenHashSet cells, LongArrayList order, List<Leak> leaks, LongArrayList openings) {
             this.seal = seal;
@@ -60,13 +61,26 @@ public final class RoomScan {
             this.order = order.toLongArray();
             this.leaks = List.copyOf(leaks);
             LongArrayList top = new LongArrayList();
-            int maxY = Integer.MIN_VALUE;
+            int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE;
+            int minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE;
+            int minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
             for (long c : this.order) {
                 int x = x(c), y = y(c), z = z(c);
-                maxY = Math.max(maxY, y);
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+                if (z < minZ) minZ = z;
+                if (z > maxZ) maxZ = z;
                 if (!cells.contains(pack(x, y + 1, z))) top.add(c);
             }
             this.ceiling = top.toLongArray();
+            this.minX = minX;
+            this.maxX = maxX;
+            this.minY = minY;
+            this.maxY = maxY;
+            this.minZ = minZ;
+            this.maxZ = maxZ;
             this.topY = maxY;
         }
 
