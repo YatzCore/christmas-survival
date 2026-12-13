@@ -41,9 +41,11 @@ public class ChristmasTreeRenderer implements BlockEntityRenderer<ChristmasTreeB
     }
 
     /**
-     * Fallback pass called from Fabric WorldRenderEvents.AFTER_ENTITIES so if Sodium/vanilla
-     * subchunk culling skipped the bottom block of a tall tree while the player looks high up,
-     * the tree is still rendered seamlessly at full world lighting!
+     * Renders Christmas trees during Fabric's {@code WorldRenderEvents.AFTER_ENTITIES} (which fires
+     * right BEFORE vanilla's {@code blockentities} pass) so Sodium/vanilla subchunk culling on the
+     * 1x1 base block can never hide tall canopies when looking up. Each handled position is recorded
+     * in {@link #RENDERED_THIS_FRAME} so {@link #render} skips it during {@code blockentities} instead
+     * of drawing a second overlapping copy (which caused severe z-fighting/flickering).
      */
     public static void renderMissedTrees(PoseStack poseStack, Camera camera, MultiBufferSource bufferSource, float partialTick) {
         Minecraft mc = Minecraft.getInstance();
@@ -53,7 +55,7 @@ public class ChristmasTreeRenderer implements BlockEntityRenderer<ChristmasTreeB
         Vec3 camPos = camera.getPosition();
         int camChunkX = ((int) Math.floor(camPos.x)) >> 4;
         int camChunkZ = ((int) Math.floor(camPos.z)) >> 4;
-        int chunkRadius = 4;
+        int chunkRadius = 8;
 
         for (int cx = camChunkX - chunkRadius; cx <= camChunkX + chunkRadius; cx++) {
             for (int cz = camChunkZ - chunkRadius; cz <= camChunkZ + chunkRadius; cz++) {
@@ -62,12 +64,12 @@ public class ChristmasTreeRenderer implements BlockEntityRenderer<ChristmasTreeB
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
                     if (!(be instanceof ChristmasTreeBlockEntity treeBe)) continue;
                     BlockPos pos = treeBe.getBlockPos();
-                    if (RENDERED_THIS_FRAME.contains(pos)) continue;
 
                     double distSq = pos.distToCenterSqr(camPos.x, camPos.y, camPos.z);
-                    if (distSq > 96.0 * 96.0) continue;
+                    if (distSq > 128.0 * 128.0) continue;
+                    if (!RENDERED_THIS_FRAME.add(pos.immutable())) continue;
 
-                    int light = LevelRenderer.getLightColor(level, pos.above(Math.min(2, treeBe.getStage().getHeightBlocks() - 1)));
+                    int light = computeTreeLight(level, pos, treeBe.getStage(), LevelRenderer.getLightColor(level, pos));
                     poseStack.pushPose();
                     poseStack.translate(pos.getX() - camPos.x, pos.getY() - camPos.y, pos.getZ() - camPos.z);
                     renderTreeGeometry(treeBe, partialTick, poseStack, bufferSource, light, OverlayTexture.NO_OVERLAY);
@@ -89,15 +91,21 @@ public class ChristmasTreeRenderer implements BlockEntityRenderer<ChristmasTreeB
 
     @Override
     public void render(ChristmasTreeBlockEntity be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
-        RENDERED_THIS_FRAME.add(be.getBlockPos());
-        // Sample light slightly above ground so snow/grass at feet doesn't darken the whole canopy
-        int treeLight = packedLight;
-        if (be.getLevel() != null) {
-            int sampleY = Math.min(2, be.getStage().getHeightBlocks() - 1);
-            int aboveLight = LevelRenderer.getLightColor(be.getLevel(), be.getBlockPos().above(sampleY));
-            treeLight = Math.max(packedLight, aboveLight);
+        // On Fabric, renderMissedTrees runs in WorldRenderEvents.AFTER_ENTITIES (before blockentities)
+        // and records every tree it draws. Skip here in the main pass to avoid double-rendering/z-fighting,
+        // while still rendering normally in Iris's shadow pass and on NeoForge (where RENDERED_THIS_FRAME is empty).
+        if (!ShaderCompat.isRenderingShadowPass() && RENDERED_THIS_FRAME.contains(be.getBlockPos())) {
+            return;
         }
+        int treeLight = computeTreeLight(be.getLevel(), be.getBlockPos(), be.getStage(), packedLight);
         renderTreeGeometry(be, partialTick, poseStack, bufferSource, treeLight, packedOverlay);
+    }
+
+    private static int computeTreeLight(net.minecraft.world.level.Level level, BlockPos pos, TreeStage stage, int baseLight) {
+        if (level == null) return baseLight;
+        int sampleY = Math.min(2, stage.getHeightBlocks() - 1);
+        int aboveLight = LevelRenderer.getLightColor(level, pos.above(sampleY));
+        return Math.max(baseLight, aboveLight);
     }
 
     private static void renderTreeGeometry(ChristmasTreeBlockEntity be, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
