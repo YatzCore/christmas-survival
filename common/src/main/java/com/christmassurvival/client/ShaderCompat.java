@@ -17,27 +17,49 @@ public final class ShaderCompat {
     private static boolean resolved;
     private static Object api;
     private static Method inUse;
+    private static Method shadowPass;
 
-    public static boolean isShaderPackActive() {
-        if (!resolved) {
-            resolved = true;
-            for (String name : new String[] {"net.irisshaders.iris.api.v0.IrisApi", "net.coderbot.iris.api.v0.IrisApi"}) {
+    private static void resolve() {
+        if (resolved) return;
+        resolved = true;
+        for (String name : new String[] {"net.irisshaders.iris.api.v0.IrisApi", "net.coderbot.iris.api.v0.IrisApi"}) {
+            try {
+                Class<?> c = Class.forName(name);
+                api = c.getMethod("getInstance").invoke(null);
+                inUse = c.getMethod("isShaderPackInUse");
                 try {
-                    Class<?> c = Class.forName(name);
-                    api = c.getMethod("getInstance").invoke(null);
-                    inUse = c.getMethod("isShaderPackInUse");
-                    break;
-                } catch (Throwable ignored) {
-                    api = null;
-                    inUse = null;
+                    shadowPass = c.getMethod("isRenderingShadowPass");
+                } catch (NoSuchMethodException ignored) {
+                    shadowPass = null;
                 }
+                break;
+            } catch (Throwable ignored) {
+                api = null;
+                inUse = null;
+                shadowPass = null;
             }
         }
+    }
+
+    public static boolean isShaderPackActive() {
+        resolve();
         if (inUse == null) return false;
         try {
             return (Boolean) inUse.invoke(api);
         } catch (Throwable t) {
             inUse = null;
+            return false;
+        }
+    }
+
+    /** Returns true while Iris/Oculus is rendering its shadow pass rather than the main camera pass. */
+    public static boolean isRenderingShadowPass() {
+        resolve();
+        if (shadowPass == null) return false;
+        try {
+            return (Boolean) shadowPass.invoke(api);
+        } catch (Throwable t) {
+            shadowPass = null;
             return false;
         }
     }
