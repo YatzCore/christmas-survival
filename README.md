@@ -15,7 +15,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-yellow?style=flat-square" alt="CC BY-NC-SA 4.0 License" /></a>
 </p>
 
-Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, programmable holiday lights, thermal survival, banya, festive food, ice fishing, and sleds.
+Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, programmable holiday lights, thermal survival, banya, festive food, ice fishing, pond hockey, wildlife, sculpting, and sleds.
 
 ---
 
@@ -54,6 +54,7 @@ Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, pro
 - **Festive Fir Trees:** Grow 5 sizes (*Potted Mini* up to 2×2 *Huge* via **Frostbloom Fertilizer**) and fill 7 functional decoration slots (baubles, ornaments, tinsel, garland, lights, bows, and size-matched stars).
 - **Wearables & Pets:** Dye **Ugly Sweaters** and apply up to 3 stencil layers (*Snowflake, Reindeer, Creeper, Krampus, Evil Snowman, Christmas Tree*) for themed set bonuses. Dye **Knit Scarves**, **Mittens**, and **Pop-Up Ice Tents**; equip wolves, cats, and mounts with winter outfits, collars, and **Reindeer Tack**.
 - **Gift Boxes & Presets:** Pack items, mobs, or prank traps into 4 gift box tiers with colored **Wrapping Paper**. Switch playstyle presets in-game between **Balanced Winter** *(default)*, **Normal**, **Cozy Builder** *(no frost damage, blizzards, or raids)*, **Harsh Survival**, and **Purely Decorative** *(visuals/items only)*.
+- **Ice & Snow Sculpting:** Use **Ice & Snow Chisels** on a **Sculpting Workbench** (90 preset sculptures across Small, Medium, and 2×2×2 Large sizes) or carve voxel-by-voxel freehand and paint glowing pigments with the **Aurora Brush**.
 
 ---
 
@@ -64,6 +65,7 @@ Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, pro
 - **Sleigh & Chest Sleigh:** 2-seat sleighs pulled by up to 2 tamed horses, donkeys, or mules (**Chest Sleigh** adds a built-in chest).
 - **Troika Sleigh:** Ornate sleigh pulled by up to 3 abreast horses, donkeys, or mules under a painted duga.
 - **Santa's Flying Sleigh:** 4 seats, 54-slot rear trunk, swaying lanterns, and a 5-reindeer V-team led by Rudolph — lift off (`Space`), descend (`Ctrl`), and trigger **Starlight Boost** (`Shift`).
+- **Wooden Skis & Reindeer Mounts:** Glide across deep snow and carve downhill with **Wooden Skis & Ski Poles**, or tame **Wild Reindeer** to ride and hitch to sleighs.
 - **Gorka Ice Slides:** Build custom sled runs and ramps using **Gorka Ice** blocks, slabs, and stairs.
 
 ---
@@ -89,6 +91,22 @@ Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, pro
 - **Ice Holes & Shelters:** Drill **Ice Holes** in thick lake ice with an **Ice Auger** (watch out for Thin Ice), set down a **Folding Ice Stool**, or pop up a dyeable 3×3×3 windproof **Ice Fishing Tent** over your holes.
 - **Rods, Lures & Tip-Ups:** Customize an **Ice Fishing Rod** with lures (**Mormyshka**, **Blesna**, **Stukalka**) and bait (*grain, berries, insects, live fish*), or leave baited **Tip-Up Flags (Zherlitsa)** on open holes that snap up when a predator strikes.
 - **Reeling & Catches:** Keep tension in the green zone during fish surges across 4 lake depths (*Shallows, Mid-Water, Drop-off, Deep Lake*) to land **Winter Perch**, **Frost Smelt**, **Northern Pike**, **Winter Burbot**, and **Royal Sturgeon** — complete with catch weights, Trophy variants, **Fish Trophy Plaques**, catch-and-release, and **Black Caviar**.
+
+---
+
+## Winter Sports, Rituals & Music
+
+- **Pond Hockey & Curling:** Play frozen-lake hockey with physics-driven **Pucks**, animated **Hockey Sticks**, **3×2 Goal Nets** with scoreboard GUI, Red/Blue team gear & flags, **Rink Zone** snow clearing, and **Curling Stones**.
+- **Brass Gramophone & Light Sync:** Play **6 music rolls** and sync linked **Garland Controllers** and antlers to the beat, plus a rare **Christmas Survival** theme & Jukebox disc.
+- **Mailbox, Advent Calendar & Rituals:** Send **Wishlist Letters** in a **Festive Mailbox** (or receive Red-Stamped **DENIED** letters), pack 24-door **Advent Calendars**, pop **Christmas Crackers**, and celebrate **Midnight Chimes** and **Maslenitsa**.
+
+---
+
+## Wildlife, Greenhouses & Winter Almanac
+
+- **Living Wildlife & Folklore:** Attract **Bullfinches** to **Bird Feeders**, befriend **Domovoi & Bannik** hearth/banya spirits, wind up **Nutcracker Guardians**, fend off **Blizz-Wisps**, dress **Friendly Snowmen**, and trade with the **Winter Peddler**.
+- **Greenhouses & 3×3×3 Ice Cellars:** Keep winter crops and **Clementines** growing with a **Greenhouse Heater**, split/season firewood on a **Chopping Block**, and chill **Stroganina**, **Kholodets**, and **Plombir** in a **3×3×3 Ice Cellar**.
+- **Winter Almanac & Worldgen:** Browse the 9-chapter illustrated **Winter Almanac** (live recipes & 3D multiblock blueprints), unlock **126 advancements**, and explore 4 new winter landmarks.
 
 ---
 
