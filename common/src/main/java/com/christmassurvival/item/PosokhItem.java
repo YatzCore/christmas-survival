@@ -130,8 +130,9 @@ public class PosokhItem extends Item {
 
     private boolean tryFreezeColumn(ServerLevel level, BlockPos pos, BlockState lakeIce) {
         BlockState current = level.getBlockState(pos);
-        if (current.is(Blocks.WATER) && current.getFluidState().isSource()
+        if (com.christmassurvival.season.WorldSnowEngine.isFreezableWater(current)
                 && level.getBlockState(pos.above()).isAir()) {
+            com.christmassurvival.season.WorldSnowEngine.trimSubmergedAlgaeBelow(level, pos, current);
             level.setBlockAndUpdate(pos, lakeIce);
             return true;
         }
@@ -157,6 +158,13 @@ public class PosokhItem extends Item {
         }
         level.playSound(null, center, SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 0.95f, 0.85f);
         level.sendParticles(ParticleTypes.SNOWFLAKE, c.x, c.y + 0.7, c.z, 45, 2.2, 0.4, 2.2, 0.05);
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack toRepair, ItemStack repair) {
+        return (com.christmassurvival.registry.ModItems.FROSTLIGHT_SHARD != null
+                && repair.is(com.christmassurvival.registry.ModItems.FROSTLIGHT_SHARD.get()))
+                || super.isValidRepairItem(toRepair, repair);
     }
 
     @Override

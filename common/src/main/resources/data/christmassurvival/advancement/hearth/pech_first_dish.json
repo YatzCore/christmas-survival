@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:kasha"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.pech_first_dish.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.pech_first_dish.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:kasha",
+              "christmassurvival:ukha",
+              "christmassurvival:uzvar"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/pech_lit"
+}

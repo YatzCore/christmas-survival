@@ -2,6 +2,7 @@ package com.christmassurvival.client.wearable;
 
 import com.christmassurvival.client.vehicle.TrackRenderer;
 import com.christmassurvival.wearable.IceSkates;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,15 +15,15 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Client-side skating controller, audio, ice-shaving spray, persistent blade tracks, and FOV boost for Ice Skates.
- * Runs {@link #beforeTravel} right before vanilla {@code jumpFromGround()}/{@code travel()} so Skating Leaps and
- * crisp edge carving take effect cleanly on the same tick, and {@link #afterTravel} right after {@code travel()} so
- * vanilla's 0.892 ice friction doesn't eat our silky glide momentum.
+ * Preserves sustained sprinting cleanly across 1–2 layer snow patches and ice seams without vanilla horizontalCollision cancel.
  */
 public final class IceSkatesClient {
     private static boolean airborneLeap;
     private static boolean wasOnIce;
     private static boolean activeThisTick;
     private static boolean hadStoredVel;
+    private static boolean skateSprintActive;
+    private static double prevPosX, prevPosZ;
     private static double storedVx, storedVz;
     private static double intendedVx, intendedVz;
     private static int scrapeCooldown;
@@ -61,10 +62,8 @@ public final class IceSkatesClient {
         double vx0 = hadStoredVel ? storedVx : v.x;
         double vz0 = hadStoredVel ? storedVz : v.z;
 
-        // Not on ice, not coasting onto snow at speed, and not mid-leap: hand back to vanilla cleanly
         if (!onIce && !airborneLeap && !(onSnow && Math.hypot(vx0, vz0) > 0.24)) {
             if (onGround && onSnow && Math.hypot(v.x, v.z) > 0.04) {
-                // Walking slowly on snow with skates still leaves subtle twin skate lines in the snow
                 TrackRenderer.recordSkates(level, player.getId(), player.getX(), player.getY(), player.getZ(),
                         player.getYRot(), Math.hypot(v.x, v.z), false, false, false, level.getGameTime());
             } else {
@@ -72,22 +71,32 @@ public final class IceSkatesClient {
             }
             hadStoredVel = false;
             wasOnIce = false;
+            skateSprintActive = false;
             lastGlideSpeed = Math.max(0, lastGlideSpeed * 0.8);
             return;
         }
 
-        // Read un-scaled directional keys so Sneak doesn't crush our Power-Carve strafe input to 0.3x
         float fwdInput = (player.input.up ? 1.0f : 0.0f) - (player.input.down ? 1.0f : 0.0f);
         float strafeInput = (player.input.left ? 1.0f : 0.0f) - (player.input.right ? 1.0f : 0.0f);
         boolean sneaking = player.input.shiftKeyDown;
         boolean jumping = player.input.jumping;
+        boolean sprintKey = Minecraft.getInstance().options.keySprint.isDown();
+        boolean canHungerSprint = player.getAbilities().mayfly || player.getFoodData().getFoodLevel() > 6;
+
+        skateSprintActive = IceSkates.resolveSprintState(
+                skateSprintActive, player.isSprinting(), sprintKey,
+                fwdInput, sneaking, player.isUsingItem(), canHungerSprint);
+
+        if (skateSprintActive && !player.isSprinting()) {
+            player.setSprinting(true);
+        }
 
         IceSkates.Result r = IceSkates.step(
                 vx0, v.y, vz0,
                 player.getYRot(),
                 fwdInput,
                 strafeInput,
-                player.isSprinting() || (fwdInput > 0 && player.isSprinting()),
+                skateSprintActive,
                 sneaking,
                 jumping,
                 onGround,
@@ -98,16 +107,18 @@ public final class IceSkatesClient {
         );
 
         activeThisTick = true;
+        prevPosX = player.getX();
+        prevPosZ = player.getZ();
         intendedVx = r.vx();
         intendedVz = r.vz();
-        player.setDeltaMovement(r.vx(), r.vy(), r.vz());
+        // Keep a balanced travel velocity so vanilla travel() doesn't overshoot >0.95 b/t while still moving crisply
+        player.setDeltaMovement(r.vx() * 0.90, r.vy(), r.vz() * 0.90);
         double speed = Math.hypot(r.vx(), r.vz());
         lastGlideSpeed = speed;
         wasOnIce = onIce;
 
         if (r.leaped()) {
             airborneLeap = true;
-            // Prevent vanilla jumpFromGround() from overwriting our skating leap velocity
             player.input.jumping = false;
             TrackRenderer.breakSkates(player.getId());
             level.playLocalSound(player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP,
@@ -116,7 +127,6 @@ public final class IceSkatesClient {
             return;
         }
 
-        // Record crisp persistent etched skate lines on ice & snow while grounded
         if (onGround && (onIce || onSnow)) {
             TrackRenderer.recordSkates(level, player.getId(), player.getX(), player.getY(), player.getZ(),
                     player.getYRot(), speed, onIce, r.hockeyStop(), r.powerCarve(), level.getGameTime());
@@ -162,19 +172,26 @@ public final class IceSkatesClient {
     }
 
     /**
-     * Runs at TAIL of LocalPlayer.aiStep() right after vanilla travel() finished moving the player: preserves our
-     * glide velocity unless the player bumped into a wall, preventing vanilla's end-of-travel ice friction from
-     * killing skating momentum.
+     * Runs at TAIL of LocalPlayer.aiStep(): ignores minor snow-step collisions so sprinting & glide
+     * never cut out on frosted ice patches, only stopping if the player actually hit a solid wall.
      */
     public static void afterTravel(LocalPlayer player) {
         if (!activeThisTick) return;
         activeThisTick = false;
         Vec3 post = player.getDeltaMovement();
-        if (player.horizontalCollision) {
+        double actualDist = Math.hypot(player.getX() - prevPosX, player.getZ() - prevPosZ);
+        double intendedDist = Math.hypot(intendedVx, intendedVz);
+
+        if (IceSkates.isRealWallCollision(player.horizontalCollision, actualDist, intendedDist)) {
             storedVx = post.x;
             storedVz = post.z;
             hadStoredVel = true;
+            skateSprintActive = false;
             return;
+        }
+
+        if (skateSprintActive && !player.isSprinting()) {
+            player.setSprinting(true);
         }
         storedVx = intendedVx;
         storedVz = intendedVz;
@@ -190,6 +207,7 @@ public final class IceSkatesClient {
         wasOnIce = false;
         activeThisTick = false;
         hadStoredVel = false;
+        skateSprintActive = false;
         lastGlideSpeed = 0.0;
     }
 

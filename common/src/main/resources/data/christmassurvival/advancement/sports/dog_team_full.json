@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:sled_bells"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.dog_team_full.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.dog_team_full.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "full": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "hitch_dog_team_full"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/dog_team_start"
+}

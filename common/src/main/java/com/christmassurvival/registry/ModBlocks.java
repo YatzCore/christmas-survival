@@ -98,6 +98,34 @@ public final class ModBlocks {
     public static Supplier<com.christmassurvival.block.PlacedDishBlock> PLACED_JELLIED_FISH;
     public static Supplier<com.christmassurvival.block.PlacedBlinyBlock> PLACED_FISH_CUTLETS;
 
+    // Living Winter Wildlife
+    public static Supplier<com.christmassurvival.block.BirdFeederBlock> BIRD_FEEDER;
+    public static Supplier<com.christmassurvival.block.IceLanternBlock> ICE_LANTERN;
+
+    // Cozy Building, Winter Craft & Survival Loops
+    public static Supplier<com.christmassurvival.block.CarvedIceLanternBlock> CARVED_ICE_LANTERN;
+    public static Supplier<com.christmassurvival.block.WinterSculptureBlock> ICE_SCULPTURE;
+    public static Supplier<com.christmassurvival.block.WinterSculptureBlock> SNOW_SCULPTURE;
+    public static Supplier<com.christmassurvival.block.CarvedVoxelBlock> CARVED_ICE;
+    public static Supplier<com.christmassurvival.block.CarvedVoxelBlock> CARVED_SNOW;
+    public static Supplier<com.christmassurvival.block.ChoppingBlock> CHOPPING_BLOCK;
+    public static Supplier<com.christmassurvival.block.FirewoodPileBlock> FIREWOOD_PILE;
+    public static Supplier<com.christmassurvival.block.ClementineSaplingBlock> CLEMENTINE_SAPLING;
+    public static Supplier<com.christmassurvival.block.ClementineLeavesBlock> CLEMENTINE_LEAVES;
+    public static Supplier<com.christmassurvival.block.IceCellarBoxBlock> ICE_CELLAR_BOX;
+    public static Supplier<com.christmassurvival.block.IceCellarPartBlock> ICE_CELLAR_PART;
+    public static Supplier<com.christmassurvival.block.GreenhouseHeaterBlock> GREENHOUSE_HEATER;
+    public static Supplier<com.christmassurvival.block.PlacedDishBlock> PLACED_STROGANINA;
+    public static Supplier<com.christmassurvival.block.PlacedDishBlock> PLACED_KHOLODETS;
+
+    // Pillar IV: Festive Rituals, Sports & Correspondence
+    public static Supplier<com.christmassurvival.block.BrassGramophoneBlock> BRASS_GRAMOPHONE;
+    public static Supplier<com.christmassurvival.block.HockeyGoalBlock> HOCKEY_GOAL;
+    public static Supplier<com.christmassurvival.block.CurlingHouseBlock> CURLING_HOUSE;
+    public static Supplier<com.christmassurvival.block.FestiveMailboxBlock> FESTIVE_MAILBOX;
+    public static Supplier<com.christmassurvival.block.AdventCalendarBlock> ADVENT_CALENDAR;
+    public static Supplier<com.christmassurvival.block.MaslenitsaEffigyBlock> MASLENITSA_EFFIGY;
+
     public static final TagKey<Block> HEAT_SOURCES = TagKey.create(Registries.BLOCK, com.christmassurvival.ChristmasSurvival.id("heat_sources"));
 
     private ModBlocks() {}
@@ -689,5 +717,211 @@ public final class ModBlocks {
     private static int treeLight(boolean lit, LightPower power) {
         if (!lit || power == LightPower.OFF) return 0;
         return power == LightPower.DIM ? 8 : 14;
+    }
+
+    public static com.christmassurvival.block.BirdFeederBlock createBirdFeeder() {
+        return new com.christmassurvival.block.BirdFeederBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .strength(1.2f)
+                .sound(SoundType.WOOD)
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.IceLanternBlock createIceLantern() {
+        return new com.christmassurvival.block.IceLanternBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.ICE)
+                .strength(2.5f)
+                .sound(SoundType.GLASS)
+                .lightLevel(s -> 14)
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.CarvedIceLanternBlock createCarvedIceLantern() {
+        return new com.christmassurvival.block.CarvedIceLanternBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.ICE)
+                .strength(1.8f)
+                .sound(SoundType.GLASS)
+                .lightLevel(s -> 14)
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.WinterSculptureBlock createIceSculpture() {
+        return new com.christmassurvival.block.WinterSculptureBlock(true, BlockBehaviour.Properties.of()
+                .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                .mapColor(MapColor.ICE)
+                .strength(1.5f)
+                .sound(SoundType.GLASS)
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.WinterSculptureBlock createSnowSculpture() {
+        return new com.christmassurvival.block.WinterSculptureBlock(false, BlockBehaviour.Properties.of()
+                .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                .mapColor(MapColor.SNOW)
+                .strength(0.6f)
+                .sound(SoundType.SNOW)
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.CarvedVoxelBlock createCarvedIce() {
+        return new com.christmassurvival.block.CarvedVoxelBlock(false, BlockBehaviour.Properties.of()
+                .mapColor(MapColor.ICE)
+                .strength(1.2f)
+                .sound(SoundType.GLASS)
+                .dynamicShape()
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.CarvedVoxelBlock createCarvedSnow() {
+        return new com.christmassurvival.block.CarvedVoxelBlock(true, BlockBehaviour.Properties.of()
+                .mapColor(MapColor.SNOW)
+                .strength(0.4f)
+                .sound(SoundType.SNOW)
+                .dynamicShape()
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.ChoppingBlock createChoppingBlock() {
+        return new com.christmassurvival.block.ChoppingBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .strength(2.0f)
+                .sound(SoundType.WOOD)
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.FirewoodPileBlock createFirewoodPile() {
+        return new com.christmassurvival.block.FirewoodPileBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .strength(1.2f)
+                .sound(SoundType.WOOD)
+                .randomTicks()
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.ClementineSaplingBlock createClementineSapling() {
+        return new com.christmassurvival.block.ClementineSaplingBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .noCollission()
+                .randomTicks()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .pushReaction(PushReaction.DESTROY));
+    }
+
+    public static com.christmassurvival.block.ClementineLeavesBlock createClementineLeaves() {
+        return new com.christmassurvival.block.ClementineLeavesBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .strength(0.2f)
+                .randomTicks()
+                .sound(SoundType.GRASS)
+                .noOcclusion()
+                .ignitedByLava()
+                .pushReaction(PushReaction.DESTROY));
+    }
+
+    public static com.christmassurvival.block.IceCellarBoxBlock createIceCellarBox() {
+        return new com.christmassurvival.block.IceCellarBoxBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.ICE)
+                .strength(2.0f)
+                .sound(SoundType.WOOD)
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.IceCellarPartBlock createIceCellarPart() {
+        return new com.christmassurvival.block.IceCellarPartBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.ICE)
+                .strength(2.0f)
+                .sound(SoundType.GLASS)
+                .lightLevel(s -> s.getValue(com.christmassurvival.block.IceCellarPartBlock.ROLE)
+                        == com.christmassurvival.thermal.IceCellarRules.VaultRole.FRONT_CENTER ? 7 : 0));
+    }
+
+    public static com.christmassurvival.block.GreenhouseHeaterBlock createGreenhouseHeater() {
+        return new com.christmassurvival.block.GreenhouseHeaterBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(2.5f)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+                .lightLevel(s -> s.getValue(com.christmassurvival.block.GreenhouseHeaterBlock.LIT) ? 11 : 0));
+    }
+
+    public static com.christmassurvival.block.BrassGramophoneBlock createBrassGramophone() {
+        return new com.christmassurvival.block.BrassGramophoneBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .strength(2.0f)
+                .sound(SoundType.WOOD)
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.HockeyGoalBlock createHockeyGoal() {
+        return new com.christmassurvival.block.HockeyGoalBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_RED)
+                .strength(1.8f)
+                .sound(SoundType.METAL)
+                .noOcclusion()
+                .lightLevel(s -> s.getValue(com.christmassurvival.block.HockeyGoalBlock.FLASHING)
+                        && s.getValue(com.christmassurvival.block.HockeyGoalBlock.ROLE) == com.christmassurvival.block.HockeyGoalPartRole.TOP_CENTER ? 14 : 0));
+    }
+
+    public static com.christmassurvival.block.FestiveMailboxBlock createFestiveMailbox() {
+        return new com.christmassurvival.block.FestiveMailboxBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_RED)
+                .strength(2.0f)
+                .sound(SoundType.METAL)
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.CurlingHouseBlock createCurlingHouse() {
+        return new com.christmassurvival.block.CurlingHouseBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.ICE)
+                .strength(0.4f)
+                .sound(SoundType.GLASS)
+                .noOcclusion()
+                .noCollission());
+    }
+
+    public static com.christmassurvival.block.AdventCalendarBlock createAdventCalendar() {
+        return new com.christmassurvival.block.AdventCalendarBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_GREEN)
+                .strength(1.0f)
+                .sound(SoundType.WOOD)
+                .noOcclusion());
+    }
+
+    public static com.christmassurvival.block.MaslenitsaEffigyBlock createMaslenitsaEffigy() {
+        return new com.christmassurvival.block.MaslenitsaEffigyBlock(BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_YELLOW)
+                .strength(0.8f)
+                .sound(SoundType.GRASS)
+                .noOcclusion()
+                .lightLevel(s -> s.getValue(com.christmassurvival.block.MaslenitsaEffigyBlock.BURNING) ? 15 : 0));
+    }
+
+    public static com.christmassurvival.block.PlacedDishBlock createPlacedStroganina() {
+        return new com.christmassurvival.block.PlacedDishBlock(bowlProps(),
+                new com.christmassurvival.block.PlacedDishBlock.Spec(
+                        () -> ModItems.STROGANINA.get(), () -> net.minecraft.world.item.Items.BOWL,
+                        false, false, false, 8, 0.8f, 0f, 5f, 0f, true,
+                        sp -> {
+                            sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                    net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 20 * 25, 0));
+                            sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                    net.minecraft.world.effect.MobEffects.WATER_BREATHING, 20 * 45, 0));
+                        },
+                        BOWL_SHAPE));
+    }
+
+    public static com.christmassurvival.block.PlacedDishBlock createPlacedKholodets() {
+        return new com.christmassurvival.block.PlacedDishBlock(bowlProps(),
+                new com.christmassurvival.block.PlacedDishBlock.Spec(
+                        () -> ModItems.KHOLODETS.get(), () -> net.minecraft.world.item.Items.BOWL,
+                        false, false, false, 9, 0.85f, 5f, 5f, 0f, true,
+                        sp -> {
+                            sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                    net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 20 * 35, 0));
+                            sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                                    net.minecraft.world.effect.MobEffects.REGENERATION, 20 * 10, 0));
+                        },
+                        BOWL_SHAPE));
     }
 }

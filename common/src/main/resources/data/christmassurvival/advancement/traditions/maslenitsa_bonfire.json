@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:maslenitsa_effigy"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.maslenitsa_bonfire.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.maslenitsa_bonfire.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ignite": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "maslenitsa_ignited"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/midnight_chimes"
+}

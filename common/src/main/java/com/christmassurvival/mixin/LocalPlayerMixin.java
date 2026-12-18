@@ -2,6 +2,7 @@ package com.christmassurvival.mixin;
 
 import com.christmassurvival.client.vehicle.VehicleKeys;
 import com.christmassurvival.client.wearable.IceSkatesClient;
+import com.christmassurvival.client.wearable.SkisClient;
 import com.christmassurvival.network.SledInputPayload;
 import com.christmassurvival.platform.Services;
 import com.christmassurvival.vehicle.SledControls;
@@ -43,13 +44,24 @@ public abstract class LocalPlayerMixin {
             }
         } else {
             IceSkatesClient.beforeTravel(self);
+            SkisClient.beforeTravel(self);
         }
         christmassurvival$wasRidingSled = ridingSled;
     }
 
     @Inject(method = "aiStep", at = @At("TAIL"))
     private void christmassurvival$afterIceSkatesTravel(CallbackInfo ci) {
-        IceSkatesClient.afterTravel((LocalPlayer) (Object) this);
+        LocalPlayer self = (LocalPlayer) (Object) this;
+        IceSkatesClient.afterTravel(self);
+        SkisClient.afterTravel(self);
+        com.christmassurvival.client.sports.HockeyAnimation.clientTick();
+        if (com.christmassurvival.client.sports.HockeyAnimation.isHockeyStick(self.getMainHandItem())
+                && self.swinging && self.swingTime == 1) {
+            if (com.christmassurvival.client.sports.HockeyAnimation.shouldSendSwingPacket()) {
+                com.christmassurvival.client.sports.HockeyAnimation.triggerShotFollowThrough(false);
+                Services.PLATFORM.sendToServer(new com.christmassurvival.network.HockeyStickSwingPayload(self.isShiftKeyDown()));
+            }
+        }
     }
 
     @Inject(method = "rideTick", at = @At("HEAD"))

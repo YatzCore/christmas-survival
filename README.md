@@ -119,6 +119,12 @@ Brings the Christmas and winter vibe into Minecraft 1.21.1: dynamic weather, pro
 
 ---
 
+## Music & Credits
+
+- **Original Music (`Christmas Survival` theme & music disc):** Composed by **klanossxx** — [https://t.me/klanossxx](https://t.me/klanossxx)
+
+---
+
 ## Download & Build
 
 Download `.jar` files from [**GitHub Releases**](https://github.com/YatzCore/christmas-survival/releases), or build from source with **Java 21**:

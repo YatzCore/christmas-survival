@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:hockey_goal"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.pond_hockey_goal.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.pond_hockey_goal.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "goal": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "hockey_goal_scored"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/hockey_slapshot"
+}

@@ -22,6 +22,7 @@ public class PlayerKarmaRecord {
     private long lastTreatDay = -999L;
     private long lastMorozVisitDay = -999L;
     private boolean hasPassedMorozko = false;
+    private boolean hasReceivedAlmanac = false;
     private int lastEpiphanyYear = -1;
     private boolean pendingMorningDelivery = false;
     private final Deque<DeedEntry> history = new ArrayDeque<>();
@@ -77,6 +78,14 @@ public class PlayerKarmaRecord {
 
     public void setHasPassedMorozko(boolean passed) {
         this.hasPassedMorozko = passed;
+    }
+
+    public boolean hasReceivedAlmanac() {
+        return hasReceivedAlmanac;
+    }
+
+    public void setHasReceivedAlmanac(boolean received) {
+        this.hasReceivedAlmanac = received;
     }
 
     public int getLastEpiphanyYear() {
@@ -138,6 +147,7 @@ public class PlayerKarmaRecord {
         tag.putLong("lastTreatDay", lastTreatDay);
         tag.putLong("lastMorozVisitDay", lastMorozVisitDay);
         tag.putBoolean("hasPassedMorozko", hasPassedMorozko);
+        tag.putBoolean("hasReceivedAlmanac", hasReceivedAlmanac);
         tag.putInt("lastEpiphanyYear", lastEpiphanyYear);
         tag.putBoolean("pendingMorningDelivery", pendingMorningDelivery);
 
@@ -156,6 +166,7 @@ public class PlayerKarmaRecord {
         record.lastTreatDay = tag.contains("lastTreatDay") ? tag.getLong("lastTreatDay") : -999L;
         record.lastMorozVisitDay = tag.contains("lastMorozVisitDay") ? tag.getLong("lastMorozVisitDay") : -999L;
         record.hasPassedMorozko = tag.getBoolean("hasPassedMorozko");
+        record.hasReceivedAlmanac = tag.getBoolean("hasReceivedAlmanac");
         record.lastEpiphanyYear = tag.contains("lastEpiphanyYear") ? tag.getInt("lastEpiphanyYear") : -1;
         record.pendingMorningDelivery = tag.getBoolean("pendingMorningDelivery");
 

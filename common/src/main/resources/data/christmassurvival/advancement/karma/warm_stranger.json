@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:campfire"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.warm_stranger.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.warm_stranger.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "warm": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "warm_stranger"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/rescue_frozen_mob"
+}

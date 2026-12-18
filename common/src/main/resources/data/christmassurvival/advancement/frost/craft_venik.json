@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:venik"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.craft_venik.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.craft_venik.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:venik"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/banya_room"
+}

@@ -3,7 +3,11 @@ package com.christmassurvival.lights;
 import com.christmassurvival.block.ChristmasTreeBlock;
 import com.christmassurvival.block.ChristmasTreeBlockEntity;
 import com.christmassurvival.block.ChristmasTreePartBlock;
+import com.christmassurvival.block.LightGlow;
 import com.christmassurvival.block.LightPower;
+import com.christmassurvival.music.MusicBeatShow;
+import com.christmassurvival.music.MusicTrack;
+import com.christmassurvival.network.SyncMusicShowPayload;
 import com.christmassurvival.network.YolkaShowPayload;
 import com.christmassurvival.platform.Services;
 import net.minecraft.core.BlockPos;
@@ -35,6 +39,7 @@ public final class LightShowOverride {
             BlockPos treePos,
             ResourceKey<Level> dimension,
             YolkaShowSequence.Kind kind,
+            @Nullable MusicTrack musicTrack,
             long startGameTime,
             int durationTicks
     ) {
@@ -45,6 +50,22 @@ public final class LightShowOverride {
         public boolean isExpired(long currentGameTime) {
             return currentGameTime >= startGameTime + durationTicks;
         }
+    }
+
+    public static LightShow.BulbState bulb(ActiveShow show, float animTicks, int bulbIndex) {
+        float elapsed = animTicks - show.startGameTime();
+        if (show.musicTrack() != null) {
+            return MusicBeatShow.bulb(show.musicTrack(), elapsed, bulbIndex);
+        }
+        return YolkaShowSequence.bulb(show.kind(), elapsed, bulbIndex);
+    }
+
+    public static LightGlow blockGlow(ActiveShow show, long gameTime, int chaseIndex, int firstBulbIndex) {
+        long elapsed = gameTime - show.startGameTime();
+        if (show.musicTrack() != null) {
+            return MusicBeatShow.blockGlow(show.musicTrack(), elapsed, chaseIndex, firstBulbIndex);
+        }
+        return YolkaShowSequence.blockGlow(show.kind(), elapsed, chaseIndex, firstBulbIndex);
     }
 
     private static final Map<UUID, ActiveShow> SERVER_GROUP_SHOWS = new ConcurrentHashMap<>();
@@ -58,7 +79,7 @@ public final class LightShowOverride {
     public static void startShow(ServerLevel level, @Nullable UUID groupId, BlockPos treePos, YolkaShowSequence.Kind kind) {
         long start = level.getGameTime();
         int duration = kind.durationTicks();
-        ActiveShow show = new ActiveShow(groupId, treePos.immutable(), level.dimension(), kind, start, duration);
+        ActiveShow show = new ActiveShow(groupId, treePos.immutable(), level.dimension(), kind, null, start, duration);
         if (groupId != null) {
             SERVER_GROUP_SHOWS.put(groupId, show);
             forceGroupPowerFull(level, groupId);
@@ -71,6 +92,48 @@ public final class LightShowOverride {
         double maxDistSq = 64.0 * 64.0;
         for (ServerPlayer sp : level.players()) {
             if (sp.blockPosition().distSqr(treePos) <= maxDistSq) {
+                Services.PLATFORM.sendToPlayer(sp, payload);
+            }
+        }
+    }
+
+    public static void startMusicShow(ServerLevel level, @Nullable UUID groupId, BlockPos sourcePos,
+                                      MusicTrack track, int durationTicks) {
+        long start = level.getGameTime();
+        ActiveShow show = new ActiveShow(groupId, sourcePos.immutable(), level.dimension(),
+                YolkaShowSequence.Kind.SHOW_CLASSIC, track, start, durationTicks);
+        if (groupId != null) {
+            SERVER_GROUP_SHOWS.put(groupId, show);
+            forceGroupPowerFull(level, groupId);
+        } else {
+            SERVER_TREE_SHOWS.put(sourcePos.immutable(), show);
+            if (level.getBlockEntity(sourcePos) instanceof ChristmasTreeBlockEntity) {
+                forceTreePowerFull(level, sourcePos);
+            }
+        }
+        SyncMusicShowPayload payload = new SyncMusicShowPayload(true, groupId, sourcePos.immutable(), track.ordinal(), start, durationTicks);
+        double maxDistSq = 64.0 * 64.0;
+        for (ServerPlayer sp : level.players()) {
+            if (sp.blockPosition().distSqr(sourcePos) <= maxDistSq) {
+                Services.PLATFORM.sendToPlayer(sp, payload);
+            }
+        }
+    }
+
+    public static void stopMusicShow(ServerLevel level, @Nullable UUID groupId, BlockPos sourcePos) {
+        if (groupId != null) {
+            ActiveShow removed = SERVER_GROUP_SHOWS.remove(groupId);
+            if (removed != null) {
+                LightGroup group = LightGroupsSavedData.get(level.getServer()).get(groupId);
+                if (group != null) LightApplier.applyGroup(level, group);
+            }
+        } else {
+            SERVER_TREE_SHOWS.entrySet().removeIf(e -> e.getValue().musicTrack() != null);
+        }
+        SyncMusicShowPayload payload = new SyncMusicShowPayload(false, groupId, sourcePos.immutable(), 0, level.getGameTime(), 0);
+        double maxDistSq = 64.0 * 64.0;
+        for (ServerPlayer sp : level.players()) {
+            if (sp.blockPosition().distSqr(sourcePos) <= maxDistSq) {
                 Services.PLATFORM.sendToPlayer(sp, payload);
             }
         }
@@ -147,6 +210,7 @@ public final class LightShowOverride {
                 payload.treePos(),
                 Level.OVERWORLD,
                 YolkaShowSequence.Kind.byOrdinal(payload.kindOrdinal()),
+                null,
                 payload.startGameTime(),
                 payload.durationTicks()
         );
@@ -154,6 +218,31 @@ public final class LightShowOverride {
             CLIENT_GROUP_SHOWS.put(payload.groupId(), show);
         } else {
             CLIENT_TREE_SHOWS.put(payload.treePos(), show);
+        }
+    }
+
+    public static void applyClientMusic(SyncMusicShowPayload payload) {
+        if (!payload.active()) {
+            if (payload.groupId() != null) {
+                CLIENT_GROUP_SHOWS.remove(payload.groupId());
+            }
+            CLIENT_TREE_SHOWS.entrySet().removeIf(e -> e.getValue().musicTrack() != null);
+            return;
+        }
+        MusicTrack track = MusicTrack.byOrdinal(payload.trackOrdinal());
+        ActiveShow show = new ActiveShow(
+                payload.groupId(),
+                payload.sourcePos(),
+                Level.OVERWORLD,
+                YolkaShowSequence.Kind.SHOW_CLASSIC,
+                track,
+                payload.startGameTime(),
+                payload.durationTicks()
+        );
+        if (payload.groupId() != null) {
+            CLIENT_GROUP_SHOWS.put(payload.groupId(), show);
+        } else {
+            CLIENT_TREE_SHOWS.put(payload.sourcePos(), show);
         }
     }
 

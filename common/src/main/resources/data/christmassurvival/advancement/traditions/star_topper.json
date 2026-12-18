@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:golden_star"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.star_topper.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.star_topper.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:small_star",
+              "christmassurvival:golden_star",
+              "christmassurvival:grand_star",
+              "christmassurvival:red_star"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/plant_festive_tree"
+}

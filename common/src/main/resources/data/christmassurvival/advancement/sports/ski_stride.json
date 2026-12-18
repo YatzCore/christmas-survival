@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ski_poles"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.ski_stride.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.ski_stride.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "push": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "ski_pole_push"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/wooden_skis_craft"
+}

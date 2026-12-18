@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:hot_cocoa"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.rescue_frozen_mob.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.rescue_frozen_mob.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rescue": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "rescue_frozen_mob"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/share_warm_drink"
+}

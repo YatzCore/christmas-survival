@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "facing=north,hanging=false,feed_level=0": {
+      "model": "christmassurvival:block/bird_feeder_standing_0"
+    },
+    "facing=north,hanging=false,feed_level=1": {
+      "model": "christmassurvival:block/bird_feeder_standing_1"
+    },
+    "facing=north,hanging=false,feed_level=2": {
+      "model": "christmassurvival:block/bird_feeder_standing_2"
+    },
+    "facing=north,hanging=false,feed_level=3": {
+      "model": "christmassurvival:block/bird_feeder_standing_3"
+    },
+    "facing=north,hanging=false,feed_level=4": {
+      "model": "christmassurvival:block/bird_feeder_standing_4"
+    },
+    "facing=north,hanging=true,feed_level=0": {
+      "model": "christmassurvival:block/bird_feeder_hanging_0"
+    },
+    "facing=north,hanging=true,feed_level=1": {
+      "model": "christmassurvival:block/bird_feeder_hanging_1"
+    },
+    "facing=north,hanging=true,feed_level=2": {
+      "model": "christmassurvival:block/bird_feeder_hanging_2"
+    },
+    "facing=north,hanging=true,feed_level=3": {
+      "model": "christmassurvival:block/bird_feeder_hanging_3"
+    },
+    "facing=north,hanging=true,feed_level=4": {
+      "model": "christmassurvival:block/bird_feeder_hanging_4"
+    },
+    "facing=east,hanging=false,feed_level=0": {
+      "model": "christmassurvival:block/bird_feeder_standing_0",
+      "y": 90
+    },
+    "facing=east,hanging=false,feed_level=1": {
+      "model": "christmassurvival:block/bird_feeder_standing_1",
+      "y": 90
+    },
+    "facing=east,hanging=false,feed_level=2": {
+      "model": "christmassurvival:block/bird_feeder_standing_2",
+      "y": 90
+    },
+    "facing=east,hanging=false,feed_level=3": {
+      "model": "christmassurvival:block/bird_feeder_standing_3",
+      "y": 90
+    },
+    "facing=east,hanging=false,feed_level=4": {
+      "model": "christmassurvival:block/bird_feeder_standing_4",
+      "y": 90
+    },
+    "facing=east,hanging=true,feed_level=0": {
+      "model": "christmassurvival:block/bird_feeder_hanging_0",
+      "y": 90
+    },
+    "facing=east,hanging=true,feed_level=1": {
+      "model": "christmassurvival:block/bird_feeder_hanging_1",
+      "y": 90
+    },
+    "facing=east,hanging=true,feed_level=2": {
+      "model": "christmassurvival:block/bird_feeder_hanging_2",
+      "y": 90
+    },
+    "facing=east,hanging=true,feed_level=3": {
+      "model": "christmassurvival:block/bird_feeder_hanging_3",
+      "y": 90
+    },
+    "facing=east,hanging=true,feed_level=4": {
+      "model": "christmassurvival:block/bird_feeder_hanging_4",
+      "y": 90
+    },
+    "facing=south,hanging=false,feed_level=0": {
+      "model": "christmassurvival:block/bird_feeder_standing_0",
+      "y": 180
+    },
+    "facing=south,hanging=false,feed_level=1": {
+      "model": "christmassurvival:block/bird_feeder_standing_1",
+      "y": 180
+    },
+    "facing=south,hanging=false,feed_level=2": {
+      "model": "christmassurvival:block/bird_feeder_standing_2",
+      "y": 180
+    },
+    "facing=south,hanging=false,feed_level=3": {
+      "model": "christmassurvival:block/bird_feeder_standing_3",
+      "y": 180
+    },
+    "facing=south,hanging=false,feed_level=4": {
+      "model": "christmassurvival:block/bird_feeder_standing_4",
+      "y": 180
+    },
+    "facing=south,hanging=true,feed_level=0": {
+      "model": "christmassurvival:block/bird_feeder_hanging_0",
+      "y": 180
+    },
+    "facing=south,hanging=true,feed_level=1": {
+      "model": "christmassurvival:block/bird_feeder_hanging_1",
+      "y": 180
+    },
+    "facing=south,hanging=true,feed_level=2": {
+      "model": "christmassurvival:block/bird_feeder_hanging_2",
+      "y": 180
+    },
+    "facing=south,hanging=true,feed_level=3": {
+      "model": "christmassurvival:block/bird_feeder_hanging_3",
+      "y": 180
+    },
+    "facing=south,hanging=true,feed_level=4": {
+      "model": "christmassurvival:block/bird_feeder_hanging_4",
+      "y": 180
+    },
+    "facing=west,hanging=false,feed_level=0": {
+      "model": "christmassurvival:block/bird_feeder_standing_0",
+      "y": 270
+    },
+    "facing=west,hanging=false,feed_level=1": {
+      "model": "christmassurvival:block/bird_feeder_standing_1",
+      "y": 270
+    },
+    "facing=west,hanging=false,feed_level=2": {
+      "model": "christmassurvival:block/bird_feeder_standing_2",
+      "y": 270
+    },
+    "facing=west,hanging=false,feed_level=3": {
+      "model": "christmassurvival:block/bird_feeder_standing_3",
+      "y": 270
+    },
+    "facing=west,hanging=false,feed_level=4": {
+      "model": "christmassurvival:block/bird_feeder_standing_4",
+      "y": 270
+    },
+    "facing=west,hanging=true,feed_level=0": {
+      "model": "christmassurvival:block/bird_feeder_hanging_0",
+      "y": 270
+    },
+    "facing=west,hanging=true,feed_level=1": {
+      "model": "christmassurvival:block/bird_feeder_hanging_1",
+      "y": 270
+    },
+    "facing=west,hanging=true,feed_level=2": {
+      "model": "christmassurvival:block/bird_feeder_hanging_2",
+      "y": 270
+    },
+    "facing=west,hanging=true,feed_level=3": {
+      "model": "christmassurvival:block/bird_feeder_hanging_3",
+      "y": 270
+    },
+    "facing=west,hanging=true,feed_level=4": {
+      "model": "christmassurvival:block/bird_feeder_hanging_4",
+      "y": 270
+    }
+  }
+}

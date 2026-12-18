@@ -186,12 +186,20 @@ public final class BanyaManager {
             s = state(player.getUUID());
         }
         if (seat != null && gain > 0f) s.rested = true;
-        int round = BanyaRules.step(s, gain, towel, cooling(level, player, body), DT, now);
+        BanyaRules.Cooling cool = cooling(level, player, body);
+        int round = BanyaRules.step(s, gain, towel, cool, DT, now);
         BanyaRules.Stage stage = s.stage();
 
+        if (gain > 0f && steam.black()) {
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.BLACK_BANYA_SURVIVED);
+        }
+
         if (gain > 0f) {
-            if (steam.honey() && steam.level() > 0 && !player.hasEffect(MobEffects.REGENERATION)) {
-                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 50, 0, true, true));
+            if (steam.honey() && steam.level() > 0) {
+                com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.BANYA_HONEY);
+                if (!player.hasEffect(MobEffects.REGENERATION)) {
+                    player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 50, 0, true, true));
+                }
             }
             if (towel && now % 40L == 0L) ThermalManager.applyWarmth(player, 0f, 0f, 30f);
         }
@@ -211,6 +219,9 @@ public final class BanyaManager {
         }
 
         if (round > 0) {
+            if (cool == BanyaRules.Cooling.ICE_HOLE) {
+                com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.BANYA_PRORUB_COMBO);
+            }
             rewardRound(level, player, round, s);
         } else {
             BanyaRules.Stage previous = LAST_STAGE.put(player.getUUID(), stage);
@@ -258,6 +269,7 @@ public final class BanyaManager {
     private static void rewardRound(ServerLevel level, ServerPlayer player, int round, BanyaRules.State s) {
         boolean contrast = s.contrast;
         float mult = BanyaRules.rewardMultiplier(s.contrast, s.rested, s.tea);
+        com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.BANYA_ROUND_1);
         s.rested = false;
         s.tea = false;
         player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, Math.round(20 * 30 * mult), 0));
@@ -265,6 +277,7 @@ public final class BanyaManager {
             player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, Math.round(20 * 120 * mult), 0));
         }
         if (round >= BanyaRules.MAX_ROUNDS) {
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.BANYA_LYOGKIY_PAR);
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, Math.round(20 * 180 * mult), 1));
             player.addEffect(new MobEffectInstance(MobEffects.SATURATION, 10, 0));
             if (ModEffects.HARDENED != null) {

@@ -104,10 +104,11 @@ public final class WinterAmbienceClient {
         float wz = ChristmasSeason.getClientWindDirZ();
         float gust = 1.0f + ChristmasSeason.getClientGustWave() * 0.40f;
 
-        // 1. Outdoor multi-layer wind-driven snowfall (upwind-biased so diagonal sheets whip cleanly past the player!)
-        if (snowRate > 0.02f && (skyOpen > 0.12f || acousticExposure > 0.25f)) {
+        // 1. Outdoor multi-layer wind-driven snowfall (upwind-biased so diagonal sheets whip cleanly past windows too!)
+        if (snowRate > 0.02f) {
             // Smooth density scaling: Calm (~2-3), Light Snow (~12), Heavy Snow (~28), Peak Blizzard (~56)
-            float visWeight = Math.min(1.0f, Math.max(skyOpen * 1.25f, acousticExposure * 0.90f));
+            // Keep outdoor snowfall strong even while looking out from inside a house; per-particle sky checks keep indoors clear.
+            float visWeight = Math.min(1.0f, Math.max(0.70f, Math.max(skyOpen * 1.25f, acousticExposure * 0.90f)));
             float exactCount = (snowRate * 36.0f + snowRate * wind * 26.0f) * visWeight;
             int count = (int) exactCount;
             if (rand.nextFloat() < (exactCount - count)) count++;
@@ -123,15 +124,16 @@ public final class WinterAmbienceClient {
                 double pz = player.getZ() - wz * upwindOffset + (rand.nextDouble() - 0.5) * spread;
                 if (player.distanceToSqr(px, py, pz) < 5.5) continue;
 
-                // Only spawn sky-layer snow in sky-exposed air so it never materializes inside closed ceilings
-                if (!level.canSeeSky(BlockPos.containing(px, py, pz))) continue;
+                // Only spawn sky-layer snow in open sky-exposed air so it never materializes inside closed roofs
+                BlockPos cell = BlockPos.containing(px, py, pz);
+                if (!level.canSeeSky(cell) || !level.getBlockState(cell).isAir()) continue;
 
                 level.addParticle(ParticleTypes.SNOWFLAKE, px, py, pz,
                         wx * windSpeed, -(0.025 + wind * 0.065), wz * windSpeed);
             }
 
             // Layer 2: Low ground-skimming wind-swept snow-drift plumes racing over hills & roofs!
-            if (wind > 0.36f && skyOpen > 0.25f) {
+            if (wind > 0.36f) {
                 int driftCount = wind > 0.72f ? 10 : 3;
                 for (int i = 0; i < driftCount; i++) {
                     if (rand.nextFloat() > wind * 0.85f) continue;
@@ -139,7 +141,8 @@ public final class WinterAmbienceClient {
                     double py = player.getY() + 0.15 + rand.nextDouble() * 2.4;
                     double pz = player.getZ() - wz * (6.0 + windSpeed * 12.0) + (rand.nextDouble() - 0.5) * 26.0;
                     if (player.distanceToSqr(px, py, pz) < 12.0) continue;
-                    if (!level.canSeeSky(BlockPos.containing(px, py + 0.5, pz))) continue;
+                    BlockPos driftCell = BlockPos.containing(px, py + 0.5, pz);
+                    if (!level.canSeeSky(driftCell) || !level.getBlockState(driftCell).isAir()) continue;
                     level.addParticle(ParticleTypes.SNOWFLAKE, px, py, pz,
                             wx * windSpeed * 1.35, 0.025, wz * windSpeed * 1.35);
                 }

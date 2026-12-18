@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:denied_letter"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.denied_letter.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.denied_letter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:denied_letter"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/tier_naughty"
+}

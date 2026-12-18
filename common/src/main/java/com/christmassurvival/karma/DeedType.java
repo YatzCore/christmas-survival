@@ -45,6 +45,18 @@ public enum DeedType {
     MOROZKO_PASSED("morozko_passed", 35, 24000, false),
     RUDE_TO_MOROZ("rude_to_moroz", -30, 1200, true),
     CATCH_AND_RELEASE("catch_and_release", 10, 20 * 10, false),
+    RESTORE_VILLAGE_TREE("restore_village_tree", 35, 0, false),
+    FEED_WINTER_BIRDS("feed_winter_birds", 10, 20 * 30, false),
+    BUILD_SNOWMAN("build_snowman", 15, 20 * 30, false),
+    SHARE_CRACKER("share_cracker", 10, 20 * 60, false),
+    RELEASE_SKY_LANTERN("release_sky_lantern", 12, 20 * 60, false),
+    NEW_YEAR_TOAST("new_year_toast", 30, 24000, false),
+    CELEBRATE_MASLENITSA("celebrate_maslenitsa", 35, 24000, false),
+    HOST_FEAST("host_feast", 20, 20 * 60 * 20, false),
+    WARM_STRANGER("warm_stranger", 20, 20 * 180, false),
+    SHOVE_INTO_THIN_ICE("shove_into_thin_ice", -25, 20 * 10, true),
+    EXTINGUISH_VILLAGE_HEARTH("extinguish_village_hearth", -30, 20 * 60, true),
+    REGIFT_COAL("regift_coal", -15, 20 * 30, false),
 
     // --- SYSTEM / DEBT RELIEF / ADMIN ---
     DEBT_PAID_COAL("debt_paid_coal", 40, 0, false),

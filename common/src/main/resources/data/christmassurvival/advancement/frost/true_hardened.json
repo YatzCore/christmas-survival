@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:shuba"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.true_hardened.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.true_hardened.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "effects": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "christmassurvival:hardened": {}
+        }
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/kreshchenie_plunge"
+}

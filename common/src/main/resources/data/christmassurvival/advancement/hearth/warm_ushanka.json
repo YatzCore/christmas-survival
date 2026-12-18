@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ushanka"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.warm_ushanka.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.warm_ushanka.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:ushanka"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/first_warm_boots"
+}

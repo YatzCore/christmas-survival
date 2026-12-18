@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:plombir"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.chilled_delicacies.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.chilled_delicacies.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "item_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:stroganina"
+            ]
+          }
+        ]
+      }
+    },
+    "item_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:kholodets"
+            ]
+          }
+        ]
+      }
+    },
+    "item_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:plombir"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/ice_cellar_vault",
+  "requirements": [
+    [
+      "item_0"
+    ],
+    [
+      "item_1"
+    ],
+    [
+      "item_2"
+    ]
+  ]
+}

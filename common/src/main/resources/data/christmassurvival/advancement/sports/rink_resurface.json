@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:rink_scraper"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.rink_resurface.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.rink_resurface.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "scrape": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "rink_resurfaced"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/ice_skates_gear"
+}

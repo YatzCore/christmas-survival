@@ -1,0 +1,159 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "straw": "christmassurvival:block/maslenitsa_straw",
+    "dress": "christmassurvival:block/maslenitsa_dress",
+    "post": "minecraft:block/spruce_log",
+    "particle": "christmassurvival:block/maslenitsa_straw"
+  },
+  "elements": [
+    {
+      "from": [
+        7.0,
+        0,
+        7.0
+      ],
+      "to": [
+        9.0,
+        4.5,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "from": [
+        5.2,
+        0.8,
+        5.2
+      ],
+      "to": [
+        10.8,
+        4.0,
+        10.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#straw"
+        },
+        "south": {
+          "texture": "#straw"
+        },
+        "east": {
+          "texture": "#straw"
+        },
+        "west": {
+          "texture": "#straw"
+        },
+        "down": {
+          "texture": "#straw"
+        }
+      }
+    },
+    {
+      "from": [
+        2.8,
+        3.6,
+        2.8
+      ],
+      "to": [
+        13.2,
+        8.2,
+        13.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dress"
+        },
+        "south": {
+          "texture": "#dress"
+        },
+        "east": {
+          "texture": "#dress"
+        },
+        "west": {
+          "texture": "#dress"
+        },
+        "up": {
+          "texture": "#dress"
+        },
+        "down": {
+          "texture": "#dress"
+        }
+      }
+    },
+    {
+      "from": [
+        3.8,
+        8.2,
+        3.8
+      ],
+      "to": [
+        12.2,
+        12.6,
+        12.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dress"
+        },
+        "south": {
+          "texture": "#dress"
+        },
+        "east": {
+          "texture": "#dress"
+        },
+        "west": {
+          "texture": "#dress"
+        },
+        "up": {
+          "texture": "#dress"
+        }
+      }
+    },
+    {
+      "from": [
+        4.6,
+        12.6,
+        4.6
+      ],
+      "to": [
+        11.4,
+        16.0,
+        11.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dress"
+        },
+        "south": {
+          "texture": "#dress"
+        },
+        "east": {
+          "texture": "#dress"
+        },
+        "west": {
+          "texture": "#dress"
+        },
+        "up": {
+          "texture": "#dress"
+        }
+      }
+    }
+  ]
+}

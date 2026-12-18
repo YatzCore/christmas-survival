@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,playing=false": {
+      "model": "christmassurvival:block/brass_gramophone"
+    },
+    "facing=north,playing=true": {
+      "model": "christmassurvival:block/brass_gramophone_playing"
+    },
+    "facing=east,playing=false": {
+      "model": "christmassurvival:block/brass_gramophone",
+      "y": 90
+    },
+    "facing=east,playing=true": {
+      "model": "christmassurvival:block/brass_gramophone_playing",
+      "y": 90
+    },
+    "facing=south,playing=false": {
+      "model": "christmassurvival:block/brass_gramophone",
+      "y": 180
+    },
+    "facing=south,playing=true": {
+      "model": "christmassurvival:block/brass_gramophone_playing",
+      "y": 180
+    },
+    "facing=west,playing=false": {
+      "model": "christmassurvival:block/brass_gramophone",
+      "y": 270
+    },
+    "facing=west,playing=true": {
+      "model": "christmassurvival:block/brass_gramophone_playing",
+      "y": 270
+    }
+  }
+}

@@ -21,8 +21,40 @@ public final class ModEntities {
     public static Supplier<EntityType<SnegurochkaEntity>> SNEGUROCHKA;
     public static Supplier<EntityType<MorozTroikaEntity>> MOROZ_TROIKA;
     public static Supplier<EntityType<com.christmassurvival.entity.SeatEntity>> SEAT;
+    public static Supplier<EntityType<com.christmassurvival.entity.wildlife.BullfinchEntity>> BULLFINCH;
+    public static Supplier<EntityType<com.christmassurvival.entity.wildlife.WildReindeerEntity>> REINDEER;
+    public static Supplier<EntityType<com.christmassurvival.entity.wildlife.HearthSpiritEntity>> DOMOVOI;
+    public static Supplier<EntityType<com.christmassurvival.entity.wildlife.HearthSpiritEntity>> BANNIK;
+    public static Supplier<EntityType<com.christmassurvival.entity.wildlife.NutcrackerEntity>> NUTCRACKER;
+    public static Supplier<EntityType<com.christmassurvival.entity.wildlife.BlizzWispEntity>> BLIZZ_WISP;
+    public static Supplier<EntityType<com.christmassurvival.entity.wildlife.FriendlySnowmanEntity>> FRIENDLY_SNOWMAN;
+    public static Supplier<EntityType<com.christmassurvival.entity.SkyLanternEntity>> SKY_LANTERN;
+    public static Supplier<EntityType<com.christmassurvival.entity.HockeyPuckEntity>> HOCKEY_PUCK;
+    public static Supplier<EntityType<com.christmassurvival.entity.CurlingStoneEntity>> CURLING_STONE;
+    public static Supplier<EntityType<com.christmassurvival.entity.WinterPeddlerEntity>> WINTER_PEDDLER;
 
     private ModEntities() {}
+
+    public static EntityType.Builder<com.christmassurvival.entity.SkyLanternEntity> skyLanternBuilder() {
+        return EntityType.Builder.of(com.christmassurvival.entity.SkyLanternEntity::new, MobCategory.MISC)
+                .sized(0.6f, 0.75f)
+                .clientTrackingRange(12)
+                .updateInterval(2);
+    }
+
+    public static EntityType.Builder<com.christmassurvival.entity.HockeyPuckEntity> hockeyPuckBuilder() {
+        return EntityType.Builder.of(com.christmassurvival.entity.HockeyPuckEntity::new, MobCategory.MISC)
+                .sized(0.40f, 0.16f)
+                .clientTrackingRange(10)
+                .updateInterval(1);
+    }
+
+    public static EntityType.Builder<com.christmassurvival.entity.CurlingStoneEntity> curlingStoneBuilder() {
+        return EntityType.Builder.of(com.christmassurvival.entity.CurlingStoneEntity::new, MobCategory.MISC)
+                .sized(0.68f, 0.30f)
+                .clientTrackingRange(10)
+                .updateInterval(1);
+    }
 
     public static EntityType.Builder<EvilSnowmanEntity> evilSnowmanBuilder() {
         return EntityType.Builder.of(EvilSnowmanEntity::new, MobCategory.MONSTER)
@@ -77,5 +109,47 @@ public final class ModEntities {
                 .sized(2.6f, 1.6f)
                 .clientTrackingRange(12)
                 .updateInterval(1);
+    }
+
+    public static EntityType.Builder<com.christmassurvival.entity.wildlife.BullfinchEntity> bullfinchBuilder() {
+        return EntityType.Builder.of(com.christmassurvival.entity.wildlife.BullfinchEntity::new, MobCategory.CREATURE)
+                .sized(0.45f, 0.45f)
+                .clientTrackingRange(8);
+    }
+
+    public static EntityType.Builder<com.christmassurvival.entity.wildlife.WildReindeerEntity> reindeerBuilder() {
+        return EntityType.Builder.of(com.christmassurvival.entity.wildlife.WildReindeerEntity::new, MobCategory.CREATURE)
+                .sized(1.1f, 1.45f)
+                .clientTrackingRange(10);
+    }
+
+    public static EntityType.Builder<com.christmassurvival.entity.wildlife.HearthSpiritEntity> hearthSpiritBuilder() {
+        return EntityType.Builder.of(com.christmassurvival.entity.wildlife.HearthSpiritEntity::new, MobCategory.CREATURE)
+                .sized(0.55f, 0.90f)
+                .clientTrackingRange(8);
+    }
+
+    public static EntityType.Builder<com.christmassurvival.entity.wildlife.NutcrackerEntity> nutcrackerBuilder() {
+        return EntityType.Builder.of(com.christmassurvival.entity.wildlife.NutcrackerEntity::new, MobCategory.CREATURE)
+                .sized(0.45f, 0.90f)
+                .clientTrackingRange(10);
+    }
+
+    public static EntityType.Builder<com.christmassurvival.entity.wildlife.BlizzWispEntity> blizzWispBuilder() {
+        return EntityType.Builder.of(com.christmassurvival.entity.wildlife.BlizzWispEntity::new, MobCategory.MONSTER)
+                .sized(0.65f, 0.85f)
+                .clientTrackingRange(10);
+    }
+
+    public static EntityType.Builder<com.christmassurvival.entity.wildlife.FriendlySnowmanEntity> friendlySnowmanBuilder() {
+        return EntityType.Builder.of(com.christmassurvival.entity.wildlife.FriendlySnowmanEntity::new, MobCategory.CREATURE)
+                .sized(0.7f, 1.9f)
+                .clientTrackingRange(10);
+    }
+
+    public static EntityType.Builder<com.christmassurvival.entity.WinterPeddlerEntity> winterPeddlerBuilder() {
+        return EntityType.Builder.of(com.christmassurvival.entity.WinterPeddlerEntity::new, MobCategory.CREATURE)
+                .sized(0.6f, 1.95f)
+                .clientTrackingRange(10);
     }
 }

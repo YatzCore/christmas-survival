@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "christmassurvival:block/ice_lantern_standing"
+    },
+    "hanging=true": {
+      "model": "christmassurvival:block/ice_lantern_hanging"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:greenhouse_heater"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.greenhouse_heater.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.greenhouse_heater.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:greenhouse_heater"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/greenhouse_starter"
+}

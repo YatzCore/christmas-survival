@@ -142,6 +142,7 @@ public class SamovarBlock extends BaseEntityBlock {
                 } else if (!player.getInventory().add(tea)) {
                     player.drop(tea, false);
                 }
+                com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.SAMOVAR_TEA);
                 level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 0.7f, 1.2f);
                 return ItemInteractionResult.CONSUME;
             }

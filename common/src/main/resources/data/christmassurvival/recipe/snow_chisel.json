@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " W",
+    "C ",
+    "S "
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:snow_block"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:snow_chisel",
+    "count": 1
+  }
+}

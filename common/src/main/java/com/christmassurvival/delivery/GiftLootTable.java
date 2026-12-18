@@ -126,6 +126,14 @@ public final class GiftLootTable {
     }
 
     private static ItemStack rollNiceItem(RandomSource rand) {
+        if (com.christmassurvival.registry.ModItems.NUTCRACKER != null && rand.nextFloat() < 0.08f) {
+            return new ItemStack(com.christmassurvival.registry.ModItems.NUTCRACKER.get());
+        }
+        if (rand.nextFloat() < 0.08f) {
+            com.christmassurvival.music.MusicTrack[] tracks = com.christmassurvival.music.MusicTrack.values();
+            var roll = com.christmassurvival.registry.ModItems.musicRoll(tracks[rand.nextInt(tracks.length)]);
+            if (roll != null) return new ItemStack(roll.get());
+        }
         ItemStack knit = com.christmassurvival.wearable.WearableLoot.niceRoll(rand);
         if (knit != null) return knit;
         int pick = rand.nextInt(100);
@@ -144,6 +152,18 @@ public final class GiftLootTable {
         if (com.christmassurvival.vehicle.ModVehicles.SANTA_SLEIGH_ITEM != null
                 && rand.nextFloat() < (rareBoost ? 0.035f : 0.015f)) {
             return new ItemStack(com.christmassurvival.vehicle.ModVehicles.SANTA_SLEIGH_ITEM.get());
+        }
+        if (com.christmassurvival.registry.ModItems.MUSIC_DISC_CHRISTMAS_SURVIVAL != null
+                && rand.nextFloat() < (rareBoost ? 0.05f : 0.025f)) {
+            return new ItemStack(com.christmassurvival.registry.ModItems.MUSIC_DISC_CHRISTMAS_SURVIVAL.get());
+        }
+        if (com.christmassurvival.registry.ModItems.NUTCRACKER != null && rand.nextFloat() < 0.12f) {
+            return new ItemStack(com.christmassurvival.registry.ModItems.NUTCRACKER.get());
+        }
+        if (rand.nextFloat() < 0.12f) {
+            com.christmassurvival.music.MusicTrack[] tracks = com.christmassurvival.music.MusicTrack.values();
+            var roll = com.christmassurvival.registry.ModItems.musicRoll(tracks[rand.nextInt(tracks.length)]);
+            if (roll != null) return new ItemStack(roll.get());
         }
         ItemStack festive = com.christmassurvival.wearable.WearableLoot.saintRoll(rand);
         if (festive != null) return festive;

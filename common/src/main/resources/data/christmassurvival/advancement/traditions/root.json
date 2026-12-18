@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:christmas_tree"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.tab.traditions.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.tab.traditions.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/spruce_log.png"
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

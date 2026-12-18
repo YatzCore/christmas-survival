@@ -71,9 +71,19 @@ public final class TrackRenderer {
             TRAIL.pruneUnsupported(seg -> isSegmentSupported(level, seg, SUPPORT_PROBE));
         }
 
-        // Also record tracks for any other visible players wearing Ice Skates (multiplayer support).
+        // Also record tracks for any other visible players wearing Ice Skates or Wooden Skis (multiplayer support).
         for (Player p : level.players()) {
             if (p == mc.player || p.isPassenger() || p.isSpectator()) continue;
+            if (p.onGround() && com.christmassurvival.wearable.WoodenSkis.isWearing(p) && com.christmassurvival.wearable.WoodenSkis.isOnSnow(level, p)) {
+                double moved = Math.hypot(p.getX() - p.xo, p.getZ() - p.zo);
+                if (moved > 0.03) {
+                    recordSkis(level, p.getId(), p.getX(), p.getY(), p.getZ(), p.getYRot(), moved, false, tick);
+                } else {
+                    breakSkis(p.getId());
+                }
+            } else {
+                breakSkis(p.getId());
+            }
             if (!p.onGround() || !IceSkates.isWearing(p)) {
                 breakSkates(p.getId());
                 continue;
@@ -177,6 +187,29 @@ public final class TrackRenderer {
     public static void breakSkates(int entityId) {
         TRAIL.breakTrack(((long) entityId << 2) | 2L);
         TRAIL.breakTrack(((long) entityId << 2) | 3L);
+    }
+
+    /** Records crisp parallel twin ski grooves for a player wearing Wooden Skis. */
+    public static void recordSkis(Level level, int entityId, double x, double y, double z, float yawDeg,
+                                  double speed, boolean carvingOrBrake, long gameTick) {
+        long keyLeft = ((long) entityId << 3) | 4L;
+        long keyRight = ((long) entityId << 3) | 5L;
+        if (speed < 0.03) return;
+        double yawRad = Math.toRadians(yawDeg);
+        double rx = -Math.cos(yawRad), rz = -Math.sin(yawRad);
+        double sep = 0.145;
+        float halfWidth = carvingOrBrake ? 0.040f : 0.028f;
+        float intensity = carvingOrBrake ? 1.22f : 1.0f;
+
+        recordPoint(level, keyLeft, x - rx * sep, y, z - rz * sep, halfWidth,
+                TrackTrail.SurfaceKind.SNOW, TrackTrail.Style.SKI_TRACK, intensity, gameTick);
+        recordPoint(level, keyRight, x + rx * sep, y, z + rz * sep, halfWidth,
+                TrackTrail.SurfaceKind.SNOW, TrackTrail.Style.SKI_TRACK, intensity, gameTick);
+    }
+
+    public static void breakSkis(int entityId) {
+        TRAIL.breakTrack(((long) entityId << 3) | 4L);
+        TRAIL.breakTrack(((long) entityId << 3) | 5L);
     }
 
     /** Renders all visible persistent snow & ice tracks in the {@code AFTER_TRANSLUCENT} stage. */

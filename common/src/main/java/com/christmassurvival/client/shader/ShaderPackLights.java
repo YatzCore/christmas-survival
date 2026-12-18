@@ -68,6 +68,14 @@ public final class ShaderPackLights {
                 sb.append(MARK).append(block).append(":glow=").append(glow).append(":power=").append(power);
             }
         }
+        if ("cyan".equals(glow)) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(MARK).append("ice_lantern");
+        }
+        if ("gold".equals(glow)) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(MARK).append("carved_ice_lantern");
+        }
         return sb.toString();
     }
 
@@ -87,7 +95,15 @@ public final class ShaderPackLights {
             Matcher m = Pattern.compile("(?m)^(\\s*block\\." + e.getValue() + "\\s*=)[ \\t]*").matcher(out);
             out = m.replaceAll("$1" + Matcher.quoteReplacement(entriesFor(e.getKey()) + " "));
         }
-        return out;
+        // Use the pack's own material IDs. Different releases can renumber the ice and snow lines.
+        out = addMaterial(out, "ice", "ice_sculpture", "carved_ice");
+        return addMaterial(out, "snow_block", "snow_sculpture", "carved_snow");
+    }
+
+    private static String addMaterial(String text, String vanilla, String sculpture, String carved) {
+        Matcher material = Pattern.compile("(?m)^(\\h*block\\.\\d+\\h*=\\h*(?:minecraft:)?"
+                + vanilla + ")(?=\\s|$)").matcher(text);
+        return material.replaceFirst("$1 " + MARK + sculpture + " " + MARK + carved);
     }
 
     /** Called by the Iris hook with each properties file it reads. */

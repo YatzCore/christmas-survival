@@ -253,6 +253,10 @@ public final class BanyaRules {
      * walls of a shut room, quickly through an open door.
      */
     public static float stepSmoke(float smoke, boolean burning, boolean chimney, RoomScan.Seal seal, float dt) {
+        return stepSmoke(smoke, burning, chimney, seal, dt, false);
+    }
+
+    public static float stepSmoke(float smoke, boolean burning, boolean chimney, RoomScan.Seal seal, float dt, boolean seasonedBurn) {
         float clear = switch (seal) {
             case SEALED -> 0.4f;
             case TOO_BIG -> 1.0f;
@@ -264,7 +268,8 @@ public final class BanyaRules {
                 case TOO_BIG -> 60f;
                 case LEAKING -> 40f;
             };
-            if (smoke < cap) return Math.min(cap, smoke + 4f * dt);
+            float rate = FirewoodRules.blackSmokeRate(4f, seasonedBurn);
+            if (smoke < cap) return Math.min(cap, smoke + rate * dt);
             return Math.max(cap, smoke - clear * dt);
         }
         return Math.max(0f, smoke - clear * dt);

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ceramic_mug"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.honey_steam.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.honey_steam.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "honey": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "banya_honey"
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/banya_room"
+}

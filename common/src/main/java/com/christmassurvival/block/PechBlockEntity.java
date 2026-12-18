@@ -69,6 +69,7 @@ public class PechBlockEntity extends BlockEntity {
     public static final int NICHE_MIN_HEAT = 20;
 
     private int fuelTicks = 0;
+    private int cleanFuelTicks = 0;
     private int heat = 0;
     private final NonNullList<ItemStack> items = NonNullList.withSize(SLOTS, ItemStack.EMPTY);
     /** Progress in half-ticks, the job's length in ticks, and whether it is done (per slot; the fuel slot has none). */
@@ -107,6 +108,17 @@ public class PechBlockEntity extends BlockEntity {
         return heat;
     }
 
+    public int fuelTicks() {
+        return fuelTicks;
+    }
+
+    public void extendFuelTicks(int bonus) {
+        if (bonus > 0 && fuelTicks > 0 && fuelTicks < MAX_FUEL) {
+            fuelTicks = Math.min(MAX_FUEL, fuelTicks + bonus);
+            setChanged();
+        }
+    }
+
     public ChimneyTrace.Draught draught() {
         return draught;
     }
@@ -114,8 +126,13 @@ public class PechBlockEntity extends BlockEntity {
     // ---- fire ----------------------------------------------------------------------------------------------
 
     public boolean addFuel(int ticks) {
+        return addFuel(ticks, false);
+    }
+
+    public boolean addFuel(int ticks, boolean seasoned) {
         if (fuelTicks >= MAX_FUEL) return false;
         fuelTicks = Math.min(MAX_FUEL, fuelTicks + ticks);
+        if (seasoned) cleanFuelTicks = Math.min(MAX_FUEL, cleanFuelTicks + ticks);
         if (level instanceof ServerLevel sl) traceDraught(sl);
         setLit(fuelTicks > 0);
         setChanged();
@@ -171,9 +188,14 @@ public class PechBlockEntity extends BlockEntity {
         return stack.getItem() instanceof com.christmassurvival.fishing.WinterFishItem;
     }
 
-    /** Something a niche can dry: wet felt, fruit, or winter fish. */
+    /** Split firewood that seasons into hotter, cleaner-burning firewood in a niche. */
+    public static boolean driesToWood(ItemStack stack) {
+        return com.christmassurvival.thermal.FirewoodRules.isSplitFirewood(stack);
+    }
+
+    /** Something a niche can dry: wet felt, fruit, winter fish, or split firewood. */
     public static boolean dryable(ItemStack stack) {
-        return WetClothes.isWet(stack) || driesToFruit(stack) || driesToFish(stack);
+        return WetClothes.isWet(stack) || driesToFruit(stack) || driesToFish(stack) || driesToWood(stack);
     }
 
     /** Puts one of the stack into a free spot in the mouth. */
@@ -227,7 +249,7 @@ public class PechBlockEntity extends BlockEntity {
             total[slot] = c.map(Cooked::ticks).orElse(1);
             done[slot] = c.isEmpty();   // a finished dish put back in just waits
         } else if (slot >= NICHE) {
-            total[slot] = WetClothes.isWet(s) ? DRY_CLOTHES : (driesToFish(s) ? DRY_FISH : DRY_FRUIT);
+            total[slot] = WetClothes.isWet(s) ? DRY_CLOTHES : (driesToFish(s) ? DRY_FISH : (driesToWood(s) ? com.christmassurvival.thermal.FirewoodRules.DRY_WOOD_TICKS : DRY_FRUIT));
             done[slot] = !dryable(s);
         }
     }
@@ -315,17 +337,22 @@ public class PechBlockEntity extends BlockEntity {
         if (be.fuelTicks < 100 && !wood.isEmpty()) {
             int value = PechBlock.fuelTicksFor(wood);
             if (value > 0) {
+                boolean seasoned = com.christmassurvival.thermal.FirewoodRules.isSeasonedFirewood(wood);
                 wood.shrink(1);
                 be.fuelTicks = Math.min(MAX_FUEL, be.fuelTicks + value);
+                if (seasoned) be.cleanFuelTicks = Math.min(MAX_FUEL, be.cleanFuelTicks + value);
                 be.changed();
             }
         }
         if (be.fuelTicks > 0) {
             be.fuelTicks--;
+            boolean hotBurn = be.cleanFuelTicks > 0;
+            if (be.cleanFuelTicks > 0) be.cleanFuelTicks--;
             // Hard winter: the stove eats half as much firewood again
             if (com.christmassurvival.season.ChristmasSeason.isHardMode() && time % 2L == 0L && be.fuelTicks > 0) be.fuelTicks--;
             be.setChanged();
-            if (time % PechRules.HEAT_UP_TICKS == 0L && be.heat < 100) {
+            int heatStep = hotBurn ? 8 : PechRules.HEAT_UP_TICKS;
+            if (time % heatStep == 0L && be.heat < 100) {
                 be.heat++;
                 if (be.heat == NICHE_MIN_HEAT) be.changed();   // the client shows the niches' steam from here
             }
@@ -366,6 +393,8 @@ public class PechBlockEntity extends BlockEntity {
                         ItemStack cured = com.christmassurvival.fishing.CookedWinterFishItem.fromRawFish(s, true);
                         cured.setCount(s.getCount());
                         be.items.set(i, cured);
+                    } else if (driesToWood(s) && ModItems.SEASONED_FIREWOOD != null) {
+                        be.items.set(i, new ItemStack(ModItems.SEASONED_FIREWOOD.get(), s.getCount()));
                     }
                     be.done[i] = true;
                     be.changed();
@@ -541,6 +570,7 @@ public class PechBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt("fuelTicks", fuelTicks);
+        tag.putInt("cleanFuelTicks", cleanFuelTicks);
         tag.putInt("heat", heat);
         ContainerHelper.saveAllItems(tag, items, true, registries);
         tag.putIntArray("progress", progress);
@@ -557,6 +587,7 @@ public class PechBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         fuelTicks = tag.getInt("fuelTicks");
+        cleanFuelTicks = tag.getInt("cleanFuelTicks");
         heat = tag.contains("heat") ? tag.getInt("heat") : (fuelTicks > 0 ? 60 : 0);
         for (int i = 0; i < SLOTS; i++) items.set(i, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, items, registries);

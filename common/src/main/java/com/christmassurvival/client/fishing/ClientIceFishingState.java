@@ -21,6 +21,7 @@ public final class ClientIceFishingState {
 
     public static void update(SyncIceFishingPayload payload) {
         current = payload != null ? payload : SyncIceFishingPayload.NONE;
+        if (current.phase() == SyncIceFishingPayload.PHASE_RETRIEVED) RodAnimations.retrieve();
         if (!current.active() || current.phase() != SyncIceFishingPayload.PHASE_TUG) {
             lastSentReeling = false;
             syncedTugState = false;
@@ -28,12 +29,18 @@ public final class ClientIceFishingState {
     }
 
     public static void clear() {
+        RodAnimations.clear();
         current = SyncIceFishingPayload.NONE;
         lastSentReeling = false;
         syncedTugState = false;
     }
 
     public static void onClientTick() {
+        pollReel();
+        RodAnimations.tick(current, lastSentReeling);
+    }
+
+    private static void pollReel() {
         if (!current.active() || current.phase() != SyncIceFishingPayload.PHASE_TUG) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) {

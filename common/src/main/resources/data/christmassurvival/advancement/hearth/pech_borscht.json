@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:borscht"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.pech_borscht.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.pech_borscht.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bake": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "pech_bake_borscht"
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/pech_first_dish"
+}

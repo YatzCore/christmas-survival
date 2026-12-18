@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:herring_under_fur_coat"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.host_feast.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.host_feast.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "feast": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "host_feast"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/pitka_coin"
+}

@@ -477,6 +477,16 @@ public class SledEntity extends Entity implements net.minecraft.world.entity.Lea
                     8, 0.3, 0.3, 0.3, 0.0);
         }
         syncDogs();
+        if (this instanceof TroikaEntity) {
+            if (dogs.size() >= maxTeam()) {
+                com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.HITCH_TROIKA);
+            }
+        } else if (animal instanceof net.minecraft.world.entity.animal.Wolf) {
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.HITCH_DOG_TEAM);
+            if (dogs.size() >= DogTeam.MAX_DOGS) {
+                com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.HITCH_DOG_TEAM_FULL);
+            }
+        }
         return true;
     }
 
@@ -658,6 +668,15 @@ public class SledEntity extends Entity implements net.minecraft.world.entity.Lea
 
     @Override
     public void tick() {
+        if (!level().isClientSide && getControllingPassenger() instanceof net.minecraft.server.level.ServerPlayer sp
+                && tickCount % 5 == 0) {
+            BlockPos below = blockPosition().below();
+            net.minecraft.world.level.block.state.BlockState under = level().getBlockState(below);
+            net.minecraft.world.level.block.state.BlockState at = level().getBlockState(blockPosition());
+            if (isGorkaBlock(under) || isGorkaBlock(at)) {
+                com.christmassurvival.advancement.WinterEventTrigger.award(sp, com.christmassurvival.registry.ModCriteriaTriggers.GORKA_RIDE);
+            }
+        }
         if (getHurtTime() > 0) setHurtTime(getHurtTime() - 1);
         if (getDamage() > 0.0F) setDamage(getDamage() - 1.0F);
         if (!level().isClientSide && getControllingPassenger() == null && input != SledControls.NONE) setInput(SledControls.NONE);
@@ -857,6 +876,11 @@ public class SledEntity extends Entity implements net.minecraft.world.entity.Lea
         return observed;
     }
 
+    /** Hook for subclasses (e.g. reindeer-pulled sleighs) to retain extra momentum on step-ups. */
+    protected double adjustBumpKeep(double baseKeep) {
+        return baseKeep;
+    }
+
     protected void simulate() {
         Ground ground = sampleGround();
         Vec3 v = getDeltaMovement();
@@ -928,7 +952,7 @@ public class SledEntity extends Entity implements net.minecraft.world.entity.Lea
         double vx = state.vx, vz = state.vz;
         double rise = moved.y - Math.max(intended.y, 0);
         if (wasGrounded && onGround() && rise > 0.01) {
-            double keep = SledPhysics.bumpLoss(rise, maxUpStep());
+            double keep = adjustBumpKeep(SledPhysics.bumpLoss(rise, maxUpStep()));
             vx *= keep;
             vz *= keep;
         }
@@ -1255,5 +1279,11 @@ public class SledEntity extends Entity implements net.minecraft.world.entity.Lea
         leashData = readLeashData(tag);
         dogs.clear();
         for (net.minecraft.nbt.Tag t : tag.getList("Dogs", net.minecraft.nbt.Tag.TAG_INT_ARRAY)) dogs.add(net.minecraft.nbt.NbtUtils.loadUUID(t));
+    }
+
+    private static boolean isGorkaBlock(net.minecraft.world.level.block.state.BlockState st) {
+        return st.getBlock() instanceof com.christmassurvival.block.GorkaIceBlock
+                || st.getBlock() instanceof com.christmassurvival.block.GorkaIceSlabBlock
+                || st.getBlock() instanceof com.christmassurvival.block.GorkaIceStairsBlock;
     }
 }

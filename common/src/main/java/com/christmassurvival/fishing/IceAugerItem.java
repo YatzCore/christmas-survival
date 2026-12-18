@@ -147,6 +147,7 @@ public class IceAugerItem extends Item {
         }
 
         sl.setBlock(pos, ModBlocks.ICE_HOLE.get().defaultBlockState(), Block.UPDATE_ALL);
+        com.christmassurvival.advancement.WinterEventTrigger.award(sp, com.christmassurvival.registry.ModCriteriaTriggers.ICE_HOLE_DRILLED);
         int depth = IceHoleBlock.measureWaterDepth(sl, pos);
         sp.displayClientMessage(Component.translatable("message.christmassurvival.hole_drilled", depth,
                 Component.translatable(IceHoleBlock.depthTierKey(depth)))

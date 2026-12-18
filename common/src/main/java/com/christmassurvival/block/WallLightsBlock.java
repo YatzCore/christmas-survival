@@ -56,8 +56,8 @@ public class WallLightsBlock extends WallStrandBlock implements EntityBlock {
                     com.christmassurvival.lights.LightShowOverride.resolveClient(gid, null, lvl.getGameTime());
             if (show != null) {
                 int chase = ((WallLightsBlockEntity) be).chaseIndex();
-                LightGlow.set(lvl, pos, st, GLOW, com.christmassurvival.lights.YolkaShowSequence.blockGlow(
-                        show.kind(), lvl.getGameTime() - show.startGameTime(), chase, chase * 6));
+                LightGlow.set(lvl, pos, st, GLOW, com.christmassurvival.lights.LightShowOverride.blockGlow(
+                        show, lvl.getGameTime(), chase, chase * 6));
                 return;
             }
             com.christmassurvival.lights.LightGroup group = gid != null

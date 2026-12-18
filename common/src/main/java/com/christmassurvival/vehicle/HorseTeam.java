@@ -65,6 +65,15 @@ public final class HorseTeam {
      */
     public static double pull(double v, double topSpeed, Surface surface, double pitch, int count,
                               SledControls c, boolean boosting) {
+        return pull(v, topSpeed, surface, pitch, count, c, boosting, 0.0, 0);
+    }
+
+    /**
+     * Signed acceleration along the heading for a sleigh moving at {@code v}. Covers surface friction, uphill
+     * slope gravity, and deep-snow traction bonus when reindeer pull through winter drifts.
+     */
+    public static double pull(double v, double topSpeed, Surface surface, double pitch, int count,
+                              SledControls c, boolean boosting, double reindeerFraction, int snowLayers) {
         if (topSpeed <= 0) return 0;
         // Space handbrake while steering lets the sleigh sweep cleanly instead of slamming to a stop.
         if (c.brake()) {
@@ -73,7 +82,9 @@ public final class HorseTeam {
         }
         if (c.back()) return v > 0 ? -Math.min(DogTeam.STOP_MAX, DogTeam.STOP_GAIN * v) : 0;
         if (!c.forward() && v < DogTeam.STOPPED) return 0;
-        double full = topSpeed * surfaceFactor(surface);
+        double snowBonus = com.christmassurvival.entity.wildlife.ReindeerRules.deepSnowTeamMultiplier(
+                reindeerFraction, surface == Surface.SNOW || surface == Surface.POWDER, snowLayers);
+        double full = topSpeed * surfaceFactor(surface) * snowBonus;
         if (boosting && c.forward()) full *= BOOST_SPEED_MULT;
         double target = c.forward() ? full : full / 4.0;
         if (v >= target) return 0;
@@ -81,7 +92,8 @@ public final class HorseTeam {
         double loss = surface.mu() * speed + surface.c() + SledTuning.DRAG * speed * speed;
         double pairGain = count >= 3 ? TROIKA_GAIN_BONUS : (count >= 2 ? PAIR_GAIN_BONUS : 1.0);
         double boostGain = (boosting && c.forward()) ? BOOST_GAIN_MULT : 1.0;
-        double uphillFactor = count >= 3 ? 1.25 : (count >= 2 ? 1.1 : 0.95);
+        double uphillFactor = (count >= 3 ? 1.25 : (count >= 2 ? 1.1 : 0.95))
+                * com.christmassurvival.entity.wildlife.ReindeerRules.uphillTorqueMultiplier(reindeerFraction);
         double uphillAssist = pitch < 0
                 ? -SledTuning.SLOPE_GRAVITY * Math.sin(pitch) * uphillFactor
                 : 0.0;

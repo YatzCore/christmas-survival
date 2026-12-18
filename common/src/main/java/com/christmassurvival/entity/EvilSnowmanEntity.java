@@ -43,11 +43,14 @@ public class EvilSnowmanEntity extends Monster implements RangedAttackMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new RangedAttackGoal(this, 1.15, 24, 15.0f));
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, false));
-        this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.9));
-        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 12.0f));
-        this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(1, new net.minecraft.world.entity.ai.goal.AvoidEntityGoal<>(this,
+                com.christmassurvival.entity.wildlife.HearthSpiritEntity.class, 9.0f, 1.1, 1.35,
+                e -> e instanceof com.christmassurvival.entity.wildlife.HearthSpiritEntity s && s.isHappy()));
+        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.15, 24, 15.0f));
+        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, false));
+        this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 0.9));
+        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 12.0f));
+        this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         // Horn crown, snowman disguise and Krampus Regalia wearers are left alone unless they strike first

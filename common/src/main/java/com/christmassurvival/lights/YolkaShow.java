@@ -67,6 +67,9 @@ public final class YolkaShow {
                 : YolkaShowSequence.Kind.SHOW_CLASSIC;
         LightShowOverride.startShow(level, groupId, treePos, kind);
         level.playSound(null, treePos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 0.9f, 1.25f);
+        if (speaker != null) {
+            com.christmassurvival.advancement.WinterEventTrigger.award(speaker, com.christmassurvival.registry.ModCriteriaTriggers.YOLOCHKA_GORI);
+        }
 
         if (speaker != null) {
             speaker.displayClientMessage(Component.translatable("message.christmassurvival.yolka_lit").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), true);

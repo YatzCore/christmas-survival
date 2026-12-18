@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:sled"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.dog_team_start.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.dog_team_start.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hitch": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "hitch_dog_team"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/carve_gorka"
+}

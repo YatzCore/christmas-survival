@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:pech"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.build_pech.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.build_pech.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:pech"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/season_firewood"
+}

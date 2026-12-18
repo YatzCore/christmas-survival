@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:paper_sky_lantern"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.sky_lantern.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.sky_lantern.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "release": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "sky_lantern_released"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/christmas_cracker"
+}

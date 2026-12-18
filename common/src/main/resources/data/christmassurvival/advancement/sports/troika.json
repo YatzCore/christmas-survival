@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:troika"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.troika.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.troika.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hitch": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "hitch_troika"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/dog_team_full"
+}

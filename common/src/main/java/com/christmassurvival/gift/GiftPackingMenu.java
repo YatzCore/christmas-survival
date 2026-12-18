@@ -161,9 +161,11 @@ public class GiftPackingMenu extends AbstractContainerMenu {
                     player.drop(emptyBucket, false);
                 }
             }
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.GIFT_TRAP_SET);
         } else {
             List<ItemStack> items = new ArrayList<>();
             boolean hasFruitcake = false;
+            boolean hasCursedCoal = false;
             for (int i = 0; i < tier.getItemSlots(); i++) {
                 ItemStack s = packContainer.getItem(i);
                 if (!s.isEmpty() && GiftCaptureRules.canStoreItem(s)) {
@@ -171,12 +173,20 @@ public class GiftPackingMenu extends AbstractContainerMenu {
                             && s.is(com.christmassurvival.registry.ModItems.FRUITCAKE.get())) {
                         hasFruitcake = true;
                     }
+                    if (com.christmassurvival.registry.ModItems.CURSED_COAL != null
+                            && s.is(com.christmassurvival.registry.ModItems.CURSED_COAL.get())) {
+                        hasCursedCoal = true;
+                    }
                     items.add(s.copy());
                 }
             }
             if (items.isEmpty()) return false;
             if (hasFruitcake) {
                 com.christmassurvival.karma.KarmaManager.recordDeed(player, com.christmassurvival.karma.DeedType.REGIFT_FRUITCAKE);
+            }
+            if (hasCursedCoal) {
+                com.christmassurvival.karma.KarmaManager.recordDeed(player, com.christmassurvival.karma.DeedType.REGIFT_COAL);
+                com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.REGIFT_COAL);
             }
             sealed = GiftPayload.ofItems(
                     items,

@@ -1,0 +1,7 @@
+{
+  "type": "christmassurvival:winter_landmark",
+  "landmark": "frost_terem",
+  "biomes": "#christmassurvival:has_structure/frost_terem",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

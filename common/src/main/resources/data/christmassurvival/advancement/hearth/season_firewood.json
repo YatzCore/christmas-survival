@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:seasoned_firewood"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.season_firewood.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.season_firewood.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:seasoned_firewood"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/firewood_stacker"
+}

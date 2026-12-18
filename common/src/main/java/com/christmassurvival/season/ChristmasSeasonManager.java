@@ -74,6 +74,10 @@ public final class ChristmasSeasonManager {
         NaughtyListSavedData data = NaughtyListSavedData.get(server);
         long gameTime = overworld.getGameTime();
         com.christmassurvival.lights.LightShowOverride.tickServer(server);
+        MidnightChimesManager.tick(server);
+        for (ServerLevel lvl : server.getAllLevels()) {
+            com.christmassurvival.sports.SportsMatchManager.serverTick(lvl);
+        }
         com.christmassurvival.thermal.BanyaManager.tick(server);
         com.christmassurvival.thermal.ThermometerManager.tick(server);
         com.christmassurvival.thermal.HeatMelt.tick(server);
@@ -89,8 +93,9 @@ public final class ChristmasSeasonManager {
         }
 
         ChristmasSeason.setHardMode(data.isHardMode());
+        ChristmasSeason.setServerSpringThawed(data.isSpringThawed());
         boolean prelude = WinterPrelude.tick(server, overworld, data, overworld.getDayTime());
-        if (!ChristmasSeason.isActive() || prelude) {
+        if (!ChristmasSeason.isActive() || prelude || data.isSpringThawed()) {
             boolean syncedNow = false;
             if (ChristmasSeason.getServerPhase() != WinterWeatherPhase.CLEAR) {
                 ChristmasSeason.setServerPhase(WinterWeatherPhase.CLEAR);
@@ -109,6 +114,13 @@ public final class ChristmasSeasonManager {
 
         WinterWeatherPhase phase = data.getWinterPhase();
         ChristmasSeason.setServerPhase(phase);
+
+        // Dusk village tree huddle & traveling Winter Peddler visits
+        List<ServerPlayer> overworldPlayers = overworld.players();
+        if (!overworldPlayers.isEmpty()) {
+            com.christmassurvival.world.VillageTreeRestoration.tickDuskHuddle(overworld, overworldPlayers, phase, gameTime);
+            com.christmassurvival.world.WinterPeddlerSpawner.tick(overworld, overworldPlayers, phase, gameTime);
+        }
 
         // Advance phase timer
         int remaining = data.getPhaseTicksRemaining() - 1;
@@ -140,6 +152,7 @@ public final class ChristmasSeasonManager {
 
         // Player-focused winter survival & cozy perks
         tickPlayers(overworld, phase, data.getPhaseProgress(), gameTime);
+        com.christmassurvival.entity.wildlife.HearthSpiritManager.tick(overworld, gameTime);
     }
 
     /**
@@ -245,6 +258,29 @@ public final class ChristmasSeasonManager {
         java.util.Arrays.fill(data.getColdBands(), v);
         data.setDirty();
         WorldSnowEngine.requestGrowCycle();
+    }
+
+    /** Triggers the Maslenitsa Grand Spring Thaw: melts snow & pauses winter storms until resumed. */
+    public static void triggerSpringThaw(MinecraftServer server) {
+        NaughtyListSavedData data = NaughtyListSavedData.get(server);
+        data.setSpringThawed(true);
+        ChristmasSeason.setServerSpringThawed(true);
+        data.setWinterPhase(WinterWeatherPhase.CLEAR, 20 * 60 * 10);
+        ChristmasSeason.setServerPhase(WinterWeatherPhase.CLEAR);
+        setWorldSnowDepth(server, 0.0f);
+        setBandCold(server, 0.0f);
+        for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
+            sp.sendSystemMessage(Component.translatable("message.christmassurvival.spring_thaw_complete")
+                    .withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
+        }
+    }
+
+    /** Resumes the winter cycle after a Maslenitsa Spring Thaw. */
+    public static void resumeWinterAfterThaw(MinecraftServer server) {
+        NaughtyListSavedData data = NaughtyListSavedData.get(server);
+        data.setSpringThawed(false);
+        ChristmasSeason.setServerSpringThawed(false);
+        forceWeatherPhase(server, WinterWeatherPhase.LIGHT_SNOW);
     }
 
     /** Launches Santa's Sleigh moon flyover for ~90 seconds and syncs to all clients. */
@@ -464,6 +500,13 @@ public final class ChristmasSeasonManager {
                 SnowIcePhysics.applyFreezingWaterChill(level, player);
                 SnowIcePhysics.checkIciclesAbovePlayer(level, player);
             }
+            if (gameTime % 100L == 0L) {
+                if (phase == WinterWeatherPhase.BLIZZARD && level.canSeeSky(player.blockPosition())) {
+                    com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.SURVIVE_BLIZZARD);
+                } else if (phase == WinterWeatherPhase.AFTER_BLIZZARD_CALM) {
+                    com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.CALM_AFTER_BLIZZARD);
+                }
+            }
 
             // 1. Custom Frost Creep & Hearth Glow (or fallback vanilla chill) + mob Ice Crystal freezing
             if (ModConfig.get().thermalSystemEnabled) {
@@ -479,10 +522,13 @@ public final class ChristmasSeasonManager {
                 applyBlizzardWindToOutdoorEntities(level, player, phase, phaseProgress, gameTime);
             }
 
-            // 2. Rare Evil Snowmen emerging during Blizzards for Naughty / War Criminal players
-            if (phase == WinterWeatherPhase.BLIZZARD && gameTime % 100L == 0L && !player.getAbilities().instabuild) {
-                maybeSpawnBlizzardSnowmen(level, player);
-                MorozVisitManager.maybeTriggerBlizzardVisit(level, player);
+            // 2. Rare Evil Snowmen emerging during Blizzards for Naughty / War Criminal players, and Blizz-Wisps at night
+            if (phase == WinterWeatherPhase.BLIZZARD && gameTime % 100L == 0L) {
+                if (!player.getAbilities().instabuild) {
+                    maybeSpawnBlizzardSnowmen(level, player);
+                    MorozVisitManager.maybeTriggerBlizzardVisit(level, player);
+                }
+                maybeSpawnBlizzWisps(level, player);
             }
 
             // 3. Cozy Hearth & Christmas Light Warmth
@@ -596,6 +642,44 @@ public final class ChristmasSeasonManager {
         }
         player.displayClientMessage(Component.translatable("message.christmassurvival.blizzard_snowmen")
                 .withStyle(ChatFormatting.RED, ChatFormatting.ITALIC), true);
+    }
+
+    private static void maybeSpawnBlizzWisps(ServerLevel level, ServerPlayer player) {
+        if (ModEntities.BLIZZ_WISP == null) return;
+        if (level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
+        BlockPos pos = player.blockPosition();
+        if (!com.christmassurvival.entity.wildlife.BlizzWispRules.canSpawnAt(
+                ChristmasSeason.getServerPhase(), !level.isDay(), true, ModConfig.get().blizzardsEnabled)) {
+            return;
+        }
+        if (!level.getBiome(pos).value().hasPrecipitation()) return;
+        if (level.random.nextFloat() >= 0.38f) return;
+
+        int nearby = level.getEntitiesOfClass(com.christmassurvival.entity.wildlife.BlizzWispEntity.class,
+                new AABB(pos).inflate(28.0)).size();
+        if (nearby >= 2) return;
+
+        RandomSource rand = level.random;
+        for (int attempt = 0; attempt < 6; attempt++) {
+            double ang = rand.nextDouble() * Math.PI * 2.0;
+            double dist = 10.0 + rand.nextDouble() * 10.0;
+            int sx = pos.getX() + (int) Math.round(Math.cos(ang) * dist);
+            int sz = pos.getZ() + (int) Math.round(Math.sin(ang) * dist);
+            int sy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, sx, sz) + 2;
+            BlockPos spawnPos = new BlockPos(sx, sy, sz);
+            if (Math.abs(sy - pos.getY()) <= 12
+                    && level.canSeeSky(spawnPos)
+                    && level.getBlockState(spawnPos).isAir()) {
+                var wisp = ModEntities.BLIZZ_WISP.get().create(level);
+                if (wisp != null) {
+                    wisp.moveTo(sx + 0.5, sy, sz + 0.5, rand.nextFloat() * 360f, 0f);
+                    wisp.markNaturalBlizzardSpawn();
+                    wisp.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.EVENT, null);
+                    level.addFreshEntity(wisp);
+                    return;
+                }
+            }
+        }
     }
 
     private static void tickCozyHearthWarmth(ServerLevel level, ServerPlayer player, long gameTime) {

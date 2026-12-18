@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:diamond_snow_shovel"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.blizzard_survivor.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.blizzard_survivor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "survive": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "survive_blizzard"
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/snow_clearing"
+}

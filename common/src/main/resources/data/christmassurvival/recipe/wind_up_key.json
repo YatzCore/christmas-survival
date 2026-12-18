@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "G G",
+    " N "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "N": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:wind_up_key",
+    "count": 1
+  }
+}

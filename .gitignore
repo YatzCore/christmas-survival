@@ -27,6 +27,7 @@ crash-reports/
 
 # Internal Dev & Tooling Files
 .superpowers/
+deepseek-workspace/
 docs/
 tools/
 

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:fish_trophy_plaque"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.trophy_sturgeon.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.trophy_sturgeon.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mount": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "trophy_sturgeon_mounted"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/all_winter_fish"
+}

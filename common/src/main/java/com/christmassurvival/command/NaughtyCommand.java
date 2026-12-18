@@ -96,6 +96,33 @@ public final class NaughtyCommand {
                         .executes(ctx -> showHardMode(ctx.getSource()))
                         .then(Commands.literal("on").executes(ctx -> setHardMode(ctx.getSource(), true)))
                         .then(Commands.literal("off").executes(ctx -> setHardMode(ctx.getSource(), false))))
+                .then(Commands.literal("peddler")
+                        .then(Commands.literal("spawn")
+                                .executes(ctx -> {
+                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                    var spawned = com.christmassurvival.world.WinterPeddlerSpawner.spawnNear(
+                                            ctx.getSource().getLevel(), player.blockPosition(), player, true);
+                                    if (spawned == null) {
+                                        ctx.getSource().sendFailure(Component.literal("Could not spawn Winter Peddler here."));
+                                        return 0;
+                                    }
+                                    ctx.getSource().sendSuccess(() -> Component.translatable("command.christmassurvival.peddler.spawned"), true);
+                                    return 1;
+                                }))
+                        .then(Commands.literal("cottage")
+                                .executes(ctx -> {
+                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                    net.minecraft.core.Direction facing = player.getDirection().getOpposite();
+                                    net.minecraft.core.BlockPos origin = player.blockPosition().relative(player.getDirection(), 6);
+                                    int y = ctx.getSource().getLevel().getHeight(
+                                            net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                            origin.getX(), origin.getZ()) - 1;
+                                    net.minecraft.core.BlockPos base = new net.minecraft.core.BlockPos(origin.getX(), y, origin.getZ());
+                                    com.christmassurvival.world.PeddlerCottageBuilder.build(
+                                            ctx.getSource().getLevel(), base, facing, net.minecraft.world.level.block.Block.UPDATE_ALL);
+                                    ctx.getSource().sendSuccess(() -> Component.translatable("command.christmassurvival.peddler.cottage_built"), true);
+                                    return 1;
+                                })))
                 .then(Commands.literal("season")
                         .then(Commands.literal("status")
                                 .executes(ctx -> showSeasonStatus(ctx.getSource())))
@@ -195,7 +222,24 @@ public final class NaughtyCommand {
                                                 ctx.getSource().sendFailure(Component.literal("Invalid date format, expected yyyy-mm-dd or clear"));
                                                 return 0;
                                             }
-                                        }))))
+                                        })))
+                        .then(Commands.literal("spring_thaw")
+                                .then(Commands.literal("on").executes(ctx -> {
+                                    ChristmasSeasonManager.triggerSpringThaw(ctx.getSource().getServer());
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Activated Maslenitsa Spring Thaw."), true);
+                                    return 1;
+                                }))
+                                .then(Commands.literal("off").executes(ctx -> {
+                                    ChristmasSeasonManager.resumeWinterAfterThaw(ctx.getSource().getServer());
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Resumed Winter season after thaw."), true);
+                                    return 1;
+                                }))))
+                .then(Commands.literal("celebrate")
+                        .then(Commands.literal("newyear").executes(ctx -> {
+                            com.christmassurvival.season.MidnightChimesManager.trigger(ctx.getSource().getServer());
+                            ctx.getSource().sendSuccess(() -> Component.literal("Triggered New Year's Midnight Chimes!"), true);
+                            return 1;
+                        })))
                 .then(Commands.literal("moroz")
                         .then(Commands.literal("visit")
                                 .executes(ctx -> {

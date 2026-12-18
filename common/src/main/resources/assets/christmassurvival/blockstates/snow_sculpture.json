@@ -1,0 +1,2404 @@
+{
+  "variants": {
+    "facing=north,motif=snowflake,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake",
+      "y": 0
+    },
+    "facing=east,motif=snowflake,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake",
+      "y": 90
+    },
+    "facing=south,motif=snowflake,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake",
+      "y": 180
+    },
+    "facing=west,motif=snowflake,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake",
+      "y": 270
+    },
+    "facing=north,motif=snowflake,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_small",
+      "y": 0
+    },
+    "facing=east,motif=snowflake,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_small",
+      "y": 90
+    },
+    "facing=south,motif=snowflake,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_small",
+      "y": 180
+    },
+    "facing=west,motif=snowflake,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_small",
+      "y": 270
+    },
+    "facing=north,motif=snowflake,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large",
+      "y": 0
+    },
+    "facing=east,motif=snowflake,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large",
+      "y": 90
+    },
+    "facing=south,motif=snowflake,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large",
+      "y": 180
+    },
+    "facing=west,motif=snowflake,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large",
+      "y": 270
+    },
+    "facing=north,motif=snowflake,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_x",
+      "y": 0
+    },
+    "facing=east,motif=snowflake,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_x",
+      "y": 90
+    },
+    "facing=south,motif=snowflake,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_x",
+      "y": 180
+    },
+    "facing=west,motif=snowflake,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_x",
+      "y": 270
+    },
+    "facing=north,motif=snowflake,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_y",
+      "y": 0
+    },
+    "facing=east,motif=snowflake,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_y",
+      "y": 90
+    },
+    "facing=south,motif=snowflake,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_y",
+      "y": 180
+    },
+    "facing=west,motif=snowflake,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_y",
+      "y": 270
+    },
+    "facing=north,motif=snowflake,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=snowflake,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=snowflake,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=snowflake,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=snowflake,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_z",
+      "y": 0
+    },
+    "facing=east,motif=snowflake,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_z",
+      "y": 90
+    },
+    "facing=south,motif=snowflake,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_z",
+      "y": 180
+    },
+    "facing=west,motif=snowflake,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_z",
+      "y": 270
+    },
+    "facing=north,motif=snowflake,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=snowflake,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=snowflake,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=snowflake,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=snowflake,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=snowflake,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=snowflake,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=snowflake,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=snowflake,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=snowflake,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=snowflake,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=snowflake,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_snowflake_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=swan,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_swan",
+      "y": 0
+    },
+    "facing=east,motif=swan,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_swan",
+      "y": 90
+    },
+    "facing=south,motif=swan,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_swan",
+      "y": 180
+    },
+    "facing=west,motif=swan,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_swan",
+      "y": 270
+    },
+    "facing=north,motif=swan,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_swan_small",
+      "y": 0
+    },
+    "facing=east,motif=swan,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_swan_small",
+      "y": 90
+    },
+    "facing=south,motif=swan,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_swan_small",
+      "y": 180
+    },
+    "facing=west,motif=swan,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_swan_small",
+      "y": 270
+    },
+    "facing=north,motif=swan,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large",
+      "y": 0
+    },
+    "facing=east,motif=swan,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large",
+      "y": 90
+    },
+    "facing=south,motif=swan,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large",
+      "y": 180
+    },
+    "facing=west,motif=swan,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large",
+      "y": 270
+    },
+    "facing=north,motif=swan,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_x",
+      "y": 0
+    },
+    "facing=east,motif=swan,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_x",
+      "y": 90
+    },
+    "facing=south,motif=swan,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_x",
+      "y": 180
+    },
+    "facing=west,motif=swan,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_x",
+      "y": 270
+    },
+    "facing=north,motif=swan,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_y",
+      "y": 0
+    },
+    "facing=east,motif=swan,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_y",
+      "y": 90
+    },
+    "facing=south,motif=swan,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_y",
+      "y": 180
+    },
+    "facing=west,motif=swan,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_y",
+      "y": 270
+    },
+    "facing=north,motif=swan,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=swan,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=swan,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=swan,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=swan,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_z",
+      "y": 0
+    },
+    "facing=east,motif=swan,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_z",
+      "y": 90
+    },
+    "facing=south,motif=swan,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_z",
+      "y": 180
+    },
+    "facing=west,motif=swan,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_z",
+      "y": 270
+    },
+    "facing=north,motif=swan,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=swan,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=swan,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=swan,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=swan,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=swan,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=swan,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=swan,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=swan,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=swan,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=swan,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=swan,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_swan_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=bear,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_bear",
+      "y": 0
+    },
+    "facing=east,motif=bear,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_bear",
+      "y": 90
+    },
+    "facing=south,motif=bear,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_bear",
+      "y": 180
+    },
+    "facing=west,motif=bear,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_bear",
+      "y": 270
+    },
+    "facing=north,motif=bear,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_bear_small",
+      "y": 0
+    },
+    "facing=east,motif=bear,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_bear_small",
+      "y": 90
+    },
+    "facing=south,motif=bear,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_bear_small",
+      "y": 180
+    },
+    "facing=west,motif=bear,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_bear_small",
+      "y": 270
+    },
+    "facing=north,motif=bear,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large",
+      "y": 0
+    },
+    "facing=east,motif=bear,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large",
+      "y": 90
+    },
+    "facing=south,motif=bear,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large",
+      "y": 180
+    },
+    "facing=west,motif=bear,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large",
+      "y": 270
+    },
+    "facing=north,motif=bear,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_x",
+      "y": 0
+    },
+    "facing=east,motif=bear,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_x",
+      "y": 90
+    },
+    "facing=south,motif=bear,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_x",
+      "y": 180
+    },
+    "facing=west,motif=bear,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_x",
+      "y": 270
+    },
+    "facing=north,motif=bear,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_y",
+      "y": 0
+    },
+    "facing=east,motif=bear,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_y",
+      "y": 90
+    },
+    "facing=south,motif=bear,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_y",
+      "y": 180
+    },
+    "facing=west,motif=bear,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_y",
+      "y": 270
+    },
+    "facing=north,motif=bear,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=bear,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=bear,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=bear,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=bear,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_z",
+      "y": 0
+    },
+    "facing=east,motif=bear,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_z",
+      "y": 90
+    },
+    "facing=south,motif=bear,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_z",
+      "y": 180
+    },
+    "facing=west,motif=bear,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_z",
+      "y": 270
+    },
+    "facing=north,motif=bear,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=bear,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=bear,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=bear,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=bear,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=bear,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=bear,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=bear,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=bear,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=bear,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=bear,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=bear,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_bear_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=reindeer,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer",
+      "y": 0
+    },
+    "facing=east,motif=reindeer,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer",
+      "y": 90
+    },
+    "facing=south,motif=reindeer,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer",
+      "y": 180
+    },
+    "facing=west,motif=reindeer,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer",
+      "y": 270
+    },
+    "facing=north,motif=reindeer,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_small",
+      "y": 0
+    },
+    "facing=east,motif=reindeer,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_small",
+      "y": 90
+    },
+    "facing=south,motif=reindeer,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_small",
+      "y": 180
+    },
+    "facing=west,motif=reindeer,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_small",
+      "y": 270
+    },
+    "facing=north,motif=reindeer,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large",
+      "y": 0
+    },
+    "facing=east,motif=reindeer,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large",
+      "y": 90
+    },
+    "facing=south,motif=reindeer,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large",
+      "y": 180
+    },
+    "facing=west,motif=reindeer,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large",
+      "y": 270
+    },
+    "facing=north,motif=reindeer,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_x",
+      "y": 0
+    },
+    "facing=east,motif=reindeer,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_x",
+      "y": 90
+    },
+    "facing=south,motif=reindeer,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_x",
+      "y": 180
+    },
+    "facing=west,motif=reindeer,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_x",
+      "y": 270
+    },
+    "facing=north,motif=reindeer,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_y",
+      "y": 0
+    },
+    "facing=east,motif=reindeer,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_y",
+      "y": 90
+    },
+    "facing=south,motif=reindeer,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_y",
+      "y": 180
+    },
+    "facing=west,motif=reindeer,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_y",
+      "y": 270
+    },
+    "facing=north,motif=reindeer,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=reindeer,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=reindeer,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=reindeer,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=reindeer,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_z",
+      "y": 0
+    },
+    "facing=east,motif=reindeer,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_z",
+      "y": 90
+    },
+    "facing=south,motif=reindeer,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_z",
+      "y": 180
+    },
+    "facing=west,motif=reindeer,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_z",
+      "y": 270
+    },
+    "facing=north,motif=reindeer,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=reindeer,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=reindeer,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=reindeer,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=reindeer,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=reindeer,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=reindeer,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=reindeer,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=reindeer,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=reindeer,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=reindeer,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=reindeer,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_reindeer_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=ded_moroz,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz",
+      "y": 0
+    },
+    "facing=east,motif=ded_moroz,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz",
+      "y": 90
+    },
+    "facing=south,motif=ded_moroz,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz",
+      "y": 180
+    },
+    "facing=west,motif=ded_moroz,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz",
+      "y": 270
+    },
+    "facing=north,motif=ded_moroz,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_small",
+      "y": 0
+    },
+    "facing=east,motif=ded_moroz,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_small",
+      "y": 90
+    },
+    "facing=south,motif=ded_moroz,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_small",
+      "y": 180
+    },
+    "facing=west,motif=ded_moroz,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_small",
+      "y": 270
+    },
+    "facing=north,motif=ded_moroz,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large",
+      "y": 0
+    },
+    "facing=east,motif=ded_moroz,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large",
+      "y": 90
+    },
+    "facing=south,motif=ded_moroz,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large",
+      "y": 180
+    },
+    "facing=west,motif=ded_moroz,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large",
+      "y": 270
+    },
+    "facing=north,motif=ded_moroz,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_x",
+      "y": 0
+    },
+    "facing=east,motif=ded_moroz,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_x",
+      "y": 90
+    },
+    "facing=south,motif=ded_moroz,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_x",
+      "y": 180
+    },
+    "facing=west,motif=ded_moroz,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_x",
+      "y": 270
+    },
+    "facing=north,motif=ded_moroz,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_y",
+      "y": 0
+    },
+    "facing=east,motif=ded_moroz,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_y",
+      "y": 90
+    },
+    "facing=south,motif=ded_moroz,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_y",
+      "y": 180
+    },
+    "facing=west,motif=ded_moroz,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_y",
+      "y": 270
+    },
+    "facing=north,motif=ded_moroz,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=ded_moroz,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=ded_moroz,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=ded_moroz,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=ded_moroz,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_z",
+      "y": 0
+    },
+    "facing=east,motif=ded_moroz,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_z",
+      "y": 90
+    },
+    "facing=south,motif=ded_moroz,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_z",
+      "y": 180
+    },
+    "facing=west,motif=ded_moroz,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_z",
+      "y": 270
+    },
+    "facing=north,motif=ded_moroz,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=ded_moroz,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=ded_moroz,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=ded_moroz,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=ded_moroz,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=ded_moroz,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=ded_moroz,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=ded_moroz,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=ded_moroz,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=ded_moroz,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=ded_moroz,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=ded_moroz,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_ded_moroz_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=owl,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_owl",
+      "y": 0
+    },
+    "facing=east,motif=owl,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_owl",
+      "y": 90
+    },
+    "facing=south,motif=owl,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_owl",
+      "y": 180
+    },
+    "facing=west,motif=owl,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_owl",
+      "y": 270
+    },
+    "facing=north,motif=owl,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_owl_small",
+      "y": 0
+    },
+    "facing=east,motif=owl,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_owl_small",
+      "y": 90
+    },
+    "facing=south,motif=owl,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_owl_small",
+      "y": 180
+    },
+    "facing=west,motif=owl,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_owl_small",
+      "y": 270
+    },
+    "facing=north,motif=owl,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large",
+      "y": 0
+    },
+    "facing=east,motif=owl,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large",
+      "y": 90
+    },
+    "facing=south,motif=owl,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large",
+      "y": 180
+    },
+    "facing=west,motif=owl,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large",
+      "y": 270
+    },
+    "facing=north,motif=owl,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_x",
+      "y": 0
+    },
+    "facing=east,motif=owl,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_x",
+      "y": 90
+    },
+    "facing=south,motif=owl,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_x",
+      "y": 180
+    },
+    "facing=west,motif=owl,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_x",
+      "y": 270
+    },
+    "facing=north,motif=owl,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_y",
+      "y": 0
+    },
+    "facing=east,motif=owl,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_y",
+      "y": 90
+    },
+    "facing=south,motif=owl,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_y",
+      "y": 180
+    },
+    "facing=west,motif=owl,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_y",
+      "y": 270
+    },
+    "facing=north,motif=owl,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=owl,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=owl,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=owl,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=owl,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_z",
+      "y": 0
+    },
+    "facing=east,motif=owl,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_z",
+      "y": 90
+    },
+    "facing=south,motif=owl,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_z",
+      "y": 180
+    },
+    "facing=west,motif=owl,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_z",
+      "y": 270
+    },
+    "facing=north,motif=owl,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=owl,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=owl,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=owl,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=owl,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=owl,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=owl,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=owl,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=owl,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=owl,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=owl,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=owl,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_owl_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=fox,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_fox",
+      "y": 0
+    },
+    "facing=east,motif=fox,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_fox",
+      "y": 90
+    },
+    "facing=south,motif=fox,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_fox",
+      "y": 180
+    },
+    "facing=west,motif=fox,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_fox",
+      "y": 270
+    },
+    "facing=north,motif=fox,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_fox_small",
+      "y": 0
+    },
+    "facing=east,motif=fox,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_fox_small",
+      "y": 90
+    },
+    "facing=south,motif=fox,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_fox_small",
+      "y": 180
+    },
+    "facing=west,motif=fox,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_fox_small",
+      "y": 270
+    },
+    "facing=north,motif=fox,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large",
+      "y": 0
+    },
+    "facing=east,motif=fox,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large",
+      "y": 90
+    },
+    "facing=south,motif=fox,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large",
+      "y": 180
+    },
+    "facing=west,motif=fox,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large",
+      "y": 270
+    },
+    "facing=north,motif=fox,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_x",
+      "y": 0
+    },
+    "facing=east,motif=fox,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_x",
+      "y": 90
+    },
+    "facing=south,motif=fox,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_x",
+      "y": 180
+    },
+    "facing=west,motif=fox,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_x",
+      "y": 270
+    },
+    "facing=north,motif=fox,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_y",
+      "y": 0
+    },
+    "facing=east,motif=fox,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_y",
+      "y": 90
+    },
+    "facing=south,motif=fox,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_y",
+      "y": 180
+    },
+    "facing=west,motif=fox,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_y",
+      "y": 270
+    },
+    "facing=north,motif=fox,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=fox,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=fox,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=fox,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=fox,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_z",
+      "y": 0
+    },
+    "facing=east,motif=fox,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_z",
+      "y": 90
+    },
+    "facing=south,motif=fox,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_z",
+      "y": 180
+    },
+    "facing=west,motif=fox,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_z",
+      "y": 270
+    },
+    "facing=north,motif=fox,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=fox,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=fox,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=fox,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=fox,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=fox,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=fox,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=fox,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=fox,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=fox,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=fox,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=fox,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_fox_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=hare,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_hare",
+      "y": 0
+    },
+    "facing=east,motif=hare,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_hare",
+      "y": 90
+    },
+    "facing=south,motif=hare,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_hare",
+      "y": 180
+    },
+    "facing=west,motif=hare,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_hare",
+      "y": 270
+    },
+    "facing=north,motif=hare,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_hare_small",
+      "y": 0
+    },
+    "facing=east,motif=hare,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_hare_small",
+      "y": 90
+    },
+    "facing=south,motif=hare,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_hare_small",
+      "y": 180
+    },
+    "facing=west,motif=hare,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_hare_small",
+      "y": 270
+    },
+    "facing=north,motif=hare,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large",
+      "y": 0
+    },
+    "facing=east,motif=hare,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large",
+      "y": 90
+    },
+    "facing=south,motif=hare,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large",
+      "y": 180
+    },
+    "facing=west,motif=hare,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large",
+      "y": 270
+    },
+    "facing=north,motif=hare,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_x",
+      "y": 0
+    },
+    "facing=east,motif=hare,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_x",
+      "y": 90
+    },
+    "facing=south,motif=hare,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_x",
+      "y": 180
+    },
+    "facing=west,motif=hare,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_x",
+      "y": 270
+    },
+    "facing=north,motif=hare,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_y",
+      "y": 0
+    },
+    "facing=east,motif=hare,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_y",
+      "y": 90
+    },
+    "facing=south,motif=hare,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_y",
+      "y": 180
+    },
+    "facing=west,motif=hare,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_y",
+      "y": 270
+    },
+    "facing=north,motif=hare,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=hare,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=hare,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=hare,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=hare,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_z",
+      "y": 0
+    },
+    "facing=east,motif=hare,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_z",
+      "y": 90
+    },
+    "facing=south,motif=hare,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_z",
+      "y": 180
+    },
+    "facing=west,motif=hare,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_z",
+      "y": 270
+    },
+    "facing=north,motif=hare,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=hare,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=hare,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=hare,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=hare,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=hare,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=hare,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=hare,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=hare,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=hare,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=hare,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=hare,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_hare_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=penguin,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_penguin",
+      "y": 0
+    },
+    "facing=east,motif=penguin,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_penguin",
+      "y": 90
+    },
+    "facing=south,motif=penguin,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_penguin",
+      "y": 180
+    },
+    "facing=west,motif=penguin,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_penguin",
+      "y": 270
+    },
+    "facing=north,motif=penguin,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_small",
+      "y": 0
+    },
+    "facing=east,motif=penguin,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_small",
+      "y": 90
+    },
+    "facing=south,motif=penguin,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_small",
+      "y": 180
+    },
+    "facing=west,motif=penguin,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_small",
+      "y": 270
+    },
+    "facing=north,motif=penguin,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large",
+      "y": 0
+    },
+    "facing=east,motif=penguin,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large",
+      "y": 90
+    },
+    "facing=south,motif=penguin,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large",
+      "y": 180
+    },
+    "facing=west,motif=penguin,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large",
+      "y": 270
+    },
+    "facing=north,motif=penguin,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_x",
+      "y": 0
+    },
+    "facing=east,motif=penguin,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_x",
+      "y": 90
+    },
+    "facing=south,motif=penguin,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_x",
+      "y": 180
+    },
+    "facing=west,motif=penguin,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_x",
+      "y": 270
+    },
+    "facing=north,motif=penguin,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_y",
+      "y": 0
+    },
+    "facing=east,motif=penguin,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_y",
+      "y": 90
+    },
+    "facing=south,motif=penguin,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_y",
+      "y": 180
+    },
+    "facing=west,motif=penguin,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_y",
+      "y": 270
+    },
+    "facing=north,motif=penguin,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=penguin,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=penguin,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=penguin,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=penguin,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_z",
+      "y": 0
+    },
+    "facing=east,motif=penguin,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_z",
+      "y": 90
+    },
+    "facing=south,motif=penguin,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_z",
+      "y": 180
+    },
+    "facing=west,motif=penguin,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_z",
+      "y": 270
+    },
+    "facing=north,motif=penguin,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=penguin,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=penguin,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=penguin,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=penguin,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=penguin,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=penguin,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=penguin,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=penguin,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=penguin,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=penguin,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=penguin,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_penguin_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=snowman,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_snowman",
+      "y": 0
+    },
+    "facing=east,motif=snowman,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_snowman",
+      "y": 90
+    },
+    "facing=south,motif=snowman,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_snowman",
+      "y": 180
+    },
+    "facing=west,motif=snowman,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_snowman",
+      "y": 270
+    },
+    "facing=north,motif=snowman,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_small",
+      "y": 0
+    },
+    "facing=east,motif=snowman,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_small",
+      "y": 90
+    },
+    "facing=south,motif=snowman,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_small",
+      "y": 180
+    },
+    "facing=west,motif=snowman,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_small",
+      "y": 270
+    },
+    "facing=north,motif=snowman,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large",
+      "y": 0
+    },
+    "facing=east,motif=snowman,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large",
+      "y": 90
+    },
+    "facing=south,motif=snowman,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large",
+      "y": 180
+    },
+    "facing=west,motif=snowman,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large",
+      "y": 270
+    },
+    "facing=north,motif=snowman,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_x",
+      "y": 0
+    },
+    "facing=east,motif=snowman,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_x",
+      "y": 90
+    },
+    "facing=south,motif=snowman,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_x",
+      "y": 180
+    },
+    "facing=west,motif=snowman,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_x",
+      "y": 270
+    },
+    "facing=north,motif=snowman,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_y",
+      "y": 0
+    },
+    "facing=east,motif=snowman,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_y",
+      "y": 90
+    },
+    "facing=south,motif=snowman,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_y",
+      "y": 180
+    },
+    "facing=west,motif=snowman,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_y",
+      "y": 270
+    },
+    "facing=north,motif=snowman,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=snowman,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=snowman,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=snowman,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=snowman,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_z",
+      "y": 0
+    },
+    "facing=east,motif=snowman,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_z",
+      "y": 90
+    },
+    "facing=south,motif=snowman,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_z",
+      "y": 180
+    },
+    "facing=west,motif=snowman,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_z",
+      "y": 270
+    },
+    "facing=north,motif=snowman,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=snowman,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=snowman,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=snowman,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=snowman,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=snowman,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=snowman,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=snowman,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=snowman,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=snowman,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=snowman,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=snowman,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_snowman_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=fir,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_fir",
+      "y": 0
+    },
+    "facing=east,motif=fir,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_fir",
+      "y": 90
+    },
+    "facing=south,motif=fir,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_fir",
+      "y": 180
+    },
+    "facing=west,motif=fir,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_fir",
+      "y": 270
+    },
+    "facing=north,motif=fir,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_fir_small",
+      "y": 0
+    },
+    "facing=east,motif=fir,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_fir_small",
+      "y": 90
+    },
+    "facing=south,motif=fir,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_fir_small",
+      "y": 180
+    },
+    "facing=west,motif=fir,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_fir_small",
+      "y": 270
+    },
+    "facing=north,motif=fir,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large",
+      "y": 0
+    },
+    "facing=east,motif=fir,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large",
+      "y": 90
+    },
+    "facing=south,motif=fir,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large",
+      "y": 180
+    },
+    "facing=west,motif=fir,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large",
+      "y": 270
+    },
+    "facing=north,motif=fir,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_x",
+      "y": 0
+    },
+    "facing=east,motif=fir,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_x",
+      "y": 90
+    },
+    "facing=south,motif=fir,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_x",
+      "y": 180
+    },
+    "facing=west,motif=fir,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_x",
+      "y": 270
+    },
+    "facing=north,motif=fir,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_y",
+      "y": 0
+    },
+    "facing=east,motif=fir,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_y",
+      "y": 90
+    },
+    "facing=south,motif=fir,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_y",
+      "y": 180
+    },
+    "facing=west,motif=fir,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_y",
+      "y": 270
+    },
+    "facing=north,motif=fir,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=fir,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=fir,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=fir,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=fir,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_z",
+      "y": 0
+    },
+    "facing=east,motif=fir,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_z",
+      "y": 90
+    },
+    "facing=south,motif=fir,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_z",
+      "y": 180
+    },
+    "facing=west,motif=fir,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_z",
+      "y": 270
+    },
+    "facing=north,motif=fir,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=fir,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=fir,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=fir,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=fir,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=fir,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=fir,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=fir,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=fir,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=fir,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=fir,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=fir,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_fir_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=gift,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_gift",
+      "y": 0
+    },
+    "facing=east,motif=gift,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_gift",
+      "y": 90
+    },
+    "facing=south,motif=gift,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_gift",
+      "y": 180
+    },
+    "facing=west,motif=gift,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_gift",
+      "y": 270
+    },
+    "facing=north,motif=gift,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_gift_small",
+      "y": 0
+    },
+    "facing=east,motif=gift,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_gift_small",
+      "y": 90
+    },
+    "facing=south,motif=gift,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_gift_small",
+      "y": 180
+    },
+    "facing=west,motif=gift,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_gift_small",
+      "y": 270
+    },
+    "facing=north,motif=gift,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large",
+      "y": 0
+    },
+    "facing=east,motif=gift,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large",
+      "y": 90
+    },
+    "facing=south,motif=gift,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large",
+      "y": 180
+    },
+    "facing=west,motif=gift,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large",
+      "y": 270
+    },
+    "facing=north,motif=gift,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_x",
+      "y": 0
+    },
+    "facing=east,motif=gift,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_x",
+      "y": 90
+    },
+    "facing=south,motif=gift,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_x",
+      "y": 180
+    },
+    "facing=west,motif=gift,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_x",
+      "y": 270
+    },
+    "facing=north,motif=gift,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_y",
+      "y": 0
+    },
+    "facing=east,motif=gift,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_y",
+      "y": 90
+    },
+    "facing=south,motif=gift,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_y",
+      "y": 180
+    },
+    "facing=west,motif=gift,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_y",
+      "y": 270
+    },
+    "facing=north,motif=gift,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=gift,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=gift,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=gift,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=gift,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_z",
+      "y": 0
+    },
+    "facing=east,motif=gift,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_z",
+      "y": 90
+    },
+    "facing=south,motif=gift,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_z",
+      "y": 180
+    },
+    "facing=west,motif=gift,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_z",
+      "y": 270
+    },
+    "facing=north,motif=gift,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=gift,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=gift,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=gift,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=gift,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=gift,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=gift,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=gift,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=gift,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=gift,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=gift,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=gift,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_gift_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=sleigh,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh",
+      "y": 0
+    },
+    "facing=east,motif=sleigh,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh",
+      "y": 90
+    },
+    "facing=south,motif=sleigh,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh",
+      "y": 180
+    },
+    "facing=west,motif=sleigh,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh",
+      "y": 270
+    },
+    "facing=north,motif=sleigh,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_small",
+      "y": 0
+    },
+    "facing=east,motif=sleigh,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_small",
+      "y": 90
+    },
+    "facing=south,motif=sleigh,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_small",
+      "y": 180
+    },
+    "facing=west,motif=sleigh,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_small",
+      "y": 270
+    },
+    "facing=north,motif=sleigh,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large",
+      "y": 0
+    },
+    "facing=east,motif=sleigh,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large",
+      "y": 90
+    },
+    "facing=south,motif=sleigh,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large",
+      "y": 180
+    },
+    "facing=west,motif=sleigh,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large",
+      "y": 270
+    },
+    "facing=north,motif=sleigh,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_x",
+      "y": 0
+    },
+    "facing=east,motif=sleigh,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_x",
+      "y": 90
+    },
+    "facing=south,motif=sleigh,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_x",
+      "y": 180
+    },
+    "facing=west,motif=sleigh,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_x",
+      "y": 270
+    },
+    "facing=north,motif=sleigh,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_y",
+      "y": 0
+    },
+    "facing=east,motif=sleigh,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_y",
+      "y": 90
+    },
+    "facing=south,motif=sleigh,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_y",
+      "y": 180
+    },
+    "facing=west,motif=sleigh,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_y",
+      "y": 270
+    },
+    "facing=north,motif=sleigh,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=sleigh,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=sleigh,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=sleigh,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=sleigh,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_z",
+      "y": 0
+    },
+    "facing=east,motif=sleigh,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_z",
+      "y": 90
+    },
+    "facing=south,motif=sleigh,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_z",
+      "y": 180
+    },
+    "facing=west,motif=sleigh,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_z",
+      "y": 270
+    },
+    "facing=north,motif=sleigh,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=sleigh,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=sleigh,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=sleigh,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=sleigh,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=sleigh,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=sleigh,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=sleigh,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=sleigh,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=sleigh,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=sleigh,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=sleigh,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_sleigh_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=cottage,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_cottage",
+      "y": 0
+    },
+    "facing=east,motif=cottage,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_cottage",
+      "y": 90
+    },
+    "facing=south,motif=cottage,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_cottage",
+      "y": 180
+    },
+    "facing=west,motif=cottage,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_cottage",
+      "y": 270
+    },
+    "facing=north,motif=cottage,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_small",
+      "y": 0
+    },
+    "facing=east,motif=cottage,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_small",
+      "y": 90
+    },
+    "facing=south,motif=cottage,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_small",
+      "y": 180
+    },
+    "facing=west,motif=cottage,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_small",
+      "y": 270
+    },
+    "facing=north,motif=cottage,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large",
+      "y": 0
+    },
+    "facing=east,motif=cottage,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large",
+      "y": 90
+    },
+    "facing=south,motif=cottage,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large",
+      "y": 180
+    },
+    "facing=west,motif=cottage,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large",
+      "y": 270
+    },
+    "facing=north,motif=cottage,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_x",
+      "y": 0
+    },
+    "facing=east,motif=cottage,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_x",
+      "y": 90
+    },
+    "facing=south,motif=cottage,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_x",
+      "y": 180
+    },
+    "facing=west,motif=cottage,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_x",
+      "y": 270
+    },
+    "facing=north,motif=cottage,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_y",
+      "y": 0
+    },
+    "facing=east,motif=cottage,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_y",
+      "y": 90
+    },
+    "facing=south,motif=cottage,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_y",
+      "y": 180
+    },
+    "facing=west,motif=cottage,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_y",
+      "y": 270
+    },
+    "facing=north,motif=cottage,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=cottage,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=cottage,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=cottage,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=cottage,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_z",
+      "y": 0
+    },
+    "facing=east,motif=cottage,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_z",
+      "y": 90
+    },
+    "facing=south,motif=cottage,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_z",
+      "y": 180
+    },
+    "facing=west,motif=cottage,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_z",
+      "y": 270
+    },
+    "facing=north,motif=cottage,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=cottage,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=cottage,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=cottage,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=cottage,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=cottage,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=cottage,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=cottage,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=cottage,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=cottage,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=cottage,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=cottage,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_cottage_large_xyz",
+      "y": 270
+    },
+    "facing=north,motif=gingerbread,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread",
+      "y": 0
+    },
+    "facing=east,motif=gingerbread,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread",
+      "y": 90
+    },
+    "facing=south,motif=gingerbread,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread",
+      "y": 180
+    },
+    "facing=west,motif=gingerbread,size=medium": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread",
+      "y": 270
+    },
+    "facing=north,motif=gingerbread,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_small",
+      "y": 0
+    },
+    "facing=east,motif=gingerbread,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_small",
+      "y": 90
+    },
+    "facing=south,motif=gingerbread,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_small",
+      "y": 180
+    },
+    "facing=west,motif=gingerbread,size=small": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_small",
+      "y": 270
+    },
+    "facing=north,motif=gingerbread,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large",
+      "y": 0
+    },
+    "facing=east,motif=gingerbread,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large",
+      "y": 90
+    },
+    "facing=south,motif=gingerbread,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large",
+      "y": 180
+    },
+    "facing=west,motif=gingerbread,size=large": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large",
+      "y": 270
+    },
+    "facing=north,motif=gingerbread,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_x",
+      "y": 0
+    },
+    "facing=east,motif=gingerbread,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_x",
+      "y": 90
+    },
+    "facing=south,motif=gingerbread,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_x",
+      "y": 180
+    },
+    "facing=west,motif=gingerbread,size=large_x": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_x",
+      "y": 270
+    },
+    "facing=north,motif=gingerbread,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_y",
+      "y": 0
+    },
+    "facing=east,motif=gingerbread,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_y",
+      "y": 90
+    },
+    "facing=south,motif=gingerbread,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_y",
+      "y": 180
+    },
+    "facing=west,motif=gingerbread,size=large_y": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_y",
+      "y": 270
+    },
+    "facing=north,motif=gingerbread,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xy",
+      "y": 0
+    },
+    "facing=east,motif=gingerbread,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xy",
+      "y": 90
+    },
+    "facing=south,motif=gingerbread,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xy",
+      "y": 180
+    },
+    "facing=west,motif=gingerbread,size=large_xy": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xy",
+      "y": 270
+    },
+    "facing=north,motif=gingerbread,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_z",
+      "y": 0
+    },
+    "facing=east,motif=gingerbread,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_z",
+      "y": 90
+    },
+    "facing=south,motif=gingerbread,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_z",
+      "y": 180
+    },
+    "facing=west,motif=gingerbread,size=large_z": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_z",
+      "y": 270
+    },
+    "facing=north,motif=gingerbread,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xz",
+      "y": 0
+    },
+    "facing=east,motif=gingerbread,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xz",
+      "y": 90
+    },
+    "facing=south,motif=gingerbread,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xz",
+      "y": 180
+    },
+    "facing=west,motif=gingerbread,size=large_xz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xz",
+      "y": 270
+    },
+    "facing=north,motif=gingerbread,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_yz",
+      "y": 0
+    },
+    "facing=east,motif=gingerbread,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_yz",
+      "y": 90
+    },
+    "facing=south,motif=gingerbread,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_yz",
+      "y": 180
+    },
+    "facing=west,motif=gingerbread,size=large_yz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_yz",
+      "y": 270
+    },
+    "facing=north,motif=gingerbread,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xyz",
+      "y": 0
+    },
+    "facing=east,motif=gingerbread,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xyz",
+      "y": 90
+    },
+    "facing=south,motif=gingerbread,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xyz",
+      "y": 180
+    },
+    "facing=west,motif=gingerbread,size=large_xyz": {
+      "model": "christmassurvival:block/snow_sculpture_gingerbread_large_xyz",
+      "y": 270
+    }
+  }
+}

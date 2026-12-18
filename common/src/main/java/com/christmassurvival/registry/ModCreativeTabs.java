@@ -1,6 +1,7 @@
 package com.christmassurvival.registry;
 
 import com.christmassurvival.platform.Services;
+import com.christmassurvival.sculpt.SculptingRecipes;
 import com.christmassurvival.vehicle.ModVehicles;
 import com.christmassurvival.wearable.ModWearables;
 import net.minecraft.network.chat.Component;
@@ -45,6 +46,23 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.CHRISTMAS_LIGHTS.get());
                 output.accept(ModItems.FESTIVE_BOWS.get());
                 output.accept(ModItems.GARLAND_CONTROLLER.get());
+                output.accept(ModItems.BIRD_FEEDER.get());
+                output.accept(ModItems.ICE_LANTERN.get());
+                output.accept(ModItems.CARVED_ICE_LANTERN.get());
+                for (var entry : SculptingRecipes.ALL) {
+                    if (!entry.lantern()) output.accept(entry.result().get());
+                }
+                output.accept(ModItems.CHOPPING_BLOCK.get());
+                output.accept(ModItems.SPLIT_FIREWOOD.get());
+                output.accept(ModItems.SEASONED_FIREWOOD.get());
+                output.accept(ModItems.CLEMENTINE_SAPLING.get());
+                output.accept(ModItems.CLEMENTINE_LEAVES.get());
+                output.accept(ModItems.GREENHOUSE_HEATER.get());
+                output.accept(ModItems.ICE_CELLAR_BOX.get());
+                output.accept(ModItems.BRASS_GRAMOPHONE.get());
+                output.accept(ModItems.FESTIVE_MAILBOX.get());
+                output.accept(ModItems.ADVENT_CALENDAR.get());
+                output.accept(ModItems.MASLENITSA_EFFIGY.get());
             }
     );
 
@@ -75,6 +93,10 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.SUGAR_COOKIE.get());
                 output.accept(ModItems.GINGERBREAD_MAN.get());
                 output.accept(ModItems.CLEMENTINE.get());
+                output.accept(ModItems.RAW_KHOLODETS.get());
+                output.accept(ModItems.KHOLODETS.get());
+                output.accept(ModItems.PLOMBIR_MIX.get());
+                output.accept(ModItems.PLOMBIR.get());
                 output.accept(ModItems.CHESTNUT.get());
                 output.accept(ModItems.ROASTED_CHESTNUTS.get());
                 output.accept(ModItems.FRUITCAKE.get());
@@ -135,6 +157,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.JELLIED_FISH.get());
                 output.accept(ModItems.RAW_FISH_CUTLETS.get());
                 output.accept(ModItems.FISH_CUTLETS.get());
+                output.accept(ModItems.STROGANINA.get());
             }
     );
 
@@ -163,6 +186,7 @@ public final class ModCreativeTabs {
                 output.accept(ModWearables.MISTLETOE_HEADBAND.get());
                 output.accept(ModWearables.SNOWMAN_DISGUISE.get());
                 output.accept(ModWearables.ICE_SKATES.get());
+                output.accept(ModWearables.WOODEN_SKIS.get());
                 output.accept(ModWearables.SNOWSHOES.get());
                 output.accept(ModWearables.COZY_SLIPPERS.get());
                 // Trinkets & sack
@@ -210,6 +234,12 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.NETTLE_VENIK.get());
                 // Tools & snow shovels
                 output.accept(ModWearables.THERMOMETER.get());
+                output.accept(ModItems.HAND_WARMER.get());
+                output.accept(ModItems.ICE_CHISEL.get());
+                output.accept(ModItems.SNOW_CHISEL.get());
+                output.accept(ModItems.AURORA_BRUSH.get());
+                output.accept(ModItems.SKI_POLES.get());
+                output.accept(ModWearables.WOODEN_SKIS.get());
                 output.accept(ModItems.WOODEN_SNOW_SHOVEL.get());
                 output.accept(ModItems.STONE_SNOW_SHOVEL.get());
                 output.accept(ModItems.IRON_SNOW_SHOVEL.get());
@@ -243,6 +273,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.GOLD_WRAPPING_PAPER.get());
                 // Bosses, lore & weapons
                 output.accept(ModItems.SANTAS_LEDGER.get());
+                output.accept(ModItems.WINTER_ALMANAC.get());
                 output.accept(ModItems.CURSED_COAL.get());
                 output.accept(ModItems.ICICLE_SWORD.get());
                 output.accept(ModItems.KRAMPUS_HORN.get());
@@ -251,6 +282,49 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.EVIL_SNOWMAN_SPAWN_EGG.get());
                 output.accept(ModItems.KRAMPUS_SPAWN_EGG.get());
                 output.accept(ModItems.DED_MOROZ_SPAWN_EGG.get());
+                output.accept(ModItems.FESTIVE_FEATHER.get());
+                output.accept(ModItems.SHED_ANTLER.get());
+                output.accept(ModItems.BULLFINCH_SPAWN_EGG.get());
+                output.accept(ModItems.REINDEER_SPAWN_EGG.get());
+                output.accept(ModItems.DOMOVOI_SPAWN_EGG.get());
+                output.accept(ModItems.BANNIK_SPAWN_EGG.get());
+                output.accept(ModItems.WIND_UP_KEY.get());
+                output.accept(ModItems.NUTCRACKER.get());
+                output.accept(ModItems.NUTCRACKER_SPAWN_EGG.get());
+                output.accept(ModItems.FROSTLIGHT_SHARD.get());
+                output.accept(ModItems.BLIZZ_WISP_SPAWN_EGG.get());
+                output.accept(ModItems.FRIENDLY_SNOWMAN_SPAWN_EGG.get());
+                output.accept(ModItems.WINTER_PEDDLER_SPAWN_EGG.get());
+                output.accept(ModItems.MUSIC_ROLL_SLEIGH_WALTZ.get());
+                output.accept(ModItems.MUSIC_ROLL_WINTER_BELL_CAROL.get());
+                output.accept(ModItems.MUSIC_ROLL_SNOWSTORM_LULLABY.get());
+                output.accept(ModItems.MUSIC_ROLL_HEARTH_POLKA.get());
+                output.accept(ModItems.MUSIC_ROLL_MIDNIGHT_CHIMES.get());
+                output.accept(ModItems.MUSIC_ROLL_TOY_SOLDIER_MARCH.get());
+                output.accept(ModItems.MUSIC_DISC_CHRISTMAS_SURVIVAL.get());
+                output.accept(ModItems.SPARKLER.get());
+                output.accept(ModItems.CHRISTMAS_CRACKER.get());
+                output.accept(ModWearables.PAPER_PARTY_CROWN.get());
+                output.accept(ModItems.PAPER_SKY_LANTERN.get());
+                output.accept(ModItems.HOCKEY_STICK.get());
+                output.accept(ModItems.HOCKEY_PUCK.get());
+                output.accept(ModItems.HOCKEY_GOAL.get());
+                output.accept(ModItems.CURLING_STONE_RED.get());
+                output.accept(ModItems.CURLING_STONE_BLUE.get());
+                output.accept(ModItems.CURLING_HOUSE.get());
+                output.accept(ModItems.REFEREE_WHISTLE.get());
+                output.accept(ModItems.RINK_SCRAPER.get());
+                output.accept(ModWearables.TEAM_FLAG_RED.get());
+                output.accept(ModWearables.TEAM_FLAG_BLUE.get());
+                output.accept(ModWearables.HOCKEY_HELMET_RED.get());
+                output.accept(ModWearables.HOCKEY_HELMET_BLUE.get());
+                output.accept(ModWearables.HOCKEY_JERSEY_RED.get());
+                output.accept(ModWearables.HOCKEY_JERSEY_BLUE.get());
+                output.accept(ModWearables.HOCKEY_PADS_RED.get());
+                output.accept(ModWearables.HOCKEY_PADS_BLUE.get());
+                output.accept(ModWearables.HOCKEY_GLOVES_RED.get());
+                output.accept(ModWearables.HOCKEY_GLOVES_BLUE.get());
+                output.accept(ModItems.WISHLIST_LETTER.get());
             }
     );
 

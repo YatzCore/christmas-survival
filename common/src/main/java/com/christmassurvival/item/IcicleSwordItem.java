@@ -47,6 +47,13 @@ public class IcicleSwordItem extends SwordItem {
     }
 
     @Override
+    public boolean isValidRepairItem(ItemStack toRepair, ItemStack repair) {
+        return (com.christmassurvival.registry.ModItems.FROSTLIGHT_SHARD != null
+                && repair.is(com.christmassurvival.registry.ModItems.FROSTLIGHT_SHARD.get()))
+                || super.isValidRepairItem(toRepair, repair);
+    }
+
+    @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
         super.inventoryTick(stack, level, entity, slot, selected);
         if (!(level instanceof ServerLevel serverLevel) || level.getGameTime() % 40L != 0L) return;

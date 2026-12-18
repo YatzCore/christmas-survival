@@ -1,0 +1,7 @@
+{
+  "type": "christmassurvival:winter_landmark",
+  "landmark": "ice_fishing_camp",
+  "biomes": "#christmassurvival:has_structure/ice_fishing_camp",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

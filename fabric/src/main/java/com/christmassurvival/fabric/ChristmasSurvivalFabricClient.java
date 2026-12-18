@@ -72,6 +72,19 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
                 (payload, context) -> ClientPacketHandlers.handleYolkaShow(payload));
         ClientPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.SyncIceFishingPayload.TYPE,
                 (payload, context) -> ClientPacketHandlers.handleSyncIceFishing(payload));
+        ClientPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.SyncMusicShowPayload.TYPE,
+                (payload, context) -> ClientPacketHandlers.handleSyncMusicShow(payload));
+        ClientPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.SyncAdventCalendarPayload.TYPE,
+                (payload, context) -> ClientPacketHandlers.handleSyncAdventCalendar(payload));
+        ClientPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.SyncCelebrationPayload.TYPE,
+                (payload, context) -> ClientPacketHandlers.handleSyncCelebration(payload));
+        ClientPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.SyncSportsMatchPayload.TYPE,
+                (payload, context) -> ClientPacketHandlers.handleSyncSportsMatch(payload));
+        com.christmassurvival.item.AuroraBrushItem.openPalette = com.christmassurvival.client.sculpt.PaintPreview::open;
+        com.christmassurvival.item.RefereeWhistleItem.openScoreboardClient = () ->
+                net.minecraft.client.Minecraft.getInstance().setScreen(new com.christmassurvival.client.sports.SportsScoreboardScreen());
+        com.christmassurvival.item.HockeyStickItem.onClientShotRelease = () ->
+                com.christmassurvival.client.sports.HockeyAnimation.triggerShotFollowThrough(true);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> WinterAmbienceClient.onClientTick());
         ClientTickEvents.END_CLIENT_TICK.register(client -> com.christmassurvival.client.vehicle.TrackRenderer.onClientTick());
@@ -89,14 +102,18 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
             com.christmassurvival.client.thermal.ClientThermalState.clear();
             com.christmassurvival.client.thermal.ClientBanyaState.clear();
             com.christmassurvival.lights.LightShowOverride.clearClient();
+            com.christmassurvival.client.GramophoneSoundInstance.clearAll();
             com.christmassurvival.client.fishing.ClientIceFishingState.clear();
+            com.christmassurvival.client.sports.ClientSportsState.reset();
         });
         net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(com.christmassurvival.client.wearable.WearableKeys.OPEN_SACK);
+        net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(com.christmassurvival.client.sculpt.PaintPreview.OPEN_PALETTE);
         net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(com.christmassurvival.client.vehicle.VehicleKeys.BOOST);
         net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(com.christmassurvival.client.vehicle.VehicleKeys.BRAKE);
         net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(com.christmassurvival.client.vehicle.VehicleKeys.JUMP);
         net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(com.christmassurvival.client.vehicle.VehicleKeys.DISMOUNT);
         ClientTickEvents.END_CLIENT_TICK.register(client -> com.christmassurvival.client.wearable.WearableKeys.onClientTick());
+        ClientTickEvents.END_CLIENT_TICK.register(client -> com.christmassurvival.client.sculpt.PaintPreview.onClientTick());
         // Settings screen: key (default O) and the client command /christmasconfig
         net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(com.christmassurvival.client.config.ConfigScreenOpener.OPEN_CONFIG);
         ClientTickEvents.END_CLIENT_TICK.register(client -> com.christmassurvival.client.config.ConfigScreenOpener.onClientTick());
@@ -111,6 +128,8 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
             com.christmassurvival.client.thermal.ThermalHudRenderer.render(graphics);
             com.christmassurvival.client.thermal.BanyaHud.render(graphics);
             com.christmassurvival.client.fishing.IceFishingHud.render(graphics);
+            com.christmassurvival.client.sports.SportsHudOverlay.render(graphics);
+            com.christmassurvival.client.sculpt.PaintPreview.hud(graphics);
         });
 
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CHRISTMAS_STOCKING.get(), RenderType.cutout());
@@ -143,8 +162,19 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
                 ModBlocks.ICE_STOOL.get(), ModBlocks.ICE_TENT.get(), ModBlocks.ICE_TENT_PART.get(),
                 ModBlocks.FISH_TROPHY_PLAQUE.get(), ModBlocks.PLACED_UKHA.get(), ModBlocks.PLACED_CAVIAR_BLINY.get(),
                 ModBlocks.PLACED_COOKED_FISH.get(), ModBlocks.PLACED_FISH_PIE.get(),
-                ModBlocks.PLACED_JELLIED_FISH.get(), ModBlocks.PLACED_FISH_CUTLETS.get());
+                ModBlocks.PLACED_JELLIED_FISH.get(), ModBlocks.PLACED_FISH_CUTLETS.get(),
+                ModBlocks.BIRD_FEEDER.get(), ModBlocks.ICE_LANTERN.get(),
+                ModBlocks.SNOW_SCULPTURE.get(),
+                ModBlocks.CHOPPING_BLOCK.get(), ModBlocks.FIREWOOD_PILE.get(),
+                ModBlocks.CLEMENTINE_SAPLING.get(), ModBlocks.CLEMENTINE_LEAVES.get(),
+                ModBlocks.ICE_CELLAR_BOX.get(), ModBlocks.ICE_CELLAR_PART.get(), ModBlocks.GREENHOUSE_HEATER.get(),
+                ModBlocks.BRASS_GRAMOPHONE.get(), ModBlocks.HOCKEY_GOAL.get(), ModBlocks.CURLING_HOUSE.get(), ModBlocks.FESTIVE_MAILBOX.get(),
+                ModBlocks.ADVENT_CALENDAR.get(), ModBlocks.MASLENITSA_EFFIGY.get(),
+                ModBlocks.PLACED_STROGANINA.get(), ModBlocks.PLACED_KHOLODETS.get());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ICE_HOLE.get(), RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CARVED_ICE_LANTERN.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ICE_SCULPTURE.get(), RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CARVED_ICE.get(), RenderType.translucent());
         // Invisible shader-light probes (transparent texels must be cut out)
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ModBlocks.WALL_CHRISTMAS_LIGHTS.get(), ModBlocks.CHRISTMAS_TREE.get(), ModBlocks.CHRISTMAS_TREE_PART.get(), ModBlocks.GARLAND_LIGHT_NODE.get());
 
@@ -184,6 +214,7 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
                         : -1,
                 ModBlocks.ICE_TENT.get(), ModBlocks.ICE_TENT_PART.get()
         );
+        ColorProviderRegistry.ITEM.register(com.christmassurvival.item.AuroraBrushItem::itemColor, com.christmassurvival.registry.ModItems.AURORA_BRUSH.get());
         ColorProviderRegistry.ITEM.register(
                 (stack, tintIndex) -> tintIndex == 0
                         ? net.minecraft.util.FastColor.ARGB32.opaque(net.minecraft.world.item.component.DyedItemColor.getOrDefault(
@@ -203,6 +234,9 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.ICE_TENT.get(), com.christmassurvival.client.fishing.IceTentRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.FISH_TROPHY_PLAQUE.get(), com.christmassurvival.client.fishing.FishTrophyPlaqueRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.PLACED_COOKED_FISH.get(), com.christmassurvival.client.fishing.PlacedCookedFishRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.CARVED_VOXEL.get(), com.christmassurvival.client.sculpt.CarvedVoxelRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.PRESET_SCULPTURE.get(), com.christmassurvival.client.sculpt.PresetSculptureRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.CHOPPING_BLOCK.get(), com.christmassurvival.client.sculpt.ChoppingBlockRenderer::new);
 
         EntityModelLayerRegistry.registerModelLayer(EvilSnowmanModel.LAYER_LOCATION, EvilSnowmanModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(KrampusModel.LAYER_LOCATION, KrampusModel::createBodyLayer);
@@ -210,6 +244,22 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
                 com.christmassurvival.client.entity.DedMorozModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.entity.SnegurochkaModel.LAYER_LOCATION,
                 com.christmassurvival.client.entity.SnegurochkaModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.wildlife.BullfinchModel.LAYER_LOCATION,
+                com.christmassurvival.client.wildlife.BullfinchModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.wildlife.WildReindeerModel.LAYER_LOCATION,
+                com.christmassurvival.client.wildlife.WildReindeerModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.wildlife.HearthSpiritModel.LAYER_LOCATION,
+                com.christmassurvival.client.wildlife.HearthSpiritModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.wildlife.NutcrackerModel.LAYER_LOCATION,
+                com.christmassurvival.client.wildlife.NutcrackerModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.wildlife.BlizzWispModel.LAYER_LOCATION,
+                com.christmassurvival.client.wildlife.BlizzWispModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.wildlife.FriendlySnowmanModel.LAYER_LOCATION,
+                com.christmassurvival.client.wildlife.FriendlySnowmanModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.entity.WinterPeddlerModel.LAYER_LOCATION,
+                com.christmassurvival.client.entity.WinterPeddlerModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.entity.VillagerWinterWardrobeLayer.LAYER_LOCATION,
+                com.christmassurvival.client.entity.VillagerWinterWardrobeLayer::createLayer);
         EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.vehicle.TroikaSleighModel.SLEIGH_LAYER,
                 com.christmassurvival.client.vehicle.TroikaMesh::createSleighLayer);
         EntityModelLayerRegistry.registerModelLayer(com.christmassurvival.client.vehicle.TroikaSleighModel.DUGA_LAYER,
@@ -229,6 +279,9 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
                     }
                     var petLayer = com.christmassurvival.client.wearable.PetGearLayers.layerFor(entityType, renderer, context.getModelSet());
                     if (petLayer != null) helper.register(castLayer(petLayer));
+                    if (renderer instanceof net.minecraft.client.renderer.entity.VillagerRenderer vr) {
+                        helper.register(castLayer(new com.christmassurvival.client.entity.VillagerWinterWardrobeLayer(vr, context.getModelSet())));
+                    }
                 });
         ColorProviderRegistry.ITEM.register(com.christmassurvival.client.wearable.WearableClient::itemColor,
                 com.christmassurvival.client.wearable.WearableClient.dyeableItems());
@@ -239,6 +292,17 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.KRAMPUS.get(), KrampusRenderer::new);
         EntityRendererRegistry.register(ModEntities.DED_MOROZ.get(), com.christmassurvival.client.entity.DedMorozRenderer::new);
         EntityRendererRegistry.register(ModEntities.SNEGUROCHKA.get(), com.christmassurvival.client.entity.SnegurochkaRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BULLFINCH.get(), com.christmassurvival.client.wildlife.BullfinchRenderer::new);
+        EntityRendererRegistry.register(ModEntities.REINDEER.get(), com.christmassurvival.client.wildlife.WildReindeerRenderer::new);
+        EntityRendererRegistry.register(ModEntities.DOMOVOI.get(), com.christmassurvival.client.wildlife.HearthSpiritRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BANNIK.get(), com.christmassurvival.client.wildlife.HearthSpiritRenderer::new);
+        EntityRendererRegistry.register(ModEntities.NUTCRACKER.get(), com.christmassurvival.client.wildlife.NutcrackerRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BLIZZ_WISP.get(), com.christmassurvival.client.wildlife.BlizzWispRenderer::new);
+        EntityRendererRegistry.register(ModEntities.FRIENDLY_SNOWMAN.get(), com.christmassurvival.client.wildlife.FriendlySnowmanRenderer::new);
+        EntityRendererRegistry.register(ModEntities.WINTER_PEDDLER.get(), com.christmassurvival.client.entity.WinterPeddlerRenderer::new);
+        EntityRendererRegistry.register(ModEntities.SKY_LANTERN.get(), com.christmassurvival.client.SkyLanternRenderer::new);
+        EntityRendererRegistry.register(ModEntities.HOCKEY_PUCK.get(), com.christmassurvival.client.IceSportsRenderers.PuckRenderer::new);
+        EntityRendererRegistry.register(ModEntities.CURLING_STONE.get(), com.christmassurvival.client.IceSportsRenderers.CurlingStoneRenderer::new);
         EntityRendererRegistry.register(ModEntities.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry.getInstance().register(
                 com.christmassurvival.registry.ModParticles.BANYA_STEAM.get(), com.christmassurvival.client.particle.BanyaSteamParticle.Provider::new);
@@ -275,6 +339,21 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
                 com.christmassurvival.client.gift.GiftPackingScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(com.christmassurvival.registry.ModMenus.PECH.get(), com.christmassurvival.client.PechScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(com.christmassurvival.registry.ModMenus.ROD_TACKLE.get(), com.christmassurvival.client.fishing.RodTackleScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(com.christmassurvival.registry.ModMenus.SCULPTING.get(), com.christmassurvival.client.sculpt.SculptingScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(com.christmassurvival.registry.ModMenus.ADVENT_CALENDAR.get(), com.christmassurvival.client.AdventCalendarPackScreen::new);
+        net.fabricmc.fabric.api.object.builder.v1.client.model.FabricModelPredicateProviderRegistry.register(
+                com.christmassurvival.registry.ModItems.SPARKLER.get(), com.christmassurvival.ChristmasSurvival.id("lit"),
+                (stack, level, entity, seed) -> com.christmassurvival.item.SparklerItem.isLit(stack) ? 1f : 0f);
+        net.fabricmc.fabric.api.object.builder.v1.client.model.FabricModelPredicateProviderRegistry.register(
+                com.christmassurvival.registry.ModItems.HAND_WARMER.get(), com.christmassurvival.ChristmasSurvival.id("warm"),
+                (stack, level, entity, seed) -> com.christmassurvival.item.HandWarmerItem.isWarm(stack) ? 1f : 0f);
+        for (net.minecraft.world.item.Item sculptureItem : new net.minecraft.world.item.Item[]{
+                com.christmassurvival.registry.ModItems.ICE_SCULPTURE.get(),
+                com.christmassurvival.registry.ModItems.SNOW_SCULPTURE.get()}) {
+            net.fabricmc.fabric.api.object.builder.v1.client.model.FabricModelPredicateProviderRegistry.register(
+                    sculptureItem, com.christmassurvival.ChristmasSurvival.id("motif"),
+                    (stack, level, entity, seed) -> com.christmassurvival.item.WinterSculptureItem.modelPredicate(stack));
+        }
         for (net.minecraft.world.item.Item giftBoxItem : new net.minecraft.world.item.Item[]{
                 com.christmassurvival.registry.ModItems.PAPER_GIFT_BOX.get(),
                 com.christmassurvival.registry.ModItems.WOODEN_GIFT_BOX.get(),
@@ -296,6 +375,12 @@ public class ChristmasSurvivalFabricClient implements ClientModInitializer {
                         context.tickCounter().getGameTimeDeltaPartialTick(false)
                 );
                 com.christmassurvival.client.garland.HangingGarlandRenderer.renderOpaque(
+                        context.matrixStack(),
+                        context.camera(),
+                        context.consumers(),
+                        context.tickCounter().getGameTimeDeltaPartialTick(false)
+                );
+                com.christmassurvival.client.wearable.SkiAnimation.renderFirstPersonSkis(
                         context.matrixStack(),
                         context.camera(),
                         context.consumers(),

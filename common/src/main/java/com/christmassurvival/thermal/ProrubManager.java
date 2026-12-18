@@ -44,6 +44,7 @@ public final class ProrubManager {
         LAST_PLUNGE_TICK.put(player.getUUID(), gameTime);
 
         LocalDate today = EasternCalendar.today(level.getServer());
+        com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.PRORUB_PLUNGE);
         if (EasternCalendar.isKreshchenie(today)) {
             List<net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> toRemove = new ArrayList<>();
             for (MobEffectInstance inst : player.getActiveEffects()) {
@@ -60,9 +61,9 @@ public final class ProrubManager {
             if (record.getLastEpiphanyYear() != today.getYear()) {
                 record.setLastEpiphanyYear(today.getYear());
                 KarmaManager.recordDeed(player, DeedType.EPIPHANY_PLUNGE);
-            } else {
-                KarmaManager.markDirty(player);
             }
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.KRESHCHENIE_PLUNGE);
+            KarmaManager.markDirty(player);
             level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8f, 1.35f);
             level.sendParticles(ParticleTypes.SNOWFLAKE, player.getX(), player.getY(0.5), player.getZ(), 20, 0.4, 0.5, 0.4, 0.05);
             player.displayClientMessage(Component.translatable("message.christmassurvival.prorub_kreshchenie").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD), true);

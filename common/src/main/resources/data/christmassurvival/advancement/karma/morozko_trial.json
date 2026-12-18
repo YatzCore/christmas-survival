@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:posokh"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.morozko_trial.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.morozko_trial.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pass": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "morozko_passed"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/tier_nice"
+}

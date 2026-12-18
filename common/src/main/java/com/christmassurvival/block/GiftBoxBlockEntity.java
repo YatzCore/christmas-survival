@@ -1,5 +1,6 @@
 package com.christmassurvival.block;
 
+import com.christmassurvival.delivery.WishlistTheme;
 import com.christmassurvival.karma.KarmaTier;
 import com.christmassurvival.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -7,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
 public class GiftBoxBlockEntity extends BlockEntity {
     private KarmaTier tier = KarmaTier.NICE;
@@ -16,6 +18,8 @@ public class GiftBoxBlockEntity extends BlockEntity {
     private boolean hasGarland = false;
     private boolean hasGrandStar = false;
     private int bonusRolls = 0;
+    @Nullable
+    private WishlistTheme wishlistTheme = null;
 
     public GiftBoxBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.GIFT_BOX.get(), pos, state);
@@ -73,6 +77,16 @@ public class GiftBoxBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    @Nullable
+    public WishlistTheme getWishlistTheme() {
+        return wishlistTheme;
+    }
+
+    public void setWishlistTheme(@Nullable WishlistTheme theme) {
+        this.wishlistTheme = theme;
+        setChanged();
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
@@ -83,6 +97,7 @@ public class GiftBoxBlockEntity extends BlockEntity {
         tag.putBoolean("hasGarland", hasGarland);
         tag.putBoolean("hasGrandStar", hasGrandStar);
         if (bonusRolls > 0) tag.putInt("bonusRolls", bonusRolls);
+        if (wishlistTheme != null) tag.putString("wishlistTheme", wishlistTheme.id());
     }
 
     @Override
@@ -97,5 +112,6 @@ public class GiftBoxBlockEntity extends BlockEntity {
         this.hasGarland = tag.getBoolean("hasGarland");
         this.hasGrandStar = tag.getBoolean("hasGrandStar");
         this.bonusRolls = tag.getInt("bonusRolls");
+        this.wishlistTheme = tag.contains("wishlistTheme") ? WishlistTheme.byId(tag.getString("wishlistTheme")) : null;
     }
 }

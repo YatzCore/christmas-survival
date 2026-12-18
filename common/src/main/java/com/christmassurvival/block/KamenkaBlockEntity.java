@@ -43,6 +43,7 @@ public class KamenkaBlockEntity extends BlockEntity {
     private static final int SPLASH_STONE_COST = 8;
 
     private int fuelTicks = 0;
+    private int cleanFuelTicks = 0;
     private int steamTicks = 0;
     private int stoneHeat = 0;
     private int honeyTicks = 0;
@@ -92,6 +93,17 @@ public class KamenkaBlockEntity extends BlockEntity {
 
     public boolean isLit() {
         return fuelTicks > 0;
+    }
+
+    public int fuelTicks() {
+        return fuelTicks;
+    }
+
+    public void extendFuelTicks(int bonus) {
+        if (bonus > 0 && fuelTicks > 0 && fuelTicks < MAX_FUEL) {
+            fuelTicks = Math.min(MAX_FUEL, fuelTicks + bonus);
+            setChanged();
+        }
     }
 
     public boolean isSteaming() {
@@ -156,8 +168,13 @@ public class KamenkaBlockEntity extends BlockEntity {
     }
 
     public boolean addFuel(int ticks) {
+        return addFuel(ticks, false);
+    }
+
+    public boolean addFuel(int ticks, boolean seasoned) {
         if (fuelTicks >= MAX_FUEL) return false;
         fuelTicks = Math.min(MAX_FUEL, fuelTicks + ticks);
+        if (seasoned) cleanFuelTicks = Math.min(MAX_FUEL, cleanFuelTicks + ticks);
         syncState();
         return true;
     }
@@ -194,9 +211,11 @@ public class KamenkaBlockEntity extends BlockEntity {
         boolean dirty = false;
         if (be.fuelTicks > 0) {
             be.fuelTicks--;
+            boolean hotClean = be.cleanFuelTicks > 0;
+            if (be.cleanFuelTicks > 0) be.cleanFuelTicks--;
             if (com.christmassurvival.season.ChristmasSeason.isHardMode() && time % 2L == 0L && be.fuelTicks > 0) be.fuelTicks--;
             dirty = true;
-            if (time % 8L == 0L && be.stoneHeat < 100) be.stoneHeat++;
+            if (time % (hotClean ? 6L : 8L) == 0L && be.stoneHeat < 100) be.stoneHeat++;
         } else if (be.stoneHeat > 0 && time % BanyaRules.stoneCoolTicks(be.blackFired) == 0L) {
             be.stoneHeat--;
             dirty = true;
@@ -214,7 +233,7 @@ public class KamenkaBlockEntity extends BlockEntity {
                 // White or black: smoke goes up the chimney, or into the room
                 boolean burning = be.fuelTicks > 0;
                 if (burning && !be.chimney) be.blackFired = true;
-                be.smoke = BanyaRules.stepSmoke(be.smoke, burning, be.chimney, be.room.seal, 0.5f);
+                be.smoke = BanyaRules.stepSmoke(be.smoke, burning, be.chimney, be.room.seal, 0.5f, be.cleanFuelTicks > 0);
                 dirty = true;
             }
         } else if (be.room != null) {
@@ -330,6 +349,7 @@ public class KamenkaBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt("fuelTicks", fuelTicks);
+        tag.putInt("cleanFuelTicks", cleanFuelTicks);
         tag.putInt("steamTicks", steamTicks);
         tag.putInt("stoneHeat", stoneHeat);
         tag.putInt("honeyTicks", honeyTicks);
@@ -342,6 +362,7 @@ public class KamenkaBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         fuelTicks = tag.getInt("fuelTicks");
+        cleanFuelTicks = tag.getInt("cleanFuelTicks");
         steamTicks = tag.getInt("steamTicks");
         stoneHeat = tag.getInt("stoneHeat");
         honeyTicks = tag.getInt("honeyTicks");

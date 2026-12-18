@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:banya_bench"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.banya_room.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.banya_room.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "round1": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "banya_round_1"
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/build_kamenka"
+}

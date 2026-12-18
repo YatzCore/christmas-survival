@@ -138,8 +138,7 @@ public class ChristmasTreeRenderer implements BlockEntityRenderer<ChristmasTreeB
         com.christmassurvival.lights.LightGroup group = LightGroupsClient.get(be.lightGroup());
         TreeMesh.BulbTint tint = null;
         if (show != null) {
-            tint = (index, t) -> com.christmassurvival.lights.YolkaShowSequence.bulb(
-                    show.kind(), t - show.startGameTime(), index);
+            tint = (index, t) -> com.christmassurvival.lights.LightShowOverride.bulb(show, t, index);
         } else if (group != null) {
             int[] palette = group.palette();
             tint = (index, t) -> com.christmassurvival.lights.LightShow.bulb(group.mode, palette, group.speed,

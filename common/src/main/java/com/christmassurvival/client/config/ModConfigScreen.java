@@ -87,6 +87,7 @@ public class ModConfigScreen extends OptionsSubScreen {
         add(integer("maxSnowLayers", 1, 15, true), integer("winterPreludeDays", 0, 10, true));
         add(bool("realisticSnowPhysics", true), bool("realisticIcePhysics", true));
         add(percent("snowDepthMultiplier", 25, 200, 5, true), bool("hangingIciclesEnabled", true));
+        add(bool("snowOnLakeIce", true), bool("giveAlmanacOnFirstJoin", true));
 
         // ---- fishing
         header("fishing");
@@ -96,13 +97,14 @@ public class ModConfigScreen extends OptionsSubScreen {
         // ---- world
         header("world");
         add(bool("festiveVillages", true), bool("modChestLoot", true));
-        add(bool("avoidHotSpawnBiomes", true), null);
+        add(bool("avoidHotSpawnBiomes", true), bool("winterPeddlerEnabled", true));
 
         // ---- client
         header("client");
         add(bool("showThermalHud", false), bool("showBanyaHud", false));
         add(percent("blizzardFogIntensity", 0, 100, 5, false), percent("winterSoundVolume", 0, 100, 5, false));
         add(bool("snowyLeavesEnabled", false), bool("shaderColoredLights", false));
+        add(bool("villagerWinterWardrobe", false), null);
     }
 
     @Override

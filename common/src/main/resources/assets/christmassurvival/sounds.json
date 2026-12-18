@@ -54,5 +54,75 @@
     "sounds": [
       "christmassurvival:ambient/santa_ho_ho_ho_1"
     ]
+  },
+  "ritual.gramophone.sleigh_waltz": {
+    "subtitle": "subtitles.christmassurvival.ritual.gramophone.sleigh_waltz",
+    "sounds": [
+      {
+        "name": "christmassurvival:ritual/sleigh_waltz",
+        "stream": true
+      }
+    ]
+  },
+  "ritual.gramophone.winter_bell_carol": {
+    "subtitle": "subtitles.christmassurvival.ritual.gramophone.winter_bell_carol",
+    "sounds": [
+      {
+        "name": "christmassurvival:ritual/winter_bell_carol",
+        "stream": true
+      }
+    ]
+  },
+  "ritual.gramophone.snowstorm_lullaby": {
+    "subtitle": "subtitles.christmassurvival.ritual.gramophone.snowstorm_lullaby",
+    "sounds": [
+      {
+        "name": "christmassurvival:ritual/snowstorm_lullaby",
+        "stream": true
+      }
+    ]
+  },
+  "ritual.gramophone.hearth_polka": {
+    "subtitle": "subtitles.christmassurvival.ritual.gramophone.hearth_polka",
+    "sounds": [
+      {
+        "name": "christmassurvival:ritual/hearth_polka",
+        "stream": true
+      }
+    ]
+  },
+  "ritual.gramophone.midnight_chimes": {
+    "subtitle": "subtitles.christmassurvival.ritual.gramophone.midnight_chimes",
+    "sounds": [
+      {
+        "name": "christmassurvival:ritual/midnight_chimes",
+        "stream": true
+      }
+    ]
+  },
+  "ritual.gramophone.toy_soldier_march": {
+    "subtitle": "subtitles.christmassurvival.ritual.gramophone.toy_soldier_march",
+    "sounds": [
+      {
+        "name": "christmassurvival:ritual/toy_soldier_march",
+        "stream": true
+      }
+    ]
+  },
+  "music.christmas_survival_theme": {
+    "sounds": [
+      {
+        "name": "christmassurvival:music/christmas_survival_theme",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.christmas_survival": {
+    "sounds": [
+      {
+        "name": "christmassurvival:records/christmas_survival",
+        "stream": true
+      }
+    ]
   }
 }

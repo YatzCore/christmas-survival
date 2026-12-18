@@ -1,0 +1,90 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:hockey_helmet_red"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.full_hockey_kit.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.full_hockey_kit.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "red": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:hockey_helmet_red"
+            ]
+          },
+          {
+            "items": [
+              "christmassurvival:hockey_jersey_red"
+            ]
+          },
+          {
+            "items": [
+              "christmassurvival:hockey_pads_red"
+            ]
+          },
+          {
+            "items": [
+              "christmassurvival:hockey_gloves_red"
+            ]
+          },
+          {
+            "items": [
+              "christmassurvival:team_flag_red"
+            ]
+          }
+        ]
+      }
+    },
+    "blue": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:hockey_helmet_blue"
+            ]
+          },
+          {
+            "items": [
+              "christmassurvival:hockey_jersey_blue"
+            ]
+          },
+          {
+            "items": [
+              "christmassurvival:hockey_pads_blue"
+            ]
+          },
+          {
+            "items": [
+              "christmassurvival:hockey_gloves_blue"
+            ]
+          },
+          {
+            "items": [
+              "christmassurvival:team_flag_blue"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/pond_hockey_goal",
+  "requirements": [
+    [
+      "red",
+      "blue"
+    ]
+  ]
+}

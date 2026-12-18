@@ -97,15 +97,14 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
         com.christmassurvival.lights.LightShowOverride.ActiveShow show =
                 com.christmassurvival.lights.LightShowOverride.resolveClient(gid, basePos, time);
         if (show != null) {
-            long elapsed = time - show.startGameTime();
             LightGlow.set(level, basePos, baseState, WallLightsBlock.GLOW,
-                    com.christmassurvival.lights.YolkaShowSequence.blockGlow(show.kind(), elapsed, 0, 0));
+                    com.christmassurvival.lights.LightShowOverride.blockGlow(show, time, 0, 0));
             for (int offset = 1; offset <= 6; offset++) {
                 BlockPos partPos = basePos.above(offset);
                 BlockState part = level.getBlockState(partPos);
                 if (!part.is(ModBlocks.CHRISTMAS_TREE_PART.get()) || part.getValue(ChristmasTreePartBlock.OFFSET) != offset) break;
                 LightGlow.set(level, partPos, part, WallLightsBlock.GLOW,
-                        com.christmassurvival.lights.YolkaShowSequence.blockGlow(show.kind(), elapsed, offset, offset * 3));
+                        com.christmassurvival.lights.LightShowOverride.blockGlow(show, time, offset, offset * 3));
             }
             return;
         }
@@ -286,6 +285,26 @@ public class ChristmasTreeBlock extends BaseEntityBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 
+        // 3b. Signed Wishlist Letter placed under the tree
+        if (stack.getItem() instanceof com.christmassurvival.item.WishlistLetterItem) {
+            if (!level.isClientSide() && level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
+                var data = com.christmassurvival.wearable.ModDataComponents.WISHLIST_DATA != null
+                        ? stack.get(com.christmassurvival.wearable.ModDataComponents.WISHLIST_DATA.get()) : null;
+                if (data == null || !data.signed()) {
+                    serverPlayer.displayClientMessage(Component.translatable("message.christmassurvival.mailbox_sign_first").withStyle(ChatFormatting.YELLOW), true);
+                    return ItemInteractionResult.CONSUME;
+                }
+                if (serverLevel.getBlockEntity(masterPos) instanceof ChristmasTreeBlockEntity treeBe) {
+                    treeBe.setTreeWish(serverPlayer.getUUID(), data.theme());
+                    if (!serverPlayer.getAbilities().instabuild) stack.shrink(1);
+                    serverLevel.playSound(null, masterPos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.8f, 1.15f);
+                    serverPlayer.displayClientMessage(Component.translatable("message.christmassurvival.wishlist_under_tree").withStyle(ChatFormatting.GOLD), true);
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+
+        // 4. Unhandled items fall back cleanly
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 

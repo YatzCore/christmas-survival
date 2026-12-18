@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=north,role=front_tl": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tl"
+    },
+    "facing=east,role=front_tl": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tl",
+      "y": 90
+    },
+    "facing=south,role=front_tl": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tl",
+      "y": 180
+    },
+    "facing=west,role=front_tl": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tl",
+      "y": 270
+    },
+    "facing=north,role=front_tm": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tm"
+    },
+    "facing=east,role=front_tm": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tm",
+      "y": 90
+    },
+    "facing=south,role=front_tm": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tm",
+      "y": 180
+    },
+    "facing=west,role=front_tm": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tm",
+      "y": 270
+    },
+    "facing=north,role=front_tr": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tr"
+    },
+    "facing=east,role=front_tr": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tr",
+      "y": 90
+    },
+    "facing=south,role=front_tr": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tr",
+      "y": 180
+    },
+    "facing=west,role=front_tr": {
+      "model": "christmassurvival:block/ice_cellar_part_front_tr",
+      "y": 270
+    },
+    "facing=north,role=front_ml": {
+      "model": "christmassurvival:block/ice_cellar_part_front_ml"
+    },
+    "facing=east,role=front_ml": {
+      "model": "christmassurvival:block/ice_cellar_part_front_ml",
+      "y": 90
+    },
+    "facing=south,role=front_ml": {
+      "model": "christmassurvival:block/ice_cellar_part_front_ml",
+      "y": 180
+    },
+    "facing=west,role=front_ml": {
+      "model": "christmassurvival:block/ice_cellar_part_front_ml",
+      "y": 270
+    },
+    "facing=north,role=front_center": {
+      "model": "christmassurvival:block/ice_cellar_part_front_center"
+    },
+    "facing=east,role=front_center": {
+      "model": "christmassurvival:block/ice_cellar_part_front_center",
+      "y": 90
+    },
+    "facing=south,role=front_center": {
+      "model": "christmassurvival:block/ice_cellar_part_front_center",
+      "y": 180
+    },
+    "facing=west,role=front_center": {
+      "model": "christmassurvival:block/ice_cellar_part_front_center",
+      "y": 270
+    },
+    "facing=north,role=front_mr": {
+      "model": "christmassurvival:block/ice_cellar_part_front_mr"
+    },
+    "facing=east,role=front_mr": {
+      "model": "christmassurvival:block/ice_cellar_part_front_mr",
+      "y": 90
+    },
+    "facing=south,role=front_mr": {
+      "model": "christmassurvival:block/ice_cellar_part_front_mr",
+      "y": 180
+    },
+    "facing=west,role=front_mr": {
+      "model": "christmassurvival:block/ice_cellar_part_front_mr",
+      "y": 270
+    },
+    "facing=north,role=front_bl": {
+      "model": "christmassurvival:block/ice_cellar_part_front_bl"
+    },
+    "facing=east,role=front_bl": {
+      "model": "christmassurvival:block/ice_cellar_part_front_bl",
+      "y": 90
+    },
+    "facing=south,role=front_bl": {
+      "model": "christmassurvival:block/ice_cellar_part_front_bl",
+      "y": 180
+    },
+    "facing=west,role=front_bl": {
+      "model": "christmassurvival:block/ice_cellar_part_front_bl",
+      "y": 270
+    },
+    "facing=north,role=front_bm": {
+      "model": "christmassurvival:block/ice_cellar_part_front_bm"
+    },
+    "facing=east,role=front_bm": {
+      "model": "christmassurvival:block/ice_cellar_part_front_bm",
+      "y": 90
+    },
+    "facing=south,role=front_bm": {
+      "model": "christmassurvival:block/ice_cellar_part_front_bm",
+      "y": 180
+    },
+    "facing=west,role=front_bm": {
+      "model": "christmassurvival:block/ice_cellar_part_front_bm",
+      "y": 270
+    },
+    "facing=north,role=front_br": {
+      "model": "christmassurvival:block/ice_cellar_part_front_br"
+    },
+    "facing=east,role=front_br": {
+      "model": "christmassurvival:block/ice_cellar_part_front_br",
+      "y": 90
+    },
+    "facing=south,role=front_br": {
+      "model": "christmassurvival:block/ice_cellar_part_front_br",
+      "y": 180
+    },
+    "facing=west,role=front_br": {
+      "model": "christmassurvival:block/ice_cellar_part_front_br",
+      "y": 270
+    },
+    "facing=north,role=wall_panel": {
+      "model": "christmassurvival:block/ice_cellar_part_wall_panel"
+    },
+    "facing=east,role=wall_panel": {
+      "model": "christmassurvival:block/ice_cellar_part_wall_panel",
+      "y": 90
+    },
+    "facing=south,role=wall_panel": {
+      "model": "christmassurvival:block/ice_cellar_part_wall_panel",
+      "y": 180
+    },
+    "facing=west,role=wall_panel": {
+      "model": "christmassurvival:block/ice_cellar_part_wall_panel",
+      "y": 270
+    },
+    "facing=north,role=roof_cap": {
+      "model": "christmassurvival:block/ice_cellar_part_roof_cap"
+    },
+    "facing=east,role=roof_cap": {
+      "model": "christmassurvival:block/ice_cellar_part_roof_cap",
+      "y": 90
+    },
+    "facing=south,role=roof_cap": {
+      "model": "christmassurvival:block/ice_cellar_part_roof_cap",
+      "y": 180
+    },
+    "facing=west,role=roof_cap": {
+      "model": "christmassurvival:block/ice_cellar_part_roof_cap",
+      "y": 270
+    },
+    "facing=north,role=frame_ice": {
+      "model": "christmassurvival:block/ice_cellar_part_frame_ice"
+    },
+    "facing=east,role=frame_ice": {
+      "model": "christmassurvival:block/ice_cellar_part_frame_ice",
+      "y": 90
+    },
+    "facing=south,role=frame_ice": {
+      "model": "christmassurvival:block/ice_cellar_part_frame_ice",
+      "y": 180
+    },
+    "facing=west,role=frame_ice": {
+      "model": "christmassurvival:block/ice_cellar_part_frame_ice",
+      "y": 270
+    }
+  }
+}

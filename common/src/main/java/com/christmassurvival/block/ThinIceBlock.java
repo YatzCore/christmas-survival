@@ -58,8 +58,10 @@ public class ThinIceBlock extends HalfTransparentBlock {
         if (com.christmassurvival.wearable.WearableEffects.thinIceCrackMultiplier(entity) <= 0.0f) return;
 
         if (fallDistance >= 1.2f) {
+            com.christmassurvival.surveillance.SurveillanceTracker.onThinIceVictimStep(entity, sl);
             shatter(sl, pos, true);
         } else if (fallDistance >= 0.45f) {
+            com.christmassurvival.surveillance.SurveillanceTracker.onThinIceVictimStep(entity, sl);
             advanceCrack(sl, pos, state, true);
         }
     }
@@ -88,6 +90,7 @@ public class ThinIceBlock extends HalfTransparentBlock {
         chance *= com.christmassurvival.wearable.WearableEffects.thinIceCrackMultiplier(entity); // skates bite in
 
         if (sl.random.nextFloat() < chance) {
+            com.christmassurvival.surveillance.SurveillanceTracker.onThinIceVictimStep(entity, sl);
             advanceCrack(sl, pos, state, sprinting || heavy);
         }
     }

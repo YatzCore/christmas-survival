@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:christmas_cracker"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.christmas_cracker.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.christmas_cracker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pop": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "cracker_popped"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/yolochka_gori"
+}

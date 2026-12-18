@@ -213,8 +213,8 @@ public class WallLightsRenderer implements BlockEntityRenderer<WallLightsBlockEn
             float wave = (float) Math.sin(anim * 0.11f + (posHash + b) * 1.85f);
             bPulse[b] = 0.5f + 0.5f * wave;
             if (show != null) {
-                com.christmassurvival.lights.LightShow.BulbState st = com.christmassurvival.lights.YolkaShowSequence.bulb(
-                        show.kind(), anim - show.startGameTime(), chaseIndex * bulbCount + b);
+                com.christmassurvival.lights.LightShow.BulbState st = com.christmassurvival.lights.LightShowOverride.bulb(
+                        show, anim, chaseIndex * bulbCount + b);
                 int c = st.rgb();
                 bRgb[b] = new float[]{((c >> 16) & 255) / 255.0f, ((c >> 8) & 255) / 255.0f, (c & 255) / 255.0f};
                 bLevel[b] = st.brightness();

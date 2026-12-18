@@ -90,14 +90,15 @@ public final class StructureLoot {
         t.add(new Theme("treasure", 0.5f, 1, List.of(
                 e(ModItems.GOLDEN_STAR, 1, 1, 6), e(ModItems.GRAND_STAR, 1, 1, 2), e(ModItems.RED_STAR, 1, 1, 3),
                 e(ModItems.GOLD_WRAPPING_PAPER, 2, 4, 6), e(ModItems.SOVIET_GLASS_ORNAMENTS, 1, 1, 4),
-                e(ModItems.BLACK_CAVIAR, 1, 2, 3))));
+                e(ModItems.BLACK_CAVIAR, 1, 2, 3), e(ModItems.MUSIC_DISC_CHRISTMAS_SURVIVAL, 1, 1, 1))));
         t.add(new Theme("krampus", 0.55f, 2, List.of(
                 e(ModItems.CURSED_COAL, 1, 3, 10), e(ModItems.KRAMPUS_HORN, 1, 1, 2), e(ModWearables.KRAMPUS_FUR, 1, 2, 3),
                 e(ModItems.FESTIVE_ORNAMENTS, 1, 1, 3), e(ModItems.RED_STAR, 1, 1, 2), e(ModItems.ROASTED_CHESTNUTS, 1, 3, 4))));
         t.add(new Theme("dungeon", 0.4f, 1, List.of(
                 e(ModItems.CURSED_COAL, 1, 3, 8), e(ModItems.ICICLE, 2, 5, 6), e(ModItems.SOVIET_GLASS_ORNAMENTS, 1, 1, 3),
                 e(ModItems.FESTIVE_ORNAMENTS, 1, 1, 3), e(ModItems.FROSTBLOOM_FERTILIZER, 1, 3, 4), e(ModItems.CANDY_CANE, 1, 3, 4),
-                e(ModItems.GOLDEN_STAR, 1, 1, 1), e(ModItems.KRAMPUS_HORN, 1, 1, 1))));
+                e(ModItems.GOLDEN_STAR, 1, 1, 1), e(ModItems.KRAMPUS_HORN, 1, 1, 1),
+                e(ModItems.MUSIC_DISC_CHRISTMAS_SURVIVAL, 1, 1, 1))));
         t.add(new Theme("south", 0.45f, 1, List.of(
                 e(ModItems.CLEMENTINE, 2, 6, 8), e(ModItems.DRIED_FRUIT, 2, 6, 8), e(ModItems.GOLD_WRAPPING_PAPER, 1, 3, 4),
                 e(ModItems.GOLDEN_STAR, 1, 1, 2))));

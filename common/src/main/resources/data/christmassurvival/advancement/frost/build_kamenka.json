@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:kamenka"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.build_kamenka.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.build_kamenka.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:kamenka"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/root"
+}

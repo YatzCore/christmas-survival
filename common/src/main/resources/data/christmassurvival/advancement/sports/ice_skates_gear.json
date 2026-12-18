@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ice_skates"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.ice_skates_gear.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.ice_skates_gear.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:ice_skates"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/root"
+}

@@ -62,4 +62,19 @@ class IceSkatesTest {
         assertTrue(coast.snowCoasting());
         assertTrue(coast.vz() > 0.50, "coasted smoothly onto snow: " + coast.vz());
     }
+
+    @Test
+    void sprintRemainsActiveAcrossMinorSnowStepsAndStopsOnRealWalls() {
+        // Minor snow-layer step collision: player moved >40% of intended distance -> NOT a wall stop!
+        assertFalse(IceSkates.isRealWallCollision(true, 0.65, 0.78));
+        // Solid wall block collision: player stopped (<40% movement) -> IS a wall stop!
+        assertTrue(IceSkates.isRealWallCollision(true, 0.04, 0.78));
+
+        // Sustained sprinting continues seamlessly across minor vanilla sprint drops as long as W is held
+        assertTrue(IceSkates.resolveSprintState(true, false, false, 1.0f, false, false, true));
+        // Stops cleanly when sneaking, using item, or releasing W
+        assertFalse(IceSkates.resolveSprintState(true, true, true, 0.0f, false, false, true));
+        assertFalse(IceSkates.resolveSprintState(true, true, true, 1.0f, true, false, true));
+        assertFalse(IceSkates.resolveSprintState(true, true, true, 1.0f, false, true, true));
+    }
 }

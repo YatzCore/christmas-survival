@@ -5,6 +5,7 @@ import com.christmassurvival.block.ChristmasTreePartBlock;
 import com.christmassurvival.block.LightPower;
 import com.christmassurvival.block.LinkableLights;
 import com.christmassurvival.block.WallLightsBlock;
+import com.christmassurvival.block.WallLightsBlockEntity;
 import com.christmassurvival.block.WallStrandBlock;
 import com.christmassurvival.item.GarlandControllerItem;
 import net.minecraft.core.BlockPos;
@@ -148,7 +149,8 @@ public final class LightLinker {
         BlockPos pos = resolve(level, clicked);
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof ChristmasTreeBlockEntity) return List.of(pos);
-        if (be instanceof LinkableLights) return walkRun(level, pos);
+        if (be instanceof WallLightsBlockEntity) return walkRun(level, pos);
+        if (be instanceof LinkableLights) return List.of(pos);
         return List.of();
     }
 

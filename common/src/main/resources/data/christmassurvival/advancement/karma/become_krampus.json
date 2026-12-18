@@ -1,0 +1,82 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:krampus_pelt_cloak"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.become_krampus.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.become_krampus.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "item_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:krampus_horn_crown"
+            ]
+          }
+        ]
+      }
+    },
+    "item_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:krampus_pelt_cloak"
+            ]
+          }
+        ]
+      }
+    },
+    "item_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:krampus_fur_leggings"
+            ]
+          }
+        ]
+      }
+    },
+    "item_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:krampus_hooves"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/defeat_krampus",
+  "requirements": [
+    [
+      "item_0"
+    ],
+    [
+      "item_1"
+    ],
+    [
+      "item_2"
+    ],
+    [
+      "item_3"
+    ]
+  ]
+}

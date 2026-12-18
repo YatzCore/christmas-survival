@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:krampus_horn_crown"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.defeat_krampus.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.defeat_krampus.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "krampus_defeated"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/tier_war_criminal"
+}

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:coal"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.first_mischief.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.first_mischief.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sin": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "naughty_deed_earned"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/root"
+}

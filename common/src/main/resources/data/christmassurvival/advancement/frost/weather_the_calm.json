@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:festive_feather"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.weather_the_calm.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.weather_the_calm.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "calm": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "calm_after_blizzard"
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/blizzard_survivor"
+}

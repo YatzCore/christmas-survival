@@ -103,5 +103,9 @@ public abstract class SnowflakeParticleMixin extends TextureSheetParticle {
         this.xd += (targetVx - this.xd) * accel;
         this.zd += (targetVz - this.zd) * accel;
         this.yd += (targetVy - this.yd) * 0.20;
+        if (!this.christmassurvival$lastSkyExposed && wind > 0.35f) {
+            // Settle & clear flakes that slip under eaves instead of streaming deep into sealed rooms
+            this.age += 2;
+        }
     }
 }

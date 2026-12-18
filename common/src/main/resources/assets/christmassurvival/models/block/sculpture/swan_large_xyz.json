@@ -1,0 +1,16 @@
+{"parent":"minecraft:block/block","elements":[
+{"from":[1.0,0.0,8.0],"to":[2.0,2.0,9.0],"faces":{"east":{"texture":"#light"}}},
+{"from":[1.0,0.0,13.0],"to":[2.0,2.0,14.0],"faces":{"east":{"texture":"#light"}}},
+{"from":[2.0,0.0,9.0],"to":[3.0,2.0,10.0],"faces":{"east":{"texture":"#light"}}},
+{"from":[2.0,0.0,12.0],"to":[3.0,2.0,13.0],"faces":{"east":{"texture":"#light"}}},
+{"from":[3.0,0.0,10.0],"to":[4.0,2.0,12.0],"faces":{"east":{"texture":"#light"}}},
+{"from":[0.0,1.0,8.0],"to":[2.0,2.0,14.0],"faces":{"up":{"texture":"#light"}}},
+{"from":[2.0,1.0,9.0],"to":[3.0,2.0,13.0],"faces":{"up":{"texture":"#light"}}},
+{"from":[3.0,1.0,10.0],"to":[4.0,2.0,12.0],"faces":{"up":{"texture":"#light"}}},
+{"from":[0.0,0.0,8.0],"to":[2.0,2.0,9.0],"faces":{"north":{"texture":"#light"}}},
+{"from":[2.0,0.0,9.0],"to":[3.0,2.0,10.0],"faces":{"north":{"texture":"#light"}}},
+{"from":[3.0,0.0,10.0],"to":[4.0,2.0,11.0],"faces":{"north":{"texture":"#light"}}},
+{"from":[0.0,0.0,13.0],"to":[2.0,2.0,14.0],"faces":{"south":{"texture":"#light"}}},
+{"from":[2.0,0.0,12.0],"to":[3.0,2.0,13.0],"faces":{"south":{"texture":"#light"}}},
+{"from":[3.0,0.0,11.0],"to":[4.0,2.0,12.0],"faces":{"south":{"texture":"#light"}}}
+]}

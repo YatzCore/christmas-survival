@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:bliny"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.maslenitsa_spring_thaw.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.maslenitsa_spring_thaw.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "thaw": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "maslenitsa_spring_thaw"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/maslenitsa_bonfire"
+}

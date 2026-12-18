@@ -104,5 +104,11 @@ public class GiftBoxBlock extends BaseEntityBlock {
         for (ItemStack item : items) {
             Block.popResource(level, pos, item);
         }
+        if (giftBe.getWishlistTheme() != null && giftBe.getTier().isNice()) {
+            for (ItemStack wished : com.christmassurvival.delivery.WishlistMailRules.rollThemedItems(
+                    giftBe.getWishlistTheme(), giftBe.getTier(), level.random)) {
+                Block.popResource(level, pos, wished);
+            }
+        }
     }
 }

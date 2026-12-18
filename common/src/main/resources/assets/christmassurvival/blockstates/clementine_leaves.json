@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "fruiting=false": {
+      "model": "christmassurvival:block/clementine_leaves"
+    },
+    "fruiting=true": {
+      "model": "christmassurvival:block/clementine_leaves_fruiting"
+    }
+  }
+}

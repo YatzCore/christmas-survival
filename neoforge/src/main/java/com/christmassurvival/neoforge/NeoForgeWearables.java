@@ -44,6 +44,10 @@ final class NeoForgeWearables {
         ModDataComponents.GIFT_PAYLOAD = COMPONENTS.register("gift_payload", ModDataComponents::createGiftPayload);
         ModDataComponents.FISH_CATCH = COMPONENTS.register("fish_catch", ModDataComponents::createFishCatch);
         ModDataComponents.COOKED_FISH = COMPONENTS.register("cooked_fish", ModDataComponents::createCookedFish);
+        ModDataComponents.SPARKLER_TICKS = COMPONENTS.register("sparkler_ticks", ModDataComponents::createSparklerTicks);
+        ModDataComponents.HAND_WARMER_TICKS = COMPONENTS.register("hand_warmer_ticks", ModDataComponents::createHandWarmerTicks);
+        ModDataComponents.WISHLIST_DATA = COMPONENTS.register("wishlist_data", ModDataComponents::createWishlistData);
+        ModDataComponents.DENIED_DATA = COMPONENTS.register("denied_data", ModDataComponents::createDeniedData);
 
         com.christmassurvival.wearable.ModRecipeSerializers.SWEATER_PATTERN = RECIPE_SERIALIZERS.register("sweater_pattern",
                 com.christmassurvival.wearable.ModRecipeSerializers::createSweaterPattern);

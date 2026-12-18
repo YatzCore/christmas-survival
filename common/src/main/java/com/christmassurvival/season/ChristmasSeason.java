@@ -140,7 +140,7 @@ public final class ChristmasSeason {
     }
 
     public static boolean isSnowAndIceActive() {
-        return isActive() && ModConfig.get().seasonalSnowAndIce && serverPrelude >= 1f;
+        return isActive() && ModConfig.get().seasonalSnowAndIce && serverPrelude >= 1f && !serverSpringThawed;
     }
 
     /**
@@ -149,6 +149,28 @@ public final class ChristmasSeason {
      */
     private static volatile float serverPrelude = 1f;
     private static volatile boolean serverHardMode = false;
+    private static volatile boolean serverSpringThawed = false;
+    private static int clientAuroraBoostTicks = 0;
+
+    public static boolean isSpringThawed() {
+        return serverSpringThawed;
+    }
+
+    public static void setServerSpringThawed(boolean thawed) {
+        serverSpringThawed = thawed;
+    }
+
+    public static void triggerClientAuroraBoost(int ticks) {
+        clientAuroraBoostTicks = Math.max(clientAuroraBoostTicks, ticks);
+    }
+
+    public static float getClientAuroraBoost() {
+        return clientAuroraBoostTicks > 0 ? Math.min(1.0f, clientAuroraBoostTicks / 100.0f) : 0.0f;
+    }
+
+    public static void tickClientCelebration() {
+        if (clientAuroraBoostTicks > 0) clientAuroraBoostTicks--;
+    }
 
     /** Hard winter survival is on in the world the server runs (kept in step with its saved data every tick). */
     public static boolean isHardMode() {
@@ -286,6 +308,7 @@ public final class ChristmasSeason {
     public static void tickClientSmoothing(long levelGameTime, float targetAcousticExposure,
                                            float targetDirectSky, float targetIndoorReach) {
         clientTickCounter++;
+        tickClientCelebration();
         float targetFog = clientActive ? clientPhase.targetFog(clientPhaseProgress) : 0.0f;
         float targetWind = clientActive ? clientPhase.targetWind(clientPhaseProgress) : 0.0f;
         float targetSnow = clientActive ? clientPhase.targetSnowRate(clientPhaseProgress) : 0.0f;

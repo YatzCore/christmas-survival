@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:pech"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.pech_lit.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.pech_lit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lit": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "pech_lit"
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/build_pech"
+}

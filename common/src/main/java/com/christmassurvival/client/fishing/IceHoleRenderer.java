@@ -74,9 +74,17 @@ public class IceHoleRenderer implements BlockEntityRenderer<IceHoleBlockEntity> 
             renderTipUp(ps, vc, be.isTipUpFlagUp(), anim, packedLight, packedOverlay);
         }
         if (hasBobber) {
-            boolean jigging = level != null && (level.getGameTime() - be.getJigPulseTick()) < 10;
-            float bobY = renderBobber(ps, vc, be.isBobberBiting(), jigging, anim, packedLight, packedOverlay);
-            renderFishingLine(ps, bufferSource, be, bobY, be.isBobberBiting(), level, partialTick);
+            Player angler = !hasTipUp && level != null && be.getActiveAnglerUuid() != null
+                    ? level.getPlayerByUUID(be.getActiveAnglerUuid()) : null;
+            float pull = be.isBobberBiting() ? .7f : 0;
+            if (angler != null) {
+                RodAnimations.observe(angler, be.getBlockPos());
+                pull = RodAnimations.pose(angler, handSign(angler) < 0, partialTick).pull();
+            }
+            float pulseAge = level != null && be.getJigPulseTick() != 0
+                    ? (level.getGameTime() - be.getJigPulseTick()) + partialTick : 100;
+            var eye = renderBobber(ps, vc, be.isBobberBiting(), pull, pulseAge, anim, packedLight, packedOverlay);
+            renderFishingLine(ps, bufferSource, be, eye, pull, angler, partialTick);
         }
     }
 
@@ -118,62 +126,64 @@ public class IceHoleRenderer implements BlockEntityRenderer<IceHoleBlockEntity> 
         ps.popPose();
     }
 
-    private static float renderBobber(PoseStack ps, VertexConsumer vc, boolean biting, boolean jigging, float anim, int light, int overlay) {
-        float bobY = biting
-                ? (13.3f - Math.abs((float) Math.sin(anim * 0.85f)) * 1.6f) * PX
-                : (jigging
-                    ? (14.8f + (float) Math.sin(anim * 0.9f) * 0.7f) * PX
-                    : (14.4f + (float) Math.sin(anim * 0.18f) * 0.3f) * PX);
+    private static int handSign(Player angler) {
+        return (angler.getMainHandItem().getItem() instanceof IceFishingRodItem)
+                == (angler.getMainArm() == HumanoidArm.RIGHT) ? 1 : -1;
+    }
 
-        // Animated water ripple square on bite or jig
-        if (biting || jigging) {
-            float r = (2.0f + ((anim * (biting ? 0.55f : 0.35f)) % 2.4f)) * PX;
-            float wy = 13.75f * PX;
-            drawBox(ps, vc, 0.5f - r, wy, 0.5f - r, 0.5f + r, wy + 0.12f * PX, 0.5f - r + 0.35f * PX, T_LINE, light, overlay);
-            drawBox(ps, vc, 0.5f - r, wy, 0.5f + r - 0.35f * PX, 0.5f + r, wy + 0.12f * PX, 0.5f + r, T_LINE, light, overlay);
-            drawBox(ps, vc, 0.5f - r, wy, 0.5f - r + 0.35f * PX, 0.5f - r + 0.35f * PX, wy + 0.12f * PX, 0.5f + r - 0.35f * PX, T_LINE, light, overlay);
-            drawBox(ps, vc, 0.5f + r - 0.35f * PX, wy, 0.5f - r + 0.35f * PX, 0.5f + r, wy + 0.12f * PX, 0.5f + r - 0.35f * PX, T_LINE, light, overlay);
+    private static Vec3 renderBobber(PoseStack ps, VertexConsumer vc, boolean biting, float pull, float pulseAge,
+                                      float anim, int light, int overlay) {
+        // Dips follow rod load. The float rides up on a jig and darts sideways under a fighting fish.
+        float jig = !biting && pulseAge >= 0 && pulseAge < 10 ? Mth.sin(pulseAge * Mth.PI / 10) : 0;
+        float sway = pull * Mth.sin(anim * .47f);
+        float x = .5f + sway * 1.42f * PX;
+        float z = .5f + pull * Mth.cos(anim * .33f) * 1.05f * PX;
+        float y = (14.42f + Mth.sin(anim * .18f) * .25f + jig * 1.55f - 2.7f * pull
+                + pull * .62f * Mth.sin(anim * 1.21f)) * PX;
+        float tilt = -.37f * sway;
+        if (biting || jig > 0 || pull > .105f) {
+            float wave = biting ? (anim % 11)/11 : jig > 0 ? pulseAge/10 : (anim % 14)/14;
+            float radius = (1.3f + 2.35f * wave) * PX;
+            float width = (.19f - .14f * wave) * PX;
+            // Broken octagonal crests, confined to the open water.
+            for (int i=0; i<8; i++) {
+                ps.pushPose();
+                ps.translate(.5,13.86f*PX,.5);
+                ps.mulPose(Axis.YP.rotationDegrees(i*45));
+                float h = radius * ((i & 1) == 0 ? .39f : .26f);
+                drawBox(ps,vc,-h,0,radius-width,h,.055f*PX,radius,T_LINE,light,overlay);
+                ps.popPose();
+            }
         }
 
         ps.pushPose();
-        ps.translate(0.5f, bobY, 0.5f);
+        ps.translate(x,y,z);
+        ps.mulPose(Axis.ZP.rotation(tilt));
         // Tapered teardrop float: lower keel pin, cream belly, wider scarlet-orange bulb, antenna tip
         drawBox(ps, vc, -0.35f * PX, -1.5f * PX, -0.35f * PX, 0.35f * PX, -0.5f * PX, 0.35f * PX, T_BRASS, light, overlay);
         drawBox(ps, vc, -0.75f * PX, -0.5f * PX, -0.75f * PX, 0.75f * PX, 0.55f * PX, 0.75f * PX, T_BOBBER_W, light, overlay);
         drawBox(ps, vc, -0.90f * PX, 0.55f * PX, -0.90f * PX, 0.90f * PX, 1.55f * PX, 0.90f * PX, T_BOBBER_O, light, overlay);
         drawBox(ps, vc, -0.50f * PX, 1.55f * PX, -0.50f * PX, 0.50f * PX, 2.25f * PX, 0.50f * PX, T_BOBBER_O, light, overlay);
         ps.popPose();
-        return bobY;
+        return new Vec3(x - 2.25f * PX * Mth.sin(tilt), y + 2.25f * PX * Mth.cos(tilt), z);
     }
 
     private static void renderFishingLine(PoseStack ps, MultiBufferSource bufferSource, IceHoleBlockEntity be,
-                                          float bobY, boolean biting, @Nullable Level level, float partialTick) {
-        float sx = 0.5f;
-        float sy = bobY + 2.25f * PX;
-        float sz = 0.5f;
-
-        Player angler = (level != null && be.getActiveAnglerUuid() != null)
-                ? level.getPlayerByUUID(be.getActiveAnglerUuid())
-                : null;
-        float ex = 0.5f;
-        float ey = bobY + 9.5f * PX;
-        float ez = 0.5f;
-
+                                          Vec3 eye, float pull, @Nullable Player angler, float partialTick) {
+        float sx = (float)eye.x, sy = (float)eye.y, sz = (float)eye.z;
+        float ex = .5f, ey = sy + 7.25f * PX, ez = .5f;
+        boolean biting = be.isBobberBiting();
         if (angler != null) {
             boolean mainRod = angler.getMainHandItem().getItem() instanceof IceFishingRodItem;
-            boolean offRod = angler.getOffhandItem().getItem() instanceof IceFishingRodItem;
-            int handSign = ((mainRod || !offRod) ? 1 : -1) * (angler.getMainArm() == HumanoidArm.RIGHT ? 1 : -1);
-
+            int handSign = handSign(angler);
             Minecraft mc = Minecraft.getInstance();
             boolean firstPerson = angler == mc.player && mc.options.getCameraType().isFirstPerson();
-            Vec3 tip;
+            var motion = RodAnimations.pose(angler, handSign < 0, partialTick);
+            Vec3 tip = RodAnimations.guide(angler);
             if (firstPerson) {
-                Vec3 eye = angler.getEyePosition(partialTick);
-                Vec3 look = angler.getViewVector(partialTick);
-                Vec3 right = new Vec3(-look.z, 0.0, look.x);
-                right = right.lengthSqr() > 1e-4 ? right.normalize() : new Vec3(1.0, 0.0, 0.0);
-                tip = eye.add(look.scale(0.68)).add(right.scale(0.32 * handSign)).add(0.0, -0.22, 0.0);
-            } else {
+                boolean swingingRod = (angler.swingingArm == net.minecraft.world.InteractionHand.MAIN_HAND) == mainRod;
+                tip = IceRodPose.guide(handSign, swingingRod ? angler.getAttackAnim(partialTick) : 0, motion);
+            } else if (tip == null) {
                 double px = Mth.lerp(partialTick, angler.xo, angler.getX());
                 double py = Mth.lerp(partialTick, angler.yo, angler.getY());
                 double pz = Mth.lerp(partialTick, angler.zo, angler.getZ());
@@ -183,9 +193,9 @@ public class IceHoleRenderer implements BlockEntityRenderer<IceHoleBlockEntity> 
                 double rightX = -Math.cos(bodyYaw);
                 double rightZ = -Math.sin(bodyYaw);
                 double yOff = angler.isPassenger() ? 0.96 : 1.08;
-                tip = new Vec3(px + fwdX * 0.72 + rightX * 0.30 * handSign,
+                tip = new Vec3(px + fwdX * 1.55 + rightX * 0.30 * handSign,
                         py + yOff,
-                        pz + fwdZ * 0.72 + rightZ * 0.30 * handSign);
+                        pz + fwdZ * 1.55 + rightZ * 0.30 * handSign);
             }
             BlockPos pos = be.getBlockPos();
             ex = (float) (tip.x - pos.getX());
@@ -196,7 +206,7 @@ public class IceHoleRenderer implements BlockEntityRenderer<IceHoleBlockEntity> 
         VertexConsumer lineVc = bufferSource.getBuffer(RenderType.lines());
         PoseStack.Pose pose = ps.last();
         Matrix4f mat = pose.pose();
-        float sag = biting ? 0.015f : 0.11f;
+        float sag = .008f + .108f * (1-pull) * (1-pull);
         int cr = biting ? 255 : 225;
         int cg = biting ? 238 : 240;
         int cb = biting ? 170 : 255;

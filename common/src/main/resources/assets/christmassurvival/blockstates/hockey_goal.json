@@ -1,0 +1,364 @@
+{
+  "variants": {
+    "facing=north,flashing=false,role=center_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom"
+    },
+    "facing=north,flashing=false,role=center_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom_blue"
+    },
+    "facing=north,flashing=true,role=center_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom"
+    },
+    "facing=north,flashing=true,role=center_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom_blue"
+    },
+    "facing=north,flashing=false,role=left_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom"
+    },
+    "facing=north,flashing=false,role=left_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom_blue"
+    },
+    "facing=north,flashing=true,role=left_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom"
+    },
+    "facing=north,flashing=true,role=left_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom_blue"
+    },
+    "facing=north,flashing=false,role=right_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom"
+    },
+    "facing=north,flashing=false,role=right_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom_blue"
+    },
+    "facing=north,flashing=true,role=right_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom"
+    },
+    "facing=north,flashing=true,role=right_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom_blue"
+    },
+    "facing=north,flashing=false,role=top_center,team=red": {
+      "model": "christmassurvival:block/hockey_goal_top_center"
+    },
+    "facing=north,flashing=false,role=top_center,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_top_center_blue"
+    },
+    "facing=north,flashing=true,role=top_center,team=red": {
+      "model": "christmassurvival:block/hockey_goal_top_center_on"
+    },
+    "facing=north,flashing=true,role=top_center,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_top_center_blue_on"
+    },
+    "facing=north,flashing=false,role=left_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_top"
+    },
+    "facing=north,flashing=false,role=left_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_top_blue"
+    },
+    "facing=north,flashing=true,role=left_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_top"
+    },
+    "facing=north,flashing=true,role=left_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_top_blue"
+    },
+    "facing=north,flashing=false,role=right_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_top"
+    },
+    "facing=north,flashing=false,role=right_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_top_blue"
+    },
+    "facing=north,flashing=true,role=right_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_top"
+    },
+    "facing=north,flashing=true,role=right_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_top_blue"
+    },
+    "facing=east,flashing=false,role=center_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=center_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom_blue",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=center_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=center_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom_blue",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=left_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=left_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom_blue",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=left_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=left_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom_blue",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=right_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=right_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom_blue",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=right_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=right_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom_blue",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=top_center,team=red": {
+      "model": "christmassurvival:block/hockey_goal_top_center",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=top_center,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_top_center_blue",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=top_center,team=red": {
+      "model": "christmassurvival:block/hockey_goal_top_center_on",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=top_center,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_top_center_blue_on",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=left_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_top",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=left_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_top_blue",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=left_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_top",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=left_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_top_blue",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=right_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_top",
+      "y": 90
+    },
+    "facing=east,flashing=false,role=right_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_top_blue",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=right_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_top",
+      "y": 90
+    },
+    "facing=east,flashing=true,role=right_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_top_blue",
+      "y": 90
+    },
+    "facing=south,flashing=false,role=center_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=center_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom_blue",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=center_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=center_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom_blue",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=left_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=left_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom_blue",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=left_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=left_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom_blue",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=right_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=right_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom_blue",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=right_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=right_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom_blue",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=top_center,team=red": {
+      "model": "christmassurvival:block/hockey_goal_top_center",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=top_center,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_top_center_blue",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=top_center,team=red": {
+      "model": "christmassurvival:block/hockey_goal_top_center_on",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=top_center,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_top_center_blue_on",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=left_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_top",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=left_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_top_blue",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=left_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_top",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=left_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_top_blue",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=right_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_top",
+      "y": 180
+    },
+    "facing=south,flashing=false,role=right_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_top_blue",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=right_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_top",
+      "y": 180
+    },
+    "facing=south,flashing=true,role=right_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_top_blue",
+      "y": 180
+    },
+    "facing=west,flashing=false,role=center_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=center_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom_blue",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=center_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=center_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_center_bottom_blue",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=left_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=left_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom_blue",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=left_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=left_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_bottom_blue",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=right_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=right_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom_blue",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=right_bottom,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=right_bottom,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_bottom_blue",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=top_center,team=red": {
+      "model": "christmassurvival:block/hockey_goal_top_center",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=top_center,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_top_center_blue",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=top_center,team=red": {
+      "model": "christmassurvival:block/hockey_goal_top_center_on",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=top_center,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_top_center_blue_on",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=left_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_top",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=left_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_top_blue",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=left_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_left_top",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=left_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_left_top_blue",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=right_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_top",
+      "y": 270
+    },
+    "facing=west,flashing=false,role=right_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_top_blue",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=right_top,team=red": {
+      "model": "christmassurvival:block/hockey_goal_right_top",
+      "y": 270
+    },
+    "facing=west,flashing=true,role=right_top,team=blue": {
+      "model": "christmassurvival:block/hockey_goal_right_top_blue",
+      "y": 270
+    }
+  }
+}

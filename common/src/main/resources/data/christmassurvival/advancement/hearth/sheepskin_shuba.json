@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:shuba"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.sheepskin_shuba.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.sheepskin_shuba.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:shuba"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/warm_ushanka"
+}

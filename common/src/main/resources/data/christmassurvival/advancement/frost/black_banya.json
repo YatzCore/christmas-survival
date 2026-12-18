@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:banya_towel"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.black_banya.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.black_banya.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "black": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "black_banya_survived"
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/banya_room"
+}

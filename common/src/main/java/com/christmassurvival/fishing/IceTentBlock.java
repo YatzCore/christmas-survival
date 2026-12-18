@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -140,8 +141,13 @@ public class IceTentBlock extends BaseEntityBlock {
 
     /** Builds the full 3x3x3 pop-up tent around {@code floorCenter} with open floor & front doorway. */
     public static void placeTent(Level level, BlockPos floorCenter, Direction facing, int dyeColor) {
+        placeTent(level, floorCenter, facing, dyeColor, Block.UPDATE_ALL);
+    }
+
+    /** Same roof master, corner orientation and open doorway for worldgen and player placement. */
+    public static void placeTent(LevelAccessor level, BlockPos floorCenter, Direction facing, int dyeColor, int flags) {
         BlockPos masterPos = floorCenter.above(2);
-        level.setBlock(masterPos, ModBlocks.ICE_TENT.get().defaultBlockState().setValue(FACING, facing), Block.UPDATE_ALL);
+        level.setBlock(masterPos, ModBlocks.ICE_TENT.get().defaultBlockState().setValue(FACING, facing), flags);
         if (level.getBlockEntity(masterPos) instanceof IceTentBlockEntity be) {
             be.setDyeColor(dyeColor);
         }
@@ -158,7 +164,7 @@ public class IceTentBlock extends BaseEntityBlock {
                 BlockPos roofPos = floorCenter.offset(dx, 2, dz);
                 level.setBlock(roofPos, partBlock.defaultBlockState()
                         .setValue(IceTentPartBlock.FACING, facing)
-                        .setValue(IceTentPartBlock.PART, IceTentPartBlock.Part.ROOF), Block.UPDATE_ALL);
+                        .setValue(IceTentPartBlock.PART, IceTentPartBlock.Part.ROOF), flags);
 
                 // Front doorway stays open at y = 0 and y = 1
                 if (dx == fdx && dz == fdz) continue;
@@ -170,10 +176,10 @@ public class IceTentBlock extends BaseEntityBlock {
 
                 level.setBlock(floorCenter.offset(dx, 0, dz), partBlock.defaultBlockState()
                         .setValue(IceTentPartBlock.FACING, outward)
-                        .setValue(IceTentPartBlock.PART, lower), Block.UPDATE_ALL);
+                        .setValue(IceTentPartBlock.PART, lower), flags);
                 level.setBlock(floorCenter.offset(dx, 1, dz), partBlock.defaultBlockState()
                         .setValue(IceTentPartBlock.FACING, outward)
-                        .setValue(IceTentPartBlock.PART, upper), Block.UPDATE_ALL);
+                        .setValue(IceTentPartBlock.PART, upper), flags);
             }
         }
     }

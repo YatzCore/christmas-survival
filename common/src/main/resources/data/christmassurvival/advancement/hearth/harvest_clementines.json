@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:clementine"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.harvest_clementines.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.harvest_clementines.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:clementine"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/greenhouse_warmed"
+}

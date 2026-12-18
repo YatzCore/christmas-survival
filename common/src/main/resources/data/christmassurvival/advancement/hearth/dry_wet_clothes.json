@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:cozy_slippers"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.dry_wet_clothes.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.dry_wet_clothes.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "dry": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "dry_clothes"
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/first_warm_boots"
+}

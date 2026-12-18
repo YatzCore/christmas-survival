@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:mulled_cider"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.share_warm_drink.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.share_warm_drink.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "share": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "share_warm_drink"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/first_good_deed"
+}

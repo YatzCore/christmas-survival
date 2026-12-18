@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:wishlist_letter"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.wishlist_write.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.wishlist_write.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:wishlist_letter"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/root"
+}

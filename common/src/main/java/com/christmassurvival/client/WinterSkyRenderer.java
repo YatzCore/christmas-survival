@@ -60,7 +60,8 @@ public final class WinterSkyRenderer {
         // 1. Shimmering Northern Lights (Aurora Borealis) ribbons across the night sky
         // (The 3D Santa's Sleigh & 5-Reindeer flyover now renders in SkySantaRenderer during AFTER_TRANSLUCENT.)
         float rain = level.getRainLevel(partialTick);
-        float auroraVis = nightFactor * (1.0f - 0.65f * blizzard) * (1.0f - 0.85f * rain) * (1.0f + 0.25f * calm);
+        float celebBoost = ChristmasSeason.getClientAuroraBoost();
+        float auroraVis = nightFactor * (1.0f - 0.65f * blizzard) * (1.0f - 0.85f * rain) * (1.0f + 0.25f * calm + 0.85f * celebBoost);
         if (auroraVis > 0.03f) {
             long day = Math.floorDiv(level.getDayTime(), 24000L);
             float seconds = (float) (((level.getGameTime() % 1_200_000L) + partialTick) / 20.0);

@@ -23,6 +23,17 @@ class ShaderPackLightsTest {
     }
 
     @Test
+    void sculptureMaterialsFollowComplementaryWithoutTouchingPackedIce() {
+        String original = pack("\n") + "block.10380=snow_block snow:layers=8 snow_bricks\n"
+                + "block.10384=packed_ice packed_ice_bricks\nblock.32004=ice frosted_ice brittle_ice\n";
+        String out = ShaderPackLights.inject(original);
+        assertTrue(out.contains("block.10380=snow_block christmassurvival:snow_sculpture christmassurvival:carved_snow snow:layers=8"));
+        assertTrue(out.contains("block.10384=packed_ice packed_ice_bricks\n"));
+        assertTrue(out.contains("block.32004=ice christmassurvival:ice_sculpture christmassurvival:carved_ice frosted_ice"));
+        assertEquals(out, ShaderPackLights.inject(out));
+    }
+
+    @Test
     void injectingTwiceChangesNothing() {
         String once = ShaderPackLights.inject(pack("\r\n"));
         assertEquals(once, ShaderPackLights.inject(once));

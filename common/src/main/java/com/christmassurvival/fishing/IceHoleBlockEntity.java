@@ -25,6 +25,16 @@ import org.jetbrains.annotations.Nullable;
 public class IceHoleBlockEntity extends BlockEntity {
     // Active rod bobber visual state (synced to clients)
     private boolean bobberActive = false;
+    private boolean winding;
+
+    public boolean isWinding() { return winding; }
+
+    /** Observers only need transitions. Never save reeling input into the world. */
+    public void setWinding(boolean value) {
+        if (value == winding) return;
+        winding = value;
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
     private boolean bobberBiting = false;
     private long jigPulseTick = 0L;
     private @Nullable java.util.UUID activeAnglerUuid = null;
@@ -51,6 +61,7 @@ public class IceHoleBlockEntity extends BlockEntity {
         java.util.UUID nextAngler = active ? anglerUuid : null;
         if (this.bobberActive == active && this.bobberBiting == biting && this.jigPulseTick == jigTick
                 && java.util.Objects.equals(this.activeAnglerUuid, nextAngler)) return;
+        winding = false;
         this.bobberActive = active;
         this.bobberBiting = biting;
         this.jigPulseTick = jigTick;
@@ -160,6 +171,7 @@ public class IceHoleBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        winding = tag.getBoolean("Winding");
         bobberActive = tag.getBoolean("bobberActive");
         bobberBiting = tag.getBoolean("bobberBiting");
         jigPulseTick = tag.getLong("jigPulse");
@@ -174,6 +186,7 @@ public class IceHoleBlockEntity extends BlockEntity {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         saveAdditional(tag, registries);
+        tag.putBoolean("Winding", winding);
         return tag;
     }
 

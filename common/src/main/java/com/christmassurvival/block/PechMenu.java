@@ -80,6 +80,18 @@ public class PechMenu extends AbstractContainerMenu {
             if (i >= PechBlockEntity.NICHE && WetClothes.isWet(stack)) return 1;
             return super.getMaxStackSize(stack);
         }
+
+        @Override
+        public void onTake(Player player, ItemStack stack) {
+            super.onTake(player, stack);
+            if (getContainerSlot() < PechBlockEntity.OVEN
+                    && com.christmassurvival.registry.ModItems.BORSCHT != null
+                    && stack.is(com.christmassurvival.registry.ModItems.BORSCHT.get())) {
+                com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.PECH_BAKE_BORSCHT);
+            } else if (getContainerSlot() >= PechBlockEntity.NICHE && !stack.isEmpty() && !WetClothes.isWet(stack)) {
+                com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.DRY_CLOTHES);
+            }
+        }
     }
 
     @Override

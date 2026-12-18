@@ -43,6 +43,13 @@ public final class ServerPacketHandlers {
         Services.PLATFORM.sendToPlayer(player, SyncTreeGuiPayload.from(payload.treePos(), treeBe));
     }
 
+    public static void handleSelectSculpture(ServerPlayer player, SelectSculpturePayload payload) {
+        if (player.containerMenu instanceof com.christmassurvival.sculpt.SculptingMenu menu
+                && menu.containerId == payload.containerId()) {
+            menu.selectRecipe(payload.recipeIndex());
+        }
+    }
+
     /** Controller screen edits. Only the holder of that group's controller may change it. */
     public static void handleUpdateLightGroup(ServerPlayer player, UpdateLightGroupPayload payload) {
         if (GarlandControllerItem.heldFor(player, payload.group()).isEmpty()) return;
@@ -145,5 +152,30 @@ public final class ServerPacketHandlers {
 
     public static void handleIceFishingReel(ServerPlayer player, IceFishingReelPayload payload) {
         com.christmassurvival.fishing.IceFishingManager.setReeling(player, payload.reeling());
+    }
+
+    public static void handleSaveWishlistLetter(ServerPlayer player, SaveWishlistLetterPayload payload) {
+        if (com.christmassurvival.wearable.ModDataComponents.WISHLIST_DATA == null) return;
+        ItemStack stack = player.getItemInHand(payload.hand());
+        if (!(stack.getItem() instanceof com.christmassurvival.item.WishlistLetterItem)) return;
+        String note = payload.note() == null ? "" : payload.note().trim();
+        if (note.length() > 64) note = note.substring(0, 64);
+        var data = new com.christmassurvival.delivery.WishlistData(
+                player.getUUID(), player.getScoreboardName(), payload.theme().id(), note, true);
+        stack.set(com.christmassurvival.wearable.ModDataComponents.WISHLIST_DATA.get(), data);
+        player.level().playSound(null, player.blockPosition(),
+                net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, net.minecraft.sounds.SoundSource.PLAYERS, 0.7f, 1.2f);
+        player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                "message.christmassurvival.wishlist_signed").withStyle(net.minecraft.ChatFormatting.GOLD), true);
+    }
+
+    public static void handleAdventCalendarAction(ServerPlayer player, AdventCalendarActionPayload payload) {
+        ServerLevel level = player.serverLevel();
+        if (!level.isLoaded(payload.pos()) || player.blockPosition().distSqr(payload.pos()) > 64.0) return;
+        if (level.getBlockEntity(payload.pos()) instanceof com.christmassurvival.block.AdventCalendarBlockEntity be) {
+            be.tryOpenDoor(player, payload.doorIndex());
+            com.christmassurvival.platform.Services.PLATFORM.sendToPlayer(
+                    player, be.buildSyncPayload(level.getDayTime() / 24000L));
+        }
     }
 }

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:garland_controller"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.garland_symphony.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.garland_symphony.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:garland_controller"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/yolochka_gori"
+}

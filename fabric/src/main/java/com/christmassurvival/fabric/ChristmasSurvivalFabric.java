@@ -42,6 +42,7 @@ import com.christmassurvival.registry.ModBlockEntities;
 import com.christmassurvival.registry.ModBlocks;
 import com.christmassurvival.registry.ModEntities;
 import com.christmassurvival.registry.ModFeatures;
+import com.christmassurvival.registry.ModStructures;
 import com.christmassurvival.registry.ModItems;
 import com.christmassurvival.registry.ModSounds;
 import com.christmassurvival.season.ChristmasSeason;
@@ -197,6 +198,9 @@ public class ChristmasSurvivalFabric implements ModInitializer {
         var pechRecipeSerializer = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, ChristmasSurvival.id("pech"),
                 com.christmassurvival.registry.ModRecipeTypes.createPechSerializer());
         com.christmassurvival.registry.ModRecipeTypes.PECH_SERIALIZER = () -> pechRecipeSerializer;
+        var winterEventTrigger = Registry.register(BuiltInRegistries.TRIGGER_TYPES, ChristmasSurvival.id("winter_event"),
+                com.christmassurvival.registry.ModCriteriaTriggers.createWinterEvent());
+        com.christmassurvival.registry.ModCriteriaTriggers.WINTER_EVENT = () -> winterEventTrigger;
         net.minecraft.core.particles.SimpleParticleType banyaSteam = Registry.register(BuiltInRegistries.PARTICLE_TYPE, ChristmasSurvival.id("banya_steam"), com.christmassurvival.registry.ModParticles.simple());
         net.minecraft.core.particles.SimpleParticleType venikLeaf = Registry.register(BuiltInRegistries.PARTICLE_TYPE, ChristmasSurvival.id("venik_leaf"), com.christmassurvival.registry.ModParticles.simple());
         com.christmassurvival.registry.ModParticles.BANYA_STEAM = () -> banyaSteam;
@@ -230,6 +234,76 @@ public class ChristmasSurvivalFabric implements ModInitializer {
         ModBlocks.PLACED_FISH_PIE = () -> placedFishPie;
         ModBlocks.PLACED_JELLIED_FISH = () -> placedJelliedFish;
         ModBlocks.PLACED_FISH_CUTLETS = () -> placedFishCutlets;
+
+        // === Wildlife Blocks ===
+        com.christmassurvival.block.BirdFeederBlock birdFeeder = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("bird_feeder"), ModBlocks.createBirdFeeder());
+        ModBlocks.BIRD_FEEDER = () -> birdFeeder;
+        com.christmassurvival.block.IceLanternBlock iceLantern = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("ice_lantern"), ModBlocks.createIceLantern());
+        ModBlocks.ICE_LANTERN = () -> iceLantern;
+
+        // === Cozy Building, Winter Craft & Survival Loops ===
+        com.christmassurvival.block.CarvedIceLanternBlock carvedIceLantern = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("carved_ice_lantern"), ModBlocks.createCarvedIceLantern());
+        com.christmassurvival.block.WinterSculptureBlock iceSculpture = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("ice_sculpture"), ModBlocks.createIceSculpture());
+        com.christmassurvival.block.WinterSculptureBlock snowSculpture = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("snow_sculpture"), ModBlocks.createSnowSculpture());
+        com.christmassurvival.block.CarvedVoxelBlock carvedIce = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("carved_ice"), ModBlocks.createCarvedIce());
+        com.christmassurvival.block.CarvedVoxelBlock carvedSnow = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("carved_snow"), ModBlocks.createCarvedSnow());
+        com.christmassurvival.block.ChoppingBlock choppingBlock = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("chopping_block"), ModBlocks.createChoppingBlock());
+        com.christmassurvival.block.FirewoodPileBlock firewoodPile = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("firewood_pile"), ModBlocks.createFirewoodPile());
+        com.christmassurvival.block.ClementineSaplingBlock clementineSapling = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("clementine_sapling"), ModBlocks.createClementineSapling());
+        com.christmassurvival.block.ClementineLeavesBlock clementineLeaves = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("clementine_leaves"), ModBlocks.createClementineLeaves());
+        com.christmassurvival.block.IceCellarBoxBlock iceCellarBox = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("ice_cellar_box"), ModBlocks.createIceCellarBox());
+        com.christmassurvival.block.IceCellarPartBlock iceCellarPart = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("ice_cellar_part"), ModBlocks.createIceCellarPart());
+        com.christmassurvival.block.GreenhouseHeaterBlock greenhouseHeater = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("greenhouse_heater"), ModBlocks.createGreenhouseHeater());
+        com.christmassurvival.block.BrassGramophoneBlock brassGramophone = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("brass_gramophone"), ModBlocks.createBrassGramophone());
+        com.christmassurvival.block.HockeyGoalBlock hockeyGoal = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("hockey_goal"), ModBlocks.createHockeyGoal());
+        com.christmassurvival.block.CurlingHouseBlock curlingHouse = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("curling_house"), ModBlocks.createCurlingHouse());
+        com.christmassurvival.block.FestiveMailboxBlock festiveMailbox = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("festive_mailbox"), ModBlocks.createFestiveMailbox());
+        com.christmassurvival.block.AdventCalendarBlock adventCalendar = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("advent_calendar"), ModBlocks.createAdventCalendar());
+        com.christmassurvival.block.MaslenitsaEffigyBlock maslenitsaEffigy = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("maslenitsa_effigy"), ModBlocks.createMaslenitsaEffigy());
+        com.christmassurvival.block.PlacedDishBlock placedStroganina = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("placed_stroganina"), ModBlocks.createPlacedStroganina());
+        com.christmassurvival.block.PlacedDishBlock placedKholodets = Registry.register(
+                BuiltInRegistries.BLOCK, ChristmasSurvival.id("placed_kholodets"), ModBlocks.createPlacedKholodets());
+        ModBlocks.CARVED_ICE_LANTERN = () -> carvedIceLantern;
+        ModBlocks.ICE_SCULPTURE = () -> iceSculpture;
+        ModBlocks.SNOW_SCULPTURE = () -> snowSculpture;
+        ModBlocks.CARVED_ICE = () -> carvedIce;
+        ModBlocks.CARVED_SNOW = () -> carvedSnow;
+        ModBlocks.CHOPPING_BLOCK = () -> choppingBlock;
+        ModBlocks.FIREWOOD_PILE = () -> firewoodPile;
+        ModBlocks.CLEMENTINE_SAPLING = () -> clementineSapling;
+        ModBlocks.CLEMENTINE_LEAVES = () -> clementineLeaves;
+        ModBlocks.ICE_CELLAR_BOX = () -> iceCellarBox;
+        ModBlocks.ICE_CELLAR_PART = () -> iceCellarPart;
+        ModBlocks.GREENHOUSE_HEATER = () -> greenhouseHeater;
+        ModBlocks.BRASS_GRAMOPHONE = () -> brassGramophone;
+        ModBlocks.HOCKEY_GOAL = () -> hockeyGoal;
+        ModBlocks.CURLING_HOUSE = () -> curlingHouse;
+        ModBlocks.FESTIVE_MAILBOX = () -> festiveMailbox;
+        ModBlocks.ADVENT_CALENDAR = () -> adventCalendar;
+        ModBlocks.MASLENITSA_EFFIGY = () -> maslenitsaEffigy;
+        ModBlocks.PLACED_STROGANINA = () -> placedStroganina;
+        ModBlocks.PLACED_KHOLODETS = () -> placedKholodets;
 
         // Block Entities
         BlockEntityType<GiftBoxBlockEntity> giftBoxBe = Registry.register(
@@ -306,6 +380,11 @@ public class ChristmasSurvivalFabric implements ModInitializer {
         ModBlockEntities.ICE_TENT = () -> iceTentBe;
         ModBlockEntities.FISH_TROPHY_PLAQUE = () -> fishPlaqueBe;
         ModBlockEntities.PLACED_COOKED_FISH = () -> placedCookedFishBe;
+        BlockEntityType<com.christmassurvival.block.BirdFeederBlockEntity> birdFeederBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("bird_feeder"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.BirdFeederBlockEntity::new, birdFeeder).build(null));
+        ModBlockEntities.BIRD_FEEDER = () -> birdFeederBe;
         ModBlockEntities.PITKA = () -> pitkaBe;
         ModBlockEntities.SAMOVAR = () -> samovarBe;
         ModBlockEntities.PECH = () -> pechBe;
@@ -316,6 +395,61 @@ public class ChristmasSurvivalFabric implements ModInitializer {
         ModBlockEntities.THERMOMETER = () -> thermometerBe;
         ModBlockEntities.KAMENKA = () -> kamenkaBe;
         ModBlockEntities.MUG_CLUSTER = () -> mugClusterBe;
+        BlockEntityType<com.christmassurvival.block.CarvedVoxelBlockEntity> carvedVoxelBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("carved_voxel"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.CarvedVoxelBlockEntity::new, carvedIce, carvedSnow).build(null));
+        ModBlockEntities.CARVED_VOXEL = () -> carvedVoxelBe;
+        BlockEntityType<com.christmassurvival.block.PresetSculptureBlockEntity> presetSculptureBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("preset_sculpture"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.PresetSculptureBlockEntity::new, iceSculpture, snowSculpture).build(null));
+        ModBlockEntities.PRESET_SCULPTURE = () -> presetSculptureBe;
+        BlockEntityType<com.christmassurvival.block.ChoppingBlockEntity> choppingBlockBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("chopping_block"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.ChoppingBlockEntity::new, choppingBlock).build(null));
+        ModBlockEntities.CHOPPING_BLOCK = () -> choppingBlockBe;
+        BlockEntityType<com.christmassurvival.block.IceCellarBoxBlockEntity> iceCellarBoxBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("ice_cellar_box"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.IceCellarBoxBlockEntity::new, iceCellarBox).build(null));
+        ModBlockEntities.ICE_CELLAR_BOX = () -> iceCellarBoxBe;
+        BlockEntityType<com.christmassurvival.block.IceCellarPartBlockEntity> iceCellarPartBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("ice_cellar_part"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.IceCellarPartBlockEntity::new, iceCellarPart).build(null));
+        ModBlockEntities.ICE_CELLAR_PART = () -> iceCellarPartBe;
+        BlockEntityType<com.christmassurvival.block.GreenhouseHeaterBlockEntity> greenhouseHeaterBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("greenhouse_heater"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.GreenhouseHeaterBlockEntity::new, greenhouseHeater).build(null));
+        ModBlockEntities.GREENHOUSE_HEATER = () -> greenhouseHeaterBe;
+        BlockEntityType<com.christmassurvival.block.BrassGramophoneBlockEntity> brassGramophoneBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("brass_gramophone"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.BrassGramophoneBlockEntity::new, brassGramophone).build(null));
+        ModBlockEntities.BRASS_GRAMOPHONE = () -> brassGramophoneBe;
+        BlockEntityType<com.christmassurvival.block.HockeyGoalBlockEntity> hockeyGoalBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("hockey_goal"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.HockeyGoalBlockEntity::new, hockeyGoal).build(null));
+        ModBlockEntities.HOCKEY_GOAL = () -> hockeyGoalBe;
+        BlockEntityType<com.christmassurvival.block.FestiveMailboxBlockEntity> festiveMailboxBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("festive_mailbox"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.FestiveMailboxBlockEntity::new, festiveMailbox).build(null));
+        ModBlockEntities.FESTIVE_MAILBOX = () -> festiveMailboxBe;
+        BlockEntityType<com.christmassurvival.block.AdventCalendarBlockEntity> adventCalendarBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("advent_calendar"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.AdventCalendarBlockEntity::new, adventCalendar).build(null));
+        ModBlockEntities.ADVENT_CALENDAR = () -> adventCalendarBe;
+        BlockEntityType<com.christmassurvival.block.MaslenitsaEffigyBlockEntity> maslenitsaEffigyBe = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                ChristmasSurvival.id("maslenitsa_effigy"),
+                BlockEntityType.Builder.of(com.christmassurvival.block.MaslenitsaEffigyBlockEntity::new, maslenitsaEffigy).build(null));
+        ModBlockEntities.MASLENITSA_EFFIGY = () -> maslenitsaEffigyBe;
 
         net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> hardened = Registry.registerForHolder(
                 BuiltInRegistries.MOB_EFFECT,
@@ -336,12 +470,24 @@ public class ChristmasSurvivalFabric implements ModInitializer {
                 ChristmasSurvival.id("rod_tackle"),
                 new net.minecraft.world.inventory.MenuType<>(com.christmassurvival.fishing.RodTackleMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
         com.christmassurvival.registry.ModMenus.ROD_TACKLE = () -> rodTackleMenu;
+        net.minecraft.world.inventory.MenuType<com.christmassurvival.sculpt.SculptingMenu> sculptingMenu = Registry.register(BuiltInRegistries.MENU,
+                ChristmasSurvival.id("sculpting"),
+                new net.minecraft.world.inventory.MenuType<>(com.christmassurvival.sculpt.SculptingMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+        com.christmassurvival.registry.ModMenus.SCULPTING = () -> sculptingMenu;
+        net.minecraft.world.inventory.MenuType<com.christmassurvival.block.AdventCalendarMenu> adventMenu = Registry.register(BuiltInRegistries.MENU,
+                ChristmasSurvival.id("advent_calendar"),
+                new net.minecraft.world.inventory.MenuType<>(com.christmassurvival.block.AdventCalendarMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+        com.christmassurvival.registry.ModMenus.ADVENT_CALENDAR = () -> adventMenu;
         ModBlockEntities.CHRISTMAS_TREE = () -> treeBe;
         ModBlockEntities.WALL_LIGHTS = () -> wallLightsBe;
         ModBlockEntities.SNOWLOGGED = () -> snowloggedBe;
         ModBlockEntities.HANGING_DECOR = () -> hangingDecorBe;
 
         // Features
+        // === Structures ===
+        Registry.register(BuiltInRegistries.STRUCTURE_TYPE, ChristmasSurvival.id(ModStructures.ID), ModStructures.TYPE);
+        Registry.register(BuiltInRegistries.STRUCTURE_PIECE, ChristmasSurvival.id(ModStructures.ID), ModStructures.PIECE);
+
         FestiveTreeFeature treeFeature = Registry.register(BuiltInRegistries.FEATURE, ChristmasSurvival.id("festive_tree"), ModFeatures.createFestiveTreeFeature());
         ModFeatures.FESTIVE_TREE = () -> treeFeature;
 
@@ -360,6 +506,22 @@ public class ChristmasSurvivalFabric implements ModInitializer {
         SoundEvent santaHoHoHo = Registry.register(BuiltInRegistries.SOUND_EVENT, ChristmasSurvival.id("ambient.santa_ho_ho_ho"), ModSounds.create("ambient.santa_ho_ho_ho"));
         ModSounds.SLEIGH_BELLS = () -> sleighBells;
         ModSounds.SANTA_HO_HO_HO = () -> santaHoHoHo;
+        SoundEvent mSleighWaltz = Registry.register(BuiltInRegistries.SOUND_EVENT, ChristmasSurvival.id("ritual.gramophone.sleigh_waltz"), ModSounds.create("ritual.gramophone.sleigh_waltz"));
+        SoundEvent mWinterCarol = Registry.register(BuiltInRegistries.SOUND_EVENT, ChristmasSurvival.id("ritual.gramophone.winter_bell_carol"), ModSounds.create("ritual.gramophone.winter_bell_carol"));
+        SoundEvent mSnowLullaby = Registry.register(BuiltInRegistries.SOUND_EVENT, ChristmasSurvival.id("ritual.gramophone.snowstorm_lullaby"), ModSounds.create("ritual.gramophone.snowstorm_lullaby"));
+        SoundEvent mHearthPolka = Registry.register(BuiltInRegistries.SOUND_EVENT, ChristmasSurvival.id("ritual.gramophone.hearth_polka"), ModSounds.create("ritual.gramophone.hearth_polka"));
+        SoundEvent mMidnightChimes = Registry.register(BuiltInRegistries.SOUND_EVENT, ChristmasSurvival.id("ritual.gramophone.midnight_chimes"), ModSounds.create("ritual.gramophone.midnight_chimes"));
+        SoundEvent mToySoldier = Registry.register(BuiltInRegistries.SOUND_EVENT, ChristmasSurvival.id("ritual.gramophone.toy_soldier_march"), ModSounds.create("ritual.gramophone.toy_soldier_march"));
+        SoundEvent mThemeBg = Registry.register(BuiltInRegistries.SOUND_EVENT, ChristmasSurvival.id("music.christmas_survival_theme"), ModSounds.create("music.christmas_survival_theme"));
+        SoundEvent mDiscTheme = Registry.register(BuiltInRegistries.SOUND_EVENT, ChristmasSurvival.id("music_disc.christmas_survival"), ModSounds.create("music_disc.christmas_survival"));
+        ModSounds.MUSIC_SLEIGH_WALTZ = () -> mSleighWaltz;
+        ModSounds.MUSIC_WINTER_BELL_CAROL = () -> mWinterCarol;
+        ModSounds.MUSIC_SNOWSTORM_LULLABY = () -> mSnowLullaby;
+        ModSounds.MUSIC_HEARTH_POLKA = () -> mHearthPolka;
+        ModSounds.MUSIC_MIDNIGHT_CHIMES = () -> mMidnightChimes;
+        ModSounds.MUSIC_TOY_SOLDIER_MARCH = () -> mToySoldier;
+        ModSounds.MUSIC_CHRISTMAS_SURVIVAL_THEME = () -> mThemeBg;
+        ModSounds.MUSIC_DISC_CHRISTMAS_SURVIVAL = () -> mDiscTheme;
 
         // Entities
         EntityType<EvilSnowmanEntity> evilSnowman = Registry.register(BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("evil_snowman"), ModEntities.evilSnowmanBuilder().build());
@@ -390,6 +552,57 @@ public class ChristmasSurvivalFabric implements ModInitializer {
         FabricDefaultAttributeRegistry.register(dedMoroz, com.christmassurvival.entity.moroz.DedMorozEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(snegurochka, com.christmassurvival.entity.moroz.SnegurochkaEntity.createAttributes());
 
+        // === Wildlife Entities ===
+        EntityType<com.christmassurvival.entity.wildlife.BullfinchEntity> bullfinch = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("bullfinch"), ModEntities.bullfinchBuilder().build());
+        ModEntities.BULLFINCH = () -> bullfinch;
+        FabricDefaultAttributeRegistry.register(bullfinch, com.christmassurvival.entity.wildlife.BullfinchEntity.createAttributes());
+        net.minecraft.world.entity.SpawnPlacements.register(bullfinch,
+                net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.christmassurvival.entity.wildlife.BullfinchEntity::checkBullfinchSpawnRules);
+        EntityType<com.christmassurvival.entity.wildlife.WildReindeerEntity> reindeer = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("reindeer"), ModEntities.reindeerBuilder().build());
+        ModEntities.REINDEER = () -> reindeer;
+        FabricDefaultAttributeRegistry.register(reindeer, com.christmassurvival.entity.wildlife.WildReindeerEntity.createAttributes());
+        net.minecraft.world.entity.SpawnPlacements.register(reindeer,
+                net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.christmassurvival.entity.wildlife.WildReindeerEntity::checkReindeerSpawnRules);
+        EntityType<com.christmassurvival.entity.wildlife.HearthSpiritEntity> domovoi = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("domovoi"), ModEntities.hearthSpiritBuilder().build());
+        EntityType<com.christmassurvival.entity.wildlife.HearthSpiritEntity> bannik = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("bannik"), ModEntities.hearthSpiritBuilder().build());
+        ModEntities.DOMOVOI = () -> domovoi;
+        ModEntities.BANNIK = () -> bannik;
+        FabricDefaultAttributeRegistry.register(domovoi, com.christmassurvival.entity.wildlife.HearthSpiritEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(bannik, com.christmassurvival.entity.wildlife.HearthSpiritEntity.createAttributes());
+        EntityType<com.christmassurvival.entity.wildlife.NutcrackerEntity> nutcracker = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("nutcracker"), ModEntities.nutcrackerBuilder().build());
+        ModEntities.NUTCRACKER = () -> nutcracker;
+        FabricDefaultAttributeRegistry.register(nutcracker, com.christmassurvival.entity.wildlife.NutcrackerEntity.createAttributes());
+        EntityType<com.christmassurvival.entity.wildlife.BlizzWispEntity> blizzWisp = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("blizz_wisp"), ModEntities.blizzWispBuilder().build());
+        ModEntities.BLIZZ_WISP = () -> blizzWisp;
+        FabricDefaultAttributeRegistry.register(blizzWisp, com.christmassurvival.entity.wildlife.BlizzWispEntity.createAttributes());
+        EntityType<com.christmassurvival.entity.wildlife.FriendlySnowmanEntity> friendlySnowman = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("friendly_snowman"), ModEntities.friendlySnowmanBuilder().build());
+        ModEntities.FRIENDLY_SNOWMAN = () -> friendlySnowman;
+        FabricDefaultAttributeRegistry.register(friendlySnowman, com.christmassurvival.entity.wildlife.FriendlySnowmanEntity.createAttributes());
+        EntityType<com.christmassurvival.entity.WinterPeddlerEntity> winterPeddler = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("winter_peddler"), ModEntities.winterPeddlerBuilder().build());
+        ModEntities.WINTER_PEDDLER = () -> winterPeddler;
+        FabricDefaultAttributeRegistry.register(winterPeddler, com.christmassurvival.entity.WinterPeddlerEntity.createAttributes());
+        EntityType<com.christmassurvival.entity.SkyLanternEntity> skyLantern = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("sky_lantern"), ModEntities.skyLanternBuilder().build());
+        EntityType<com.christmassurvival.entity.HockeyPuckEntity> hockeyPuck = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("hockey_puck"), ModEntities.hockeyPuckBuilder().build());
+        EntityType<com.christmassurvival.entity.CurlingStoneEntity> curlingStone = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE, ChristmasSurvival.id("curling_stone"), ModEntities.curlingStoneBuilder().build());
+        ModEntities.SKY_LANTERN = () -> skyLantern;
+        ModEntities.HOCKEY_PUCK = () -> hockeyPuck;
+        ModEntities.CURLING_STONE = () -> curlingStone;
+
         // Items
         BlockItem stockingItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("christmas_stocking"), new BlockItem(stocking, new Item.Properties()));
         BlockItem wreathItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("christmas_wreath"), new BlockItem(wreath, new Item.Properties()));
@@ -408,6 +621,7 @@ public class ChristmasSurvivalFabric implements ModInitializer {
 
         CursedCoalItem cursedCoal = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("cursed_coal"), ModItems.createCursedCoal());
         SantasLedgerItem ledger = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("santas_ledger"), ModItems.createSantasLedger());
+        com.christmassurvival.item.WinterAlmanacItem winterAlmanac = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("winter_almanac"), ModItems.createWinterAlmanac());
         CandyCaneItem candyCane = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("candy_cane"), ModItems.createCandyCane());
         KrampusHornItem krampusHorn = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("krampus_horn"), ModItems.createKrampusHorn());
         FrostbloomFertilizerItem fertilizer = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("frostbloom_fertilizer"), ModItems.createFrostbloomFertilizer());
@@ -452,6 +666,7 @@ public class ChristmasSurvivalFabric implements ModInitializer {
         ModItems.GOLD_WRAPPING_PAPER = () -> goldWrappingPaper;
         ModItems.CURSED_COAL = () -> cursedCoal;
         ModItems.SANTAS_LEDGER = () -> ledger;
+        ModItems.WINTER_ALMANAC = () -> winterAlmanac;
         ModItems.CANDY_CANE = () -> candyCane;
         IcicleSwordItem icicleSword = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("icicle_sword"), ModItems.createIcicleSword());
         ModItems.ICICLE_SWORD = () -> icicleSword;
@@ -480,6 +695,47 @@ public class ChristmasSurvivalFabric implements ModInitializer {
         ModItems.KRAMPUS_SPAWN_EGG = () -> krampusEgg;
         ModItems.DED_MOROZ_SPAWN_EGG = () -> dedMorozEgg;
         ModItems.POSOKH = () -> posokh;
+
+        // === Wildlife Items ===
+        BlockItem birdFeederItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("bird_feeder"),
+                new BlockItem(birdFeeder, new Item.Properties()));
+        Item festiveFeather = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("festive_feather"),
+                ModItems.createFestiveFeather());
+        Item bullfinchEgg = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("bullfinch_spawn_egg"),
+                new SpawnEggItem(bullfinch, 0xC8342A, 0x4A5260, new Item.Properties()));
+        ModItems.BIRD_FEEDER = () -> birdFeederItem;
+        ModItems.FESTIVE_FEATHER = () -> festiveFeather;
+        ModItems.BULLFINCH_SPAWN_EGG = () -> bullfinchEgg;
+        Item shedAntler = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("shed_antler"),
+                ModItems.createShedAntler());
+        Item reindeerEgg = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("reindeer_spawn_egg"),
+                new SpawnEggItem(reindeer, 0x6D4A32, 0xDCD5CC, new Item.Properties()));
+        ModItems.SHED_ANTLER = () -> shedAntler;
+        ModItems.REINDEER_SPAWN_EGG = () -> reindeerEgg;
+        Item domovoiEgg = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("domovoi_spawn_egg"),
+                new SpawnEggItem(domovoi, 0x8F4E2E, 0xE6C999, new Item.Properties()));
+        Item bannikEgg = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("bannik_spawn_egg"),
+                new SpawnEggItem(bannik, 0x5E8C4A, 0xDCE8EE, new Item.Properties()));
+        ModItems.DOMOVOI_SPAWN_EGG = () -> domovoiEgg;
+        ModItems.BANNIK_SPAWN_EGG = () -> bannikEgg;
+        com.christmassurvival.item.WindUpKeyItem windUpKey = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("wind_up_key"),
+                ModItems.createWindUpKey());
+        com.christmassurvival.item.NutcrackerItem nutcrackerItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("nutcracker"),
+                ModItems.createNutcrackerItem());
+        Item nutcrackerEgg = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("nutcracker_spawn_egg"),
+                new SpawnEggItem(nutcracker, 0xA61E24, 0xE5C158, new Item.Properties()));
+        ModItems.WIND_UP_KEY = () -> windUpKey;
+        ModItems.NUTCRACKER = () -> nutcrackerItem;
+        ModItems.NUTCRACKER_SPAWN_EGG = () -> nutcrackerEgg;
+        BlockItem iceLanternItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("ice_lantern"),
+                new BlockItem(iceLantern, new Item.Properties()));
+        Item frostlightShard = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("frostlight_shard"),
+                ModItems.createFrostlightShard());
+        Item blizzWispEgg = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("blizz_wisp_spawn_egg"),
+                new SpawnEggItem(blizzWisp, 0x3D8AD4, 0xDDF4FF, new Item.Properties()));
+        ModItems.ICE_LANTERN = () -> iceLanternItem;
+        ModItems.FROSTLIGHT_SHARD = () -> frostlightShard;
+        ModItems.BLIZZ_WISP_SPAWN_EGG = () -> blizzWispEgg;
 
         Item unfiredClayMug = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("unfired_clay_mug"), ModItems.createUnfiredClayMug());
         Item ceramicMug = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("ceramic_mug"), ModItems.createCeramicMug());
@@ -645,7 +901,111 @@ public class ChristmasSurvivalFabric implements ModInitializer {
         ModItems.RAW_FISH_CUTLETS = () -> rawFishCutlets;
         ModItems.FISH_CUTLETS = () -> fishCutlets;
 
+        // Cozy Building, Winter Craft & Survival Loops Items
+        com.christmassurvival.item.CarvingChiselItem iceChisel = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("ice_chisel"), ModItems.createIceChisel());
+        com.christmassurvival.item.CarvingChiselItem snowChisel = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("snow_chisel"), ModItems.createSnowChisel());
+        var auroraBrush = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("aurora_brush"), new com.christmassurvival.item.AuroraBrushItem());
+        BlockItem carvedIceLanternItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("carved_ice_lantern"), new BlockItem(carvedIceLantern, new Item.Properties()));
+        com.christmassurvival.item.WinterSculptureItem iceSculptureItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("ice_sculpture"), new com.christmassurvival.item.WinterSculptureItem(iceSculpture, true, new Item.Properties()));
+        com.christmassurvival.item.WinterSculptureItem snowSculptureItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("snow_sculpture"), new com.christmassurvival.item.WinterSculptureItem(snowSculpture, false, new Item.Properties()));
+        BlockItem carvedIceItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("carved_ice"), new BlockItem(carvedIce, new Item.Properties().stacksTo(1)));
+        BlockItem carvedSnowItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("carved_snow"), new BlockItem(carvedSnow, new Item.Properties().stacksTo(1)));
+        BlockItem choppingBlockItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("chopping_block"), new BlockItem(choppingBlock, new Item.Properties()));
+        com.christmassurvival.item.FirewoodItem splitFirewood = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("split_firewood"), ModItems.createSplitFirewood());
+        com.christmassurvival.item.FirewoodItem seasonedFirewood = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("seasoned_firewood"), ModItems.createSeasonedFirewood());
+        com.christmassurvival.item.SkiPolesItem skiPoles = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("ski_poles"), ModItems.createSkiPoles());
+        Item friendlySnowmanEgg = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("friendly_snowman_spawn_egg"),
+                new SpawnEggItem(friendlySnowman, 0xEFF7FF, 0xDF7126, new Item.Properties()));
+        Item winterPeddlerEgg = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("winter_peddler_spawn_egg"),
+                new SpawnEggItem(winterPeddler, 0x7C1C24, 0xE2B84A, new Item.Properties()));
+        BlockItem clementineSaplingItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("clementine_sapling"), new BlockItem(clementineSapling, new Item.Properties()));
+        BlockItem clementineLeavesItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("clementine_leaves"), new BlockItem(clementineLeaves, new Item.Properties()));
+        BlockItem iceCellarBoxItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("ice_cellar_box"), new BlockItem(iceCellarBox, new Item.Properties()));
+        BlockItem greenhouseHeaterItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("greenhouse_heater"), new BlockItem(greenhouseHeater, new Item.Properties()));
+        Item rawKholodets = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("raw_kholodets"), ModItems.createRawKholodets());
+        com.christmassurvival.food.EasternFoodItem kholodets = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("kholodets"), ModItems.createKholodets());
+        com.christmassurvival.food.EasternFoodItem stroganina = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("stroganina"), ModItems.createStroganina());
+        Item plombirMix = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("plombir_mix"), ModItems.createPlombirMix());
+        com.christmassurvival.food.EasternFoodItem plombir = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("plombir"), ModItems.createPlombir());
+
+        ModItems.ICE_CHISEL = () -> iceChisel;
+        ModItems.SNOW_CHISEL = () -> snowChisel;
+        ModItems.AURORA_BRUSH = () -> auroraBrush;
+        ModItems.CARVED_ICE_LANTERN = () -> carvedIceLanternItem;
+        ModItems.ICE_SCULPTURE = () -> iceSculptureItem;
+        ModItems.SNOW_SCULPTURE = () -> snowSculptureItem;
+        ModItems.CARVED_ICE = () -> carvedIceItem;
+        ModItems.CARVED_SNOW = () -> carvedSnowItem;
+        ModItems.CHOPPING_BLOCK = () -> choppingBlockItem;
+        ModItems.SPLIT_FIREWOOD = () -> splitFirewood;
+        ModItems.SEASONED_FIREWOOD = () -> seasonedFirewood;
+        ModItems.SKI_POLES = () -> skiPoles;
+        ModItems.FRIENDLY_SNOWMAN_SPAWN_EGG = () -> friendlySnowmanEgg;
+        ModItems.WINTER_PEDDLER_SPAWN_EGG = () -> winterPeddlerEgg;
+        ModItems.CLEMENTINE_SAPLING = () -> clementineSaplingItem;
+        ModItems.CLEMENTINE_LEAVES = () -> clementineLeavesItem;
+        ModItems.ICE_CELLAR_BOX = () -> iceCellarBoxItem;
+        ModItems.GREENHOUSE_HEATER = () -> greenhouseHeaterItem;
+        ModItems.RAW_KHOLODETS = () -> rawKholodets;
+        ModItems.KHOLODETS = () -> kholodets;
+        ModItems.STROGANINA = () -> stroganina;
+        ModItems.PLOMBIR_MIX = () -> plombirMix;
+        ModItems.PLOMBIR = () -> plombir;
+
+        BlockItem brassGramophoneItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("brass_gramophone"), new BlockItem(brassGramophone, new Item.Properties()));
+        var rWaltz = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("music_roll_sleigh_waltz"), ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.SLEIGH_WALTZ));
+        var rCarol = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("music_roll_winter_bell_carol"), ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.WINTER_BELL_CAROL));
+        var rLullaby = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("music_roll_snowstorm_lullaby"), ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.SNOWSTORM_LULLABY));
+        var rPolka = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("music_roll_hearth_polka"), ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.HEARTH_POLKA));
+        var rChimes = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("music_roll_midnight_chimes"), ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.MIDNIGHT_CHIMES));
+        var rMarch = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("music_roll_toy_soldier_march"), ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.TOY_SOLDIER_MARCH));
+        Item musicDiscChristmasSurvival = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("music_disc_christmas_survival"), ModItems.createChristmasSurvivalDisc());
+        var sparklerItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("sparkler"), ModItems.createSparkler());
+        var handWarmerItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("hand_warmer"), ModItems.createHandWarmer());
+        var crackerItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("christmas_cracker"), ModItems.createChristmasCracker());
+        var skyLanternItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("paper_sky_lantern"), ModItems.createPaperSkyLantern());
+        var hockeyStickItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("hockey_stick"), ModItems.createHockeyStick());
+        var hockeyPuckItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("hockey_puck"), ModItems.createHockeyPuck());
+        BlockItem hockeyGoalItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("hockey_goal"), new BlockItem(hockeyGoal, new Item.Properties()));
+        BlockItem curlingHouseItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("curling_house"), new BlockItem(curlingHouse, new Item.Properties()));
+        var refereeWhistleItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("referee_whistle"), ModItems.createRefereeWhistle());
+        var rinkScraperItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("rink_scraper"), ModItems.createRinkScraper());
+        var curlingRedItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("curling_stone_red"), ModItems.createCurlingStone(0));
+        var curlingBlueItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("curling_stone_blue"), ModItems.createCurlingStone(1));
+        var wishlistItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("wishlist_letter"), ModItems.createWishlistLetter());
+        var deniedItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("denied_letter"), ModItems.createDeniedLetter());
+        BlockItem mailboxItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("festive_mailbox"), new BlockItem(festiveMailbox, new Item.Properties()));
+        BlockItem adventItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("advent_calendar"), new BlockItem(adventCalendar, new Item.Properties()));
+        BlockItem maslenitsaItem = Registry.register(BuiltInRegistries.ITEM, ChristmasSurvival.id("maslenitsa_effigy"), new BlockItem(maslenitsaEffigy, new Item.Properties()));
+        ModItems.BRASS_GRAMOPHONE = () -> brassGramophoneItem;
+        ModItems.MUSIC_ROLL_SLEIGH_WALTZ = () -> rWaltz;
+        ModItems.MUSIC_ROLL_WINTER_BELL_CAROL = () -> rCarol;
+        ModItems.MUSIC_ROLL_SNOWSTORM_LULLABY = () -> rLullaby;
+        ModItems.MUSIC_ROLL_HEARTH_POLKA = () -> rPolka;
+        ModItems.MUSIC_ROLL_MIDNIGHT_CHIMES = () -> rChimes;
+        ModItems.MUSIC_ROLL_TOY_SOLDIER_MARCH = () -> rMarch;
+        ModItems.MUSIC_DISC_CHRISTMAS_SURVIVAL = () -> musicDiscChristmasSurvival;
+        ModItems.SPARKLER = () -> sparklerItem;
+        ModItems.HAND_WARMER = () -> handWarmerItem;
+        ModItems.CHRISTMAS_CRACKER = () -> crackerItem;
+        ModItems.PAPER_SKY_LANTERN = () -> skyLanternItem;
+        ModItems.HOCKEY_STICK = () -> hockeyStickItem;
+        ModItems.HOCKEY_PUCK = () -> hockeyPuckItem;
+        ModItems.HOCKEY_GOAL = () -> hockeyGoalItem;
+        ModItems.CURLING_HOUSE = () -> curlingHouseItem;
+        ModItems.REFEREE_WHISTLE = () -> refereeWhistleItem;
+        ModItems.RINK_SCRAPER = () -> rinkScraperItem;
+        ModItems.CURLING_STONE_RED = () -> curlingRedItem;
+        ModItems.CURLING_STONE_BLUE = () -> curlingBlueItem;
+        ModItems.WISHLIST_LETTER = () -> wishlistItem;
+        ModItems.DENIED_LETTER = () -> deniedItem;
+        ModItems.FESTIVE_MAILBOX = () -> mailboxItem;
+        ModItems.ADVENT_CALENDAR = () -> adventItem;
+        ModItems.MASLENITSA_EFFIGY = () -> maslenitsaItem;
+
         FuelRegistry.INSTANCE.add(cursedCoal, 1600);
+        FuelRegistry.INSTANCE.add(splitFirewood, 350);
+        FuelRegistry.INSTANCE.add(seasonedFirewood, 550);
 
         // Festive wearables (armor materials -> data components -> items)
         FabricWearables.register();
@@ -694,6 +1054,18 @@ public class ChristmasSurvivalFabric implements ModInitializer {
                     ResourceKey.create(Registries.PLACED_FEATURE, ChristmasSurvival.id(name))
             );
         }
+
+        // === Wildlife Spawns ===
+        var birdBiomes = BiomeSelectors.includeByKey(
+                Biomes.SNOWY_TAIGA, Biomes.TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA,
+                Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.SNOWY_PLAINS, Biomes.GROVE, Biomes.WINDSWEPT_FOREST);
+        BiomeModifications.addSpawn(birdBiomes, net.minecraft.world.entity.MobCategory.CREATURE,
+                ModEntities.BULLFINCH.get(), 10, 2, 4);
+        var reindeerBiomes = BiomeSelectors.includeByKey(
+                Biomes.SNOWY_TAIGA, Biomes.SNOWY_PLAINS, Biomes.GROVE,
+                Biomes.ICE_SPIKES, Biomes.SNOWY_SLOPES, Biomes.FROZEN_PEAKS);
+        BiomeModifications.addSpawn(reindeerBiomes, net.minecraft.world.entity.MobCategory.CREATURE,
+                ModEntities.REINDEER.get(), 8, 2, 5);
     }
 
     private void registerNetworking() {
@@ -745,6 +1117,31 @@ public class ChristmasSurvivalFabric implements ModInitializer {
         PayloadTypeRegistry.playC2S().register(com.christmassurvival.network.IceFishingReelPayload.TYPE, com.christmassurvival.network.IceFishingReelPayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.IceFishingReelPayload.TYPE, (payload, context) ->
                 context.server().execute(() -> ServerPacketHandlers.handleIceFishingReel(context.player(), payload)));
+        PayloadTypeRegistry.playC2S().register(com.christmassurvival.network.SelectSculpturePayload.TYPE, com.christmassurvival.network.SelectSculpturePayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.SelectSculpturePayload.TYPE, (payload, context) ->
+                context.server().execute(() -> ServerPacketHandlers.handleSelectSculpture(context.player(), payload)));
+        PayloadTypeRegistry.playC2S().register(com.christmassurvival.network.CarveVoxelPayload.TYPE, com.christmassurvival.network.CarveVoxelPayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.CarveVoxelPayload.TYPE, (payload, context) ->
+                context.server().execute(() -> com.christmassurvival.item.CarvingChiselItem.applyServerCarve(context.player(), payload)));
+        PayloadTypeRegistry.playC2S().register(com.christmassurvival.network.SelectPaintPayload.TYPE, com.christmassurvival.network.SelectPaintPayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.SelectPaintPayload.TYPE, (payload, context) ->
+                context.server().execute(() -> payload.handle(context.player())));
+        PayloadTypeRegistry.playS2C().register(com.christmassurvival.network.SyncMusicShowPayload.TYPE, com.christmassurvival.network.SyncMusicShowPayload.STREAM_CODEC);
+        PayloadTypeRegistry.playS2C().register(com.christmassurvival.network.SyncAdventCalendarPayload.TYPE, com.christmassurvival.network.SyncAdventCalendarPayload.STREAM_CODEC);
+        PayloadTypeRegistry.playS2C().register(com.christmassurvival.network.SyncCelebrationPayload.TYPE, com.christmassurvival.network.SyncCelebrationPayload.STREAM_CODEC);
+        PayloadTypeRegistry.playC2S().register(com.christmassurvival.network.SaveWishlistLetterPayload.TYPE, com.christmassurvival.network.SaveWishlistLetterPayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.SaveWishlistLetterPayload.TYPE, (payload, context) ->
+                context.server().execute(() -> ServerPacketHandlers.handleSaveWishlistLetter(context.player(), payload)));
+        PayloadTypeRegistry.playC2S().register(com.christmassurvival.network.AdventCalendarActionPayload.TYPE, com.christmassurvival.network.AdventCalendarActionPayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.AdventCalendarActionPayload.TYPE, (payload, context) ->
+                context.server().execute(() -> ServerPacketHandlers.handleAdventCalendarAction(context.player(), payload)));
+        PayloadTypeRegistry.playS2C().register(com.christmassurvival.network.SyncSportsMatchPayload.TYPE, com.christmassurvival.network.SyncSportsMatchPayload.STREAM_CODEC);
+        PayloadTypeRegistry.playC2S().register(com.christmassurvival.network.SportsMatchActionPayload.TYPE, com.christmassurvival.network.SportsMatchActionPayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.SportsMatchActionPayload.TYPE, (payload, context) ->
+                context.server().execute(() -> com.christmassurvival.sports.SportsMatchManager.handleAction(context.player(), payload.actionId())));
+        PayloadTypeRegistry.playC2S().register(com.christmassurvival.network.HockeyStickSwingPayload.TYPE, com.christmassurvival.network.HockeyStickSwingPayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(com.christmassurvival.network.HockeyStickSwingPayload.TYPE, (payload, context) ->
+                context.server().execute(() -> com.christmassurvival.item.HockeyStickItem.tryShootPuck(context.player().level(), context.player(), payload.slapshot())));
     }
 
     private void registerEvents() {
@@ -785,8 +1182,11 @@ public class ChristmasSurvivalFabric implements ModInitializer {
             }
         });
 
-        net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, world, hand, hitResult) ->
-                com.christmassurvival.block.GorkaIceBuilder.onUseBlock(player, world, hand, hitResult));
+        net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
+            InteractionResult gorka = com.christmassurvival.block.GorkaIceBuilder.onUseBlock(player, world, hand, hitResult);
+            if (gorka != InteractionResult.PASS) return gorka;
+            return com.christmassurvival.entity.wildlife.FriendlySnowmanBuilder.onUseBlock(player, world, hand, hitResult);
+        });
 
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (player.isSpectator()) return InteractionResult.PASS;
@@ -837,6 +1237,7 @@ public class ChristmasSurvivalFabric implements ModInitializer {
             com.christmassurvival.karma.KarmaTierSync.clear();
             com.christmassurvival.wearable.WearableEffects.clear();
             com.christmassurvival.thermal.ThermalManager.clear();
+            com.christmassurvival.thermal.GreenhouseManager.clear();
         });
 
         ServerTickEvents.END_WORLD_TICK.register(com.christmassurvival.garland.GarlandManager::tickServer);

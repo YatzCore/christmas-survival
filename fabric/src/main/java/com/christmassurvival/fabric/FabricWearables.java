@@ -48,6 +48,14 @@ final class FabricWearables {
         ModDataComponents.FISH_CATCH = () -> fishCatch;
         var cookedFish = component("cooked_fish", ModDataComponents.createCookedFish());
         ModDataComponents.COOKED_FISH = () -> cookedFish;
+        var sparklerTicks = component("sparkler_ticks", ModDataComponents.createSparklerTicks());
+        ModDataComponents.SPARKLER_TICKS = () -> sparklerTicks;
+        var handWarmerTicks = component("hand_warmer_ticks", ModDataComponents.createHandWarmerTicks());
+        ModDataComponents.HAND_WARMER_TICKS = () -> handWarmerTicks;
+        var wishlistData = component("wishlist_data", ModDataComponents.createWishlistData());
+        ModDataComponents.WISHLIST_DATA = () -> wishlistData;
+        var deniedData = component("denied_data", ModDataComponents.createDeniedData());
+        ModDataComponents.DENIED_DATA = () -> deniedData;
 
         var sweaterRecipe = Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, ChristmasSurvival.id("sweater_pattern"),
                 com.christmassurvival.wearable.ModRecipeSerializers.createSweaterPattern());

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "christmassurvival:item/paper_party_crown",
+    "layer1": "christmassurvival:item/paper_party_crown_overlay"
+  }
+}

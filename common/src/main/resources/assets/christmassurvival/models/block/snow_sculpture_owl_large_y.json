@@ -1,0 +1,12 @@
+{
+  "parent": "christmassurvival:block/sculpture/owl_large_y",
+  "textures": {
+    "inlay": "christmassurvival:block/sculpture_inlay",
+    "light": "christmassurvival:block/sculpture_light",
+    "ribbon": "christmassurvival:block/sculpture_ribbon",
+    "amber": "christmassurvival:block/sculpture_amber",
+    "mat": "christmassurvival:block/sculpture_snow",
+    "deep": "christmassurvival:block/sculpture_deep_snow",
+    "particle": "#mat"
+  }
+}

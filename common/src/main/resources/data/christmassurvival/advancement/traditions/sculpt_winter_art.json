@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ice_chisel"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.sculpt_winter_art.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.sculpt_winter_art.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "carve": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "sculpture_carved"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/winter_chisel"
+}

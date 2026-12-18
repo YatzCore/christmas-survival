@@ -1,0 +1,7 @@
+{
+  "type": "christmassurvival:winter_landmark",
+  "landmark": "taiga_izba",
+  "biomes": "#christmassurvival:has_structure/taiga_izba",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

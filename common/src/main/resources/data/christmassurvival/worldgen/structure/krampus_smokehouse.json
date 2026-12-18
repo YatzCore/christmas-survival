@@ -1,0 +1,7 @@
+{
+  "type": "christmassurvival:winter_landmark",
+  "landmark": "krampus_smokehouse",
+  "biomes": "#christmassurvival:has_structure/krampus_smokehouse",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}

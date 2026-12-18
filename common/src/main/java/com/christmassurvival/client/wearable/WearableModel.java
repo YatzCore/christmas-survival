@@ -122,6 +122,14 @@ public final class WearableModel {
             arm.xScale = 0.75f;
             arm.x += right ? 0.25f : -0.25f;
         }
+        if (spec.id().startsWith("hockey_jersey_")) {
+            // The padded third-person sleeve is six pixels wide and reaches the fingertips.
+            // Fit it over the skin layer and stop at the wrist, preserving the stripe UVs.
+            arm.x += (right ? -1f : 1f) * arm.xScale * .20f;
+            arm.xScale *= .80f;
+            arm.zScale = .80f;
+            arm.yScale = .58f;
+        }
     }
 
     /** Draws the whole model; with {@code includeBulbs == false} the bulb parts are skipped. */

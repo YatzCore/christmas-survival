@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:reindeer_tack"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.tame_reindeer.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.tame_reindeer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tame": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "reindeer_tamed"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/bird_feeder_stock"
+}

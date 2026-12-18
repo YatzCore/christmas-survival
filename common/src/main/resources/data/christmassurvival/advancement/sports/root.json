@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ice_fishing_rod"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.tab.sports.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.tab.sports.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/blue_ice.png"
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

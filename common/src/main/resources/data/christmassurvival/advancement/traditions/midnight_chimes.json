@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:sparkler"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.midnight_chimes.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.midnight_chimes.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "toast": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "midnight_chimes_toast"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/sky_lantern"
+}

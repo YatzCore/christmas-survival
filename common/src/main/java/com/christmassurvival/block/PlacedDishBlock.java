@@ -159,6 +159,9 @@ public class PlacedDishBlock extends Block {
             if (spec.onServing() != null && player instanceof ServerPlayer sp) {
                 spec.onServing().accept(sp);
             }
+            if (player instanceof ServerPlayer sp && level instanceof net.minecraft.server.level.ServerLevel sl) {
+                com.christmassurvival.surveillance.SurveillanceTracker.onFeastEaten(sp, sl, pos);
+            }
             SoundEvent sound = spec.drinkSound() ? SoundEvents.GENERIC_DRINK : SoundEvents.GENERIC_EAT;
             level.playSound(null, pos, sound, SoundSource.PLAYERS, 0.8f, 1.05f);
             level.gameEvent(player, GameEvent.EAT, pos);

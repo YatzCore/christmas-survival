@@ -1,0 +1,8 @@
+{
+  "comparator_output": 15,
+  "description": {
+    "translate": "item.christmassurvival.music_disc_christmas_survival.desc"
+  },
+  "length_in_seconds": 333.7,
+  "sound_event": "christmassurvival:music_disc.christmas_survival"
+}

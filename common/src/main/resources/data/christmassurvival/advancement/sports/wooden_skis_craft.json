@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:wooden_skis"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.wooden_skis_craft.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.wooden_skis_craft.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:wooden_skis"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/root"
+}

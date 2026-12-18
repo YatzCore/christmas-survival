@@ -130,6 +130,7 @@ public final class ThermalManager {
                 }
             }
             player.displayClientMessage(Component.translatable("message.christmassurvival.banya_plunge_combo").withStyle(ChatFormatting.GOLD), true);
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.BANYA_PRORUB_COMBO);
         }
 
         applyPlayerStageModifiers(player, state.stage());
@@ -237,6 +238,10 @@ public final class ThermalManager {
             ThermalRules.MobStepResult result = ThermalRules.stepMob(state, exp, DT_10_TICKS);
 
             if (state.crystallized) {
+                mob.setNoGravity(false);
+                mob.setZza(0.0f);
+                mob.setXxa(0.0f);
+                mob.setYya(0.0f);
                 mob.setDeltaMovement(0, Math.min(0, mob.getDeltaMovement().y), 0);
                 mob.getNavigation().stop();
             }

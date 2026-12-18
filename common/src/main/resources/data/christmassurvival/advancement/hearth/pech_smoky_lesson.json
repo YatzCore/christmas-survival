@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:chimney"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.pech_smoky_lesson.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.pech_smoky_lesson.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "smoky": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "pech_smoky"
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/build_pech"
+}

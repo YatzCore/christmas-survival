@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ice_cellar_box"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.ice_cellar_vault.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.ice_cellar_vault.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vault": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "ice_cellar_vault"
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/ice_cellar_crate"
+}

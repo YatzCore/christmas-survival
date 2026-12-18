@@ -35,11 +35,13 @@ public final class WearableMeshes {
             new Spec("krampus_hooves", 0, new String[][]{}, new String[][]{}),
             new Spec("ice_skates", 0, new String[][]{}, new String[][]{}),
             new Spec("snowshoes", 0, new String[][]{}, new String[][]{}),
+            new Spec("wooden_skis", 0, new String[][]{}, new String[][]{}),
             new Spec("cozy_slippers", 0, new String[][]{}, new String[][]{{"ear", "right_leg", "ear_r"}, {"ear", "right_leg", "ear_r2"}, {"ear", "left_leg", "ear_l"}, {"ear", "left_leg", "ear_l2"}}),
             new Spec("ushanka", 0, new String[][]{}, new String[][]{}),
             new Spec("shuba", 0, new String[][]{}, new String[][]{}),
             new Spec("valenki", 0, new String[][]{}, new String[][]{}),
             new Spec("banya_towel", 0, new String[][]{}, new String[][]{}),
+            new Spec("paper_party_crown", 1, new String[][]{}, new String[][]{}),
             new Spec("rudolph_nose", 2, new String[][]{}, new String[][]{}),
             new Spec("knit_scarf", 1, new String[][]{}, new String[][]{{"tail", "body", "tail0"}}),
             new Spec("snow_globe_pendant", 0, new String[][]{}, new String[][]{{"pendant", "body", "pendant"}}),
@@ -51,6 +53,18 @@ public final class WearableMeshes {
             new Spec("light_wrap", 2, new String[][]{{"body", "bulb0"}, {"body", "bulb1"}, {"body", "bulb2"}, {"body", "bulb3"}, {"body", "bulb4"}, {"body", "bulb5"}, {"body", "bulb6"}, {"body", "bulb7"}, {"right_arm", "bulb8"}, {"right_arm", "bulb9"}, {"left_arm", "bulb10"}, {"left_arm", "bulb11"}}, new String[][]{}),
             new Spec("mittens_bare", 1, new String[][]{}, new String[][]{}),
             new Spec("cursed_coal_gloves_bare", 2, new String[][]{}, new String[][]{}),
+            new Spec("hockey_helmet_red", 0, new String[][]{}, new String[][]{}),
+            new Spec("hockey_helmet_blue", 0, new String[][]{}, new String[][]{}),
+            new Spec("hockey_jersey_red", 0, new String[][]{}, new String[][]{}),
+            new Spec("hockey_jersey_blue", 0, new String[][]{}, new String[][]{}),
+            new Spec("hockey_pads_red", 0, new String[][]{}, new String[][]{}),
+            new Spec("hockey_pads_blue", 0, new String[][]{}, new String[][]{}),
+            new Spec("hockey_gloves_red", 0, new String[][]{}, new String[][]{}),
+            new Spec("hockey_gloves_blue", 0, new String[][]{}, new String[][]{}),
+            new Spec("hockey_gloves_red_bare", 0, new String[][]{}, new String[][]{}),
+            new Spec("hockey_gloves_blue_bare", 0, new String[][]{}, new String[][]{}),
+            new Spec("team_flag_red", 0, new String[][]{}, new String[][]{{"tail", "body", "flag_pole", "flag0"}}),
+            new Spec("team_flag_blue", 0, new String[][]{}, new String[][]{{"tail", "body", "flag_pole", "flag0"}}),
     };
 
     private WearableMeshes() {}
@@ -75,11 +89,13 @@ public final class WearableMeshes {
             case "krampus_hooves" -> krampusHooves();
             case "ice_skates" -> iceSkates();
             case "snowshoes" -> snowshoes();
+            case "wooden_skis" -> woodenSkis();
             case "cozy_slippers" -> cozySlippers();
             case "ushanka" -> ushanka();
             case "shuba" -> shuba();
             case "valenki" -> valenki();
             case "banya_towel" -> banyaTowel();
+            case "paper_party_crown" -> paperPartyCrown();
             case "rudolph_nose" -> rudolphNose();
             case "knit_scarf" -> knitScarf();
             case "snow_globe_pendant" -> snowGlobePendant();
@@ -91,6 +107,12 @@ public final class WearableMeshes {
             case "light_wrap" -> lightWrap();
             case "mittens_bare" -> mittensBare();
             case "cursed_coal_gloves_bare" -> cursedCoalGlovesBare();
+            case "hockey_helmet_red", "hockey_helmet_blue" -> hockeyHelmet();
+            case "hockey_jersey_red", "hockey_jersey_blue" -> hockeyJersey();
+            case "hockey_pads_red", "hockey_pads_blue" -> hockeyPads();
+            case "hockey_gloves_red", "hockey_gloves_blue" -> hockeyGloves();
+            case "hockey_gloves_red_bare", "hockey_gloves_blue_bare" -> hockeyGlovesBare();
+            case "team_flag_red", "team_flag_blue" -> teamFlag();
             default -> throw new IllegalArgumentException("Unknown wearable mesh " + id);
         };
     }
@@ -336,6 +358,26 @@ public final class WearableMeshes {
         return LayerDefinition.create(mesh, 64, 32);
     }
 
+    private static LayerDefinition woodenSkis() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create()
+                        .texOffs(0, 0).addBox(-2.0f, 8.2f, -2.0f, 4.0f, 3.0f, 4.0f, new CubeDeformation(0.85f))
+                        .texOffs(0, 10).addBox(-1.6f, 11.0f, -9.8f, 3.2f, 1.0f, 18.8f, CubeDeformation.NONE)
+                        .texOffs(34, 0).addBox(-1.6f, 9.9f, -11.4f, 3.2f, 1.2f, 2.0f, CubeDeformation.NONE),
+                PartPose.offset(-1.9f, 12.0f, 0.0f));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create()
+                        .texOffs(16, 0).addBox(-2.0f, 8.2f, -2.0f, 4.0f, 3.0f, 4.0f, new CubeDeformation(0.85f))
+                        .texOffs(0, 32).addBox(-1.6f, 11.0f, -9.8f, 3.2f, 1.0f, 18.8f, CubeDeformation.NONE)
+                        .texOffs(46, 0).addBox(-1.6f, 9.9f, -11.4f, 3.2f, 1.2f, 2.0f, CubeDeformation.NONE),
+                PartPose.offset(1.9f, 12.0f, 0.0f));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
     private static LayerDefinition cozySlippers() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
@@ -545,6 +587,173 @@ public final class WearableMeshes {
         PartDefinition leftarm = root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(16, 0).addBox(-1.0f, 7.0f, -2.0f, 4.0f, 3.0f, 4.0f, new CubeDeformation(0.35f)).texOffs(48, 0).addBox(-1.0f, 6.0f, -2.0f, 4.0f, 1.0f, 4.0f, new CubeDeformation(0.5f)), PartPose.offset(5.0f, 2.0f, 0.0f));
         PartDefinition rightleg = root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9f, 12.0f, 0.0f));
         PartDefinition leftleg = root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9f, 12.0f, 0.0f));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    private static LayerDefinition paperPartyCrown() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        CubeDeformation thinZ = new CubeDeformation(0.0f, 0.0f, -0.25f);
+        CubeDeformation thinX = new CubeDeformation(-0.25f, 0.0f, 0.0f);
+        CubeDeformation bandZ = new CubeDeformation(0.25f, 0.0f, -0.25f);
+        CubeDeformation bandX = new CubeDeformation(-0.25f, 0.0f, 0.25f);
+        // Hollow, paper-thin folded party crown with stepped zig-zag points around all 4 sides
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
+                // 4 headband walls (outer +-4.75, inner +-4.25, y = -9.4..-7.4)
+                .texOffs(0, 0).addBox(-4.5f, -9.4f, -5.0f, 9.0f, 2.0f, 1.0f, bandZ)
+                .texOffs(20, 0).addBox(-4.5f, -9.4f, 4.0f, 9.0f, 2.0f, 1.0f, bandZ)
+                .texOffs(0, 4).addBox(-5.0f, -9.4f, -4.0f, 1.0f, 2.0f, 8.0f, bandX)
+                .texOffs(18, 4).addBox(4.0f, -9.4f, -4.0f, 1.0f, 2.0f, 8.0f, bandX)
+                // Front zig-zag peaks (with taller royal center spire)
+                .texOffs(0, 15).addBox(-4.5f, -10.4f, -5.0f, 2.0f, 1.0f, 1.0f, thinZ)
+                .texOffs(6, 15).addBox(-4.0f, -11.4f, -5.0f, 1.0f, 1.0f, 1.0f, thinZ)
+                .texOffs(10, 15).addBox(-1.5f, -10.4f, -5.0f, 3.0f, 1.0f, 1.0f, thinZ)
+                .texOffs(18, 15).addBox(-0.5f, -12.4f, -5.0f, 1.0f, 2.0f, 1.0f, thinZ)
+                .texOffs(22, 15).addBox(2.5f, -10.4f, -5.0f, 2.0f, 1.0f, 1.0f, thinZ)
+                .texOffs(28, 15).addBox(3.0f, -11.4f, -5.0f, 1.0f, 1.0f, 1.0f, thinZ)
+                // Back zig-zag peaks
+                .texOffs(0, 19).addBox(-4.5f, -10.4f, 4.0f, 2.0f, 1.0f, 1.0f, thinZ)
+                .texOffs(6, 19).addBox(-4.0f, -11.4f, 4.0f, 1.0f, 1.0f, 1.0f, thinZ)
+                .texOffs(10, 19).addBox(-1.5f, -10.4f, 4.0f, 3.0f, 1.0f, 1.0f, thinZ)
+                .texOffs(18, 19).addBox(-0.5f, -11.4f, 4.0f, 1.0f, 1.0f, 1.0f, thinZ)
+                .texOffs(22, 19).addBox(2.5f, -10.4f, 4.0f, 2.0f, 1.0f, 1.0f, thinZ)
+                .texOffs(28, 19).addBox(3.0f, -11.4f, 4.0f, 1.0f, 1.0f, 1.0f, thinZ)
+                // Right-side zig-zag peaks
+                .texOffs(0, 23).addBox(-5.0f, -10.4f, -3.0f, 1.0f, 1.0f, 2.0f, thinX)
+                .texOffs(6, 23).addBox(-5.0f, -11.4f, -2.5f, 1.0f, 1.0f, 1.0f, thinX)
+                .texOffs(10, 23).addBox(-5.0f, -10.4f, 1.0f, 1.0f, 1.0f, 2.0f, thinX)
+                .texOffs(16, 23).addBox(-5.0f, -11.4f, 1.5f, 1.0f, 1.0f, 1.0f, thinX)
+                // Left-side zig-zag peaks
+                .texOffs(20, 23).addBox(4.0f, -10.4f, -3.0f, 1.0f, 1.0f, 2.0f, thinX)
+                .texOffs(26, 23).addBox(4.0f, -11.4f, -2.5f, 1.0f, 1.0f, 1.0f, thinX)
+                .texOffs(30, 23).addBox(4.0f, -10.4f, 1.0f, 1.0f, 1.0f, 2.0f, thinX)
+                .texOffs(36, 23).addBox(4.0f, -11.4f, 1.5f, 1.0f, 1.0f, 1.0f, thinX),
+                PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9f, 12.0f, 0.0f));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9f, 12.0f, 0.0f));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    private static LayerDefinition hockeyHelmet() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("head", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-4.5f, -9.2f, -4.5f, 9.0f, 5.0f, 9.0f, new CubeDeformation(0.25f))
+                .texOffs(36, 0).addBox(-3.5f, -10.2f, -3.5f, 7.0f, 1.0f, 7.0f, new CubeDeformation(0.20f))
+                .texOffs(0, 15).addBox(-5.2f, -5.0f, -1.5f, 1.0f, 3.0f, 3.0f, CubeDeformation.NONE)
+                .texOffs(8, 15).addBox(4.2f, -5.0f, -1.5f, 1.0f, 3.0f, 3.0f, CubeDeformation.NONE)
+                .texOffs(16, 15).addBox(-4.5f, -5.4f, -5.6f, 9.0f, 4.0f, 1.0f, CubeDeformation.NONE)
+                .texOffs(36, 15).addBox(-2.0f, -1.6f, -5.4f, 4.0f, 1.0f, 2.0f, CubeDeformation.NONE),
+                PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9f, 12.0f, 0.0f));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9f, 12.0f, 0.0f));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    private static LayerDefinition hockeyJersey() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-4.0f, 0.0f, -2.0f, 8.0f, 12.0f, 4.0f, new CubeDeformation(1.05f))
+                .texOffs(0, 18).addBox(-5.8f, -1.4f, -3.0f, 4.0f, 3.0f, 6.0f, new CubeDeformation(0.20f))
+                .texOffs(20, 18).addBox(1.8f, -1.4f, -3.0f, 4.0f, 3.0f, 6.0f, new CubeDeformation(0.20f))
+                .texOffs(40, 18).addBox(-3.0f, -0.8f, -2.0f, 6.0f, 1.0f, 4.0f, new CubeDeformation(1.15f)),
+                PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create()
+                .texOffs(24, 0).addBox(-3.0f, -2.0f, -2.0f, 4.0f, 11.0f, 4.0f, new CubeDeformation(1.0f)),
+                PartPose.offset(-5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create()
+                .texOffs(40, 0).addBox(-1.0f, -2.0f, -2.0f, 4.0f, 11.0f, 4.0f, new CubeDeformation(1.0f)),
+                PartPose.offset(5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9f, 12.0f, 0.0f));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9f, 12.0f, 0.0f));
+        return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    private static LayerDefinition hockeyPads() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(32, 0).addBox(-4.0f, 9.0f, -2.0f, 8.0f, 3.0f, 4.0f, new CubeDeformation(0.65f)),
+                PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-2.0f, 0.0f, -2.0f, 4.0f, 10.0f, 4.0f, new CubeDeformation(0.55f))
+                .texOffs(0, 15).addBox(-2.5f, 2.5f, -3.4f, 5.0f, 9.0f, 2.0f, new CubeDeformation(0.15f)),
+                PartPose.offset(-1.9f, 12.0f, 0.0f));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create()
+                .texOffs(16, 0).addBox(-2.0f, 0.0f, -2.0f, 4.0f, 10.0f, 4.0f, new CubeDeformation(0.55f))
+                .texOffs(16, 15).addBox(-2.5f, 2.5f, -3.4f, 5.0f, 9.0f, 2.0f, new CubeDeformation(0.15f)),
+                PartPose.offset(1.9f, 12.0f, 0.0f));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    private static LayerDefinition hockeyGloves() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-3.0f, 7.0f, -2.0f, 4.0f, 3.0f, 4.0f, new CubeDeformation(1.18f))
+                .texOffs(32, 0).addBox(-3.0f, 5.2f, -2.0f, 4.0f, 2.0f, 4.0f, new CubeDeformation(1.30f)),
+                PartPose.offset(-5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create()
+                .texOffs(16, 0).addBox(-1.0f, 7.0f, -2.0f, 4.0f, 3.0f, 4.0f, new CubeDeformation(1.18f))
+                .texOffs(48, 0).addBox(-1.0f, 5.2f, -2.0f, 4.0f, 2.0f, 4.0f, new CubeDeformation(1.30f)),
+                PartPose.offset(5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9f, 12.0f, 0.0f));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9f, 12.0f, 0.0f));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    private static LayerDefinition hockeyGlovesBare() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-3.0f, 7.0f, -2.0f, 4.0f, 3.0f, 4.0f, new CubeDeformation(0.38f))
+                .texOffs(32, 0).addBox(-3.0f, 5.2f, -2.0f, 4.0f, 2.0f, 4.0f, new CubeDeformation(0.55f)),
+                PartPose.offset(-5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create()
+                .texOffs(16, 0).addBox(-1.0f, 7.0f, -2.0f, 4.0f, 3.0f, 4.0f, new CubeDeformation(0.38f))
+                .texOffs(48, 0).addBox(-1.0f, 5.2f, -2.0f, 4.0f, 2.0f, 4.0f, new CubeDeformation(0.55f)),
+                PartPose.offset(5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9f, 12.0f, 0.0f));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9f, 12.0f, 0.0f));
+        return LayerDefinition.create(mesh, 64, 32);
+    }
+
+    private static LayerDefinition teamFlag() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0f, 0.0f, 0.0f));
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-4.0f, 2.0f, -2.0f, 8.0f, 2.0f, 4.0f, new CubeDeformation(1.18f)),
+                PartPose.offset(0.0f, 0.0f, 0.0f));
+        PartDefinition pole = body.addOrReplaceChild("flag_pole", CubeListBuilder.create()
+                .texOffs(24, 0).addBox(-0.5f, -15.0f, -0.5f, 1.0f, 18.0f, 1.0f, CubeDeformation.NONE)
+                .texOffs(28, 0).addBox(-1.0f, -16.5f, -1.0f, 2.0f, 2.0f, 2.0f, CubeDeformation.NONE),
+                PartPose.offsetAndRotation(2.8f, 3.0f, 3.3f, -0.22f, 0.0f, 0.16f));
+        PartDefinition flag0 = pole.addOrReplaceChild("flag0", CubeListBuilder.create()
+                .texOffs(0, 8).addBox(-0.5f, 0.0f, 0.0f, 1.0f, 6.0f, 5.0f, CubeDeformation.NONE),
+                PartPose.offsetAndRotation(0.0f, -14.5f, 0.5f, 0.0f, 0.0f, 0.0f));
+        flag0.addOrReplaceChild("flag1", CubeListBuilder.create()
+                .texOffs(12, 8).addBox(-0.5f, 0.5f, 0.0f, 1.0f, 4.0f, 4.0f, CubeDeformation.NONE),
+                PartPose.offsetAndRotation(0.0f, 0.5f, 5.0f, 0.0f, 0.0f, 0.0f));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(5.0f, 2.0f, 0.0f));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9f, 12.0f, 0.0f));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9f, 12.0f, 0.0f));
         return LayerDefinition.create(mesh, 64, 32);
     }
 }

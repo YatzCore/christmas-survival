@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:samovar"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.samovar_tea.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.samovar_tea.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tea": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "samovar_tea"
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/pech_lit"
+}

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:pryaniki"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.restore_village_tree.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.restore_village_tree.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "restore": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "restore_village_tree"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/warm_stranger"
+}

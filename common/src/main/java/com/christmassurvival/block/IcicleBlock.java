@@ -92,6 +92,34 @@ public class IcicleBlock extends Block implements Fallable {
 
     // ---------------------------------------------------------------- growth, melting, thaw falls
 
+    /** Local Y offset (0..1) of the hanging icicle tip for a given SIZE (1..3). */
+    public static double tipYOffset(int size) {
+        return switch (size) {
+            case 1 -> 0.53;
+            case 2 -> 0.25;
+            default -> 0.03;
+        };
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (state.getValue(COLUMN)) return;
+        boolean warmLight = level.getBrightness(LightLayer.BLOCK, pos) >= 10;
+        boolean sunnyThaw = level.isDay() && level.getBrightness(LightLayer.SKY, pos) >= 10;
+        boolean springThaw = !ChristmasSeason.isClientSnowAndIceActive();
+        if (!warmLight && !sunnyThaw && !springThaw) return;
+
+        float dripChance = (warmLight || springThaw) ? 0.22f : 0.09f;
+        if (random.nextFloat() >= dripChance) return;
+
+        double tipY = tipYOffset(state.getValue(SIZE));
+        double jx = (random.nextDouble() - 0.5) * 0.14;
+        double jz = (random.nextDouble() - 0.5) * 0.14;
+        level.addParticle(ParticleTypes.DRIPPING_WATER,
+                pos.getX() + 0.5 + jx, pos.getY() + tipY, pos.getZ() + 0.5 + jz,
+                0.0, 0.0, 0.0);
+    }
+
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
         return true;

@@ -411,7 +411,7 @@ public final class HangingGarlandRenderer {
             float wave = (float) Math.sin(anim * 0.11f + (span.id.hashCode() + b) * 1.85f);
             bPulse[b] = 0.5f + 0.5f * wave;
             if (show != null) {
-                LightShow.BulbState st = YolkaShowSequence.bulb(show.kind(), anim - show.startGameTime(), span.chaseStartIndex + b);
+                LightShow.BulbState st = LightShowOverride.bulb(show, anim, span.chaseStartIndex + b);
                 int c = st.rgb();
                 bRgb[b] = new float[]{((c >> 16) & 255) / 255f, ((c >> 8) & 255) / 255f, (c & 255) / 255f};
                 bLevel[b] = st.brightness();
@@ -488,7 +488,7 @@ public final class HangingGarlandRenderer {
             float wave = (float) Math.sin(anim * 0.11f + (span.id.hashCode() + b) * 1.85f);
             bPulse[b] = 0.5f + 0.5f * wave;
             if (show != null) {
-                LightShow.BulbState st = YolkaShowSequence.bulb(show.kind(), anim - show.startGameTime(), span.chaseStartIndex + b);
+                LightShow.BulbState st = LightShowOverride.bulb(show, anim, span.chaseStartIndex + b);
                 int c = st.rgb();
                 bRgb[b] = new float[]{((c >> 16) & 255) / 255f, ((c >> 8) & 255) / 255f, (c & 255) / 255f};
                 bLevel[b] = st.brightness();

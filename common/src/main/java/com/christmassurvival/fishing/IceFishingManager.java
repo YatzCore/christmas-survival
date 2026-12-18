@@ -54,6 +54,23 @@ public final class IceFishingManager {
         byte phase; // 1 = WAITING, 2 = BITE, 3 = TUG
         int timer;
         long lastJigTick;
+        int jigBudget;
+        byte lastDisplay;
+
+        byte displayPhase() {
+            if (phase != SyncIceFishingPayload.PHASE_WAITING) return phase;
+            if (timer <= IceFishingRules.APPROACH_TICKS) return SyncIceFishingPayload.PHASE_APPROACH;
+            if (jigBudget == 0) return SyncIceFishingPayload.PHASE_DRIFT;
+            return level.getGameTime() - lastJigTick >= IceFishingRules.JIG_COOLDOWN_TICKS
+                    ? SyncIceFishingPayload.PHASE_JIG_READY : SyncIceFishingPayload.PHASE_WAITING;
+        }
+
+        void startWait(int slush, boolean seated) {
+            phase = SyncIceFishingPayload.PHASE_WAITING;
+            timer = IceFishingRules.computeBiteTicks(lureLevel, bait, slush, seated, level.random.nextDouble());
+            jigBudget = timer / 6;
+            lastJigTick = level.getGameTime();
+        }
         FishingBait bait;
         FishingLure lure = FishingLure.NONE;
         int waterDepth;
@@ -79,8 +96,9 @@ public final class IceFishingManager {
 
     /** Called when a player Right-Clicks an IceHoleBlock with an IceFishingRodItem. */
     public static void handleHoleClick(ServerPlayer player, BlockPos holePos, ItemStack rod, BlockState holeState) {
-        touch(player);
         Session existing = SESSIONS.get(player.getUUID());
+        // A held reel button repeats use every four ticks, even after the catch has landed.
+        if (!freshRodClick(player) && existing == null) return;
         if (existing != null) {
             if (existing.holePos.equals(holePos)) {
                 interactExisting(player, existing, rod);
@@ -108,14 +126,12 @@ public final class IceFishingManager {
         boolean seated = isSeatedOnIceStool(player);
 
         Session s = new Session(player.getUUID(), level, holePos.immutable());
-        s.phase = SyncIceFishingPayload.PHASE_WAITING;
         s.bait = bait;
         s.lure = lureItem;
         s.waterDepth = depth;
         s.lureLevel = lure;
         s.luckLevel = luck;
-        s.timer = IceFishingRules.computeBiteTicks(lure, bait, slush, seated, level.random.nextDouble());
-        s.lastJigTick = level.getGameTime() - IceFishingRules.JIG_COOLDOWN_TICKS;
+        s.startWait(slush, seated);
         SESSIONS.put(player.getUUID(), s);
 
         swingRodHand(player);
@@ -139,11 +155,12 @@ public final class IceFishingManager {
         LAST_ROD_ACTIVITY.put(player.getUUID(), player.serverLevel().getGameTime());
     }
 
-    /**
-     * Whether a rod click away from a hole may open the tackle screen: only a fresh press, not the repeats of a
-     * button still held from setting the hook or reeling in. Every call counts as rod activity.
-     */
     public static boolean mayOpenTackle(ServerPlayer player) {
+        return freshRodClick(player);
+    }
+
+    /** Require a quiet interval before starting another cast or opening the tackle box. */
+    private static boolean freshRodClick(ServerPlayer player) {
         long now = player.serverLevel().getGameTime();
         Long last = LAST_ROD_ACTIVITY.put(player.getUUID(), now);
         return last == null || now - last >= TACKLE_CLICK_QUIET_TICKS || now < last;
@@ -162,14 +179,17 @@ public final class IceFishingManager {
         // Waiting phase: Shift+Click reels up & cancels; normal click jigs the lure!
         if (player.isShiftKeyDown()) {
             swingRodHand(player);
-            cancel(player);
+            finish(player, SyncIceFishingPayload.RETRIEVED);
             player.serverLevel().playSound(null, s.holePos, SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.PLAYERS, 0.7f, 1.1f);
             return;
         }
         long now = s.level.getGameTime();
         if (now - s.lastJigTick >= IceFishingRules.JIG_COOLDOWN_TICKS) {
+            int saved = IceFishingRules.jigSavings(s.timer, s.jigBudget);
+            if (saved == 0) return;
             s.lastJigTick = now;
-            s.timer = Math.max(12, s.timer - IceFishingRules.JIG_SPEEDUP_TICKS);
+            s.timer -= saved;
+            s.jigBudget -= saved;
             swingRodHand(player);
             updateHoleBobber(s.level, s.holePos, true, false, now, player.getUUID());
             s.level.playSound(null, s.holePos, SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.PLAYERS, 0.35f, 1.45f);
@@ -190,7 +210,7 @@ public final class IceFishingManager {
         IceFishingRules.CatchCategory cat = IceFishingRules.rollCategory(0, depth, bait, true, level.random.nextDouble());
         if (cat != IceFishingRules.CatchCategory.FISH) {
             ItemStack reward = rollNonFish(cat, level.random);
-            launchCatch(player, level, holePos, reward, false, 3);
+            launchCatch(player, level, holePos, reward, false, 3, true);
             return;
         }
 
@@ -216,12 +236,17 @@ public final class IceFishingManager {
         }
 
         ItemStack fish = createFishStack(sp, weight, player.getName().getString());
-        launchCatch(player, level, holePos, fish, IceFishingRules.isTrophy(sp, weight), 4);
+        launchCatch(player, level, holePos, fish, IceFishingRules.isTrophy(sp, weight), 4, true);
     }
 
     public static void setReeling(ServerPlayer player, boolean reeling) {
         Session s = SESSIONS.get(player.getUUID());
         if (s != null && s.phase == SyncIceFishingPayload.PHASE_TUG) {
+            if (s.reeling != reeling && !s.fromTipUp
+                    && s.level.getBlockEntity(s.holePos) instanceof IceHoleBlockEntity hole
+                    && player.getUUID().equals(hole.getActiveAnglerUuid())) {
+                hole.setWinding(reeling);
+            }
             s.reeling = reeling;
             touch(player);
         }
@@ -249,9 +274,10 @@ public final class IceFishingManager {
 
             if (s.phase == SyncIceFishingPayload.PHASE_WAITING) {
                 s.timer--;
-                if (s.timer > 0 && s.timer <= 34) {
+                if (s.timer > 0 && s.displayPhase() != s.lastDisplay) syncClient(player, s);
+                if (s.timer > 0 && s.timer <= IceFishingRules.APPROACH_TICKS) {
                     if (s.timer % 4 == 0) {
-                        double frac = s.timer / 34.0;
+                        double frac = s.timer / (double) IceFishingRules.APPROACH_TICKS;
                         double r = 0.28 * frac;
                         double ang = s.timer * 0.48;
                         double px = s.holePos.getX() + 0.5 + Math.cos(ang) * r;
@@ -274,12 +300,11 @@ public final class IceFishingManager {
                 }
                 if (s.timer <= 0) {
                     // Missed bite window: reset to waiting
-                    s.phase = SyncIceFishingPayload.PHASE_WAITING;
                     ItemStack rodNow = heldRod(player);
                     s.bait = RodTackle.bait(rodNow);
                     s.lure = RodTackle.lure(rodNow);
                     int slush = s.level.getBlockState(s.holePos).getValue(IceHoleBlock.SLUSH);
-                    s.timer = IceFishingRules.computeBiteTicks(s.lureLevel, s.bait, slush, isSeatedOnIceStool(player), s.level.random.nextDouble());
+                    s.startWait(slush, isSeatedOnIceStool(player));
                     updateHoleBobber(s.level, s.holePos, true, false, 0L, player.getUUID());
                     syncClient(player, s);
                 }
@@ -309,10 +334,10 @@ public final class IceFishingManager {
                     ItemStack fish = createFishStack(s.hookedSpecies, s.hookedWeightKg, player.getName().getString());
                     boolean trophy = IceFishingRules.isTrophy(s.hookedSpecies, s.hookedWeightKg);
                     int xp = trophy ? (s.fromTipUp ? 12 : 16) : (s.fromTipUp ? 6 : 8);
-                    launchCatch(player, s.level, s.holePos, fish, trophy, xp);
+                    launchCatch(player, s.level, s.holePos, fish, trophy, xp, s.fromTipUp);
                     damageHeldRod(player, s);
                     updateHoleBobber(s.level, s.holePos, false, false, 0L, null);
-                    Services.PLATFORM.sendToPlayer(player, SyncIceFishingPayload.NONE);
+                    Services.PLATFORM.sendToPlayer(player, s.fromTipUp ? SyncIceFishingPayload.NONE : SyncIceFishingPayload.RETRIEVED);
                     touch(player);
                     it.remove();
                 } else if (outcome == IceFishingRules.TugOutcome.SNAPPED || outcome == IceFishingRules.TugOutcome.ESCAPED) {
@@ -385,12 +410,12 @@ public final class IceFishingManager {
             xp = s.hookedCategory == IceFishingRules.CatchCategory.TREASURE ? 10 : 2;
         }
 
-        launchCatch(player, s.level, s.holePos, reward, trophy, xp);
+        launchCatch(player, s.level, s.holePos, reward, trophy, xp, s.fromTipUp);
         damageHeldRod(player, s);
         updateHoleBobber(s.level, s.holePos, false, false, 0L, null);
         SESSIONS.remove(player.getUUID());
         touch(player);
-        Services.PLATFORM.sendToPlayer(player, SyncIceFishingPayload.NONE);
+        Services.PLATFORM.sendToPlayer(player, SyncIceFishingPayload.RETRIEVED);
     }
 
     private static ItemStack createFishStack(WinterFishSpecies species, float weightKg, String anglerName) {
@@ -428,7 +453,7 @@ public final class IceFishingManager {
     }
 
     private static void launchCatch(ServerPlayer player, ServerLevel level, BlockPos holePos,
-                                    ItemStack reward, boolean trophy, int xp) {
+                                    ItemStack reward, boolean trophy, int xp, boolean fromTipUp) {
         double sx = holePos.getX() + 0.5;
         double sy = holePos.getY() + 1.05;
         double sz = holePos.getZ() + 0.5;
@@ -452,6 +477,20 @@ public final class IceFishingManager {
         } else if (data != null) {
             player.displayClientMessage(Component.translatable("message.christmassurvival.caught_fish",
                     reward.getHoverName(), data.formattedWeight()).withStyle(ChatFormatting.AQUA), true);
+        }
+        if (fromTipUp) {
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.ZHERLITSA_CAUGHT);
+        }
+        if (data != null) {
+            String fishEvent = null;
+            if (ModItems.PERCH != null && reward.is(ModItems.PERCH.get())) fishEvent = com.christmassurvival.registry.ModCriteriaTriggers.FISH_CAUGHT_PERCH;
+            else if (ModItems.FROST_SMELT != null && reward.is(ModItems.FROST_SMELT.get())) fishEvent = com.christmassurvival.registry.ModCriteriaTriggers.FISH_CAUGHT_FROST_SMELT;
+            else if (ModItems.PIKE != null && reward.is(ModItems.PIKE.get())) fishEvent = com.christmassurvival.registry.ModCriteriaTriggers.FISH_CAUGHT_PIKE;
+            else if (ModItems.BURBOT != null && reward.is(ModItems.BURBOT.get())) fishEvent = com.christmassurvival.registry.ModCriteriaTriggers.FISH_CAUGHT_BURBOT;
+            else if (ModItems.STURGEON != null && reward.is(ModItems.STURGEON.get())) fishEvent = com.christmassurvival.registry.ModCriteriaTriggers.FISH_CAUGHT_STURGEON;
+            if (fishEvent != null) {
+                com.christmassurvival.advancement.WinterEventTrigger.award(player, fishEvent);
+            }
         }
     }
 
@@ -515,17 +554,22 @@ public final class IceFishingManager {
         String spId = s.hookedSpecies != null ? s.hookedSpecies.id() : "";
         String baitId = s.bait != null ? s.bait.id() : FishingBait.NONE.id();
         String lureId = s.lure != null ? s.lure.id() : FishingLure.NONE.id();
+        s.lastDisplay = s.displayPhase();
         Services.PLATFORM.sendToPlayer(player, new SyncIceFishingPayload(
-                true, s.phase, prog, tens, surg, spId, s.holePos, s.waterDepth, baitId, lureId));
+                true, s.lastDisplay, prog, tens, surg, spId, s.holePos, s.waterDepth, baitId, lureId));
     }
 
     public static void cancel(ServerPlayer player) {
+        finish(player, SyncIceFishingPayload.NONE);
+    }
+
+    private static void finish(ServerPlayer player, SyncIceFishingPayload end) {
         if (player == null) return;
         Session s = SESSIONS.remove(player.getUUID());
         if (s != null) {
             touch(player);
             updateHoleBobber(s.level, s.holePos, false, false, 0L, null);
-            Services.PLATFORM.sendToPlayer(player, SyncIceFishingPayload.NONE);
+            Services.PLATFORM.sendToPlayer(player, end);
         }
     }
 

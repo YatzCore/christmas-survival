@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:thin_ice"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.shove_thin_ice.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.shove_thin_ice.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "shove": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "shove_into_thin_ice"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/petty_theft"
+}

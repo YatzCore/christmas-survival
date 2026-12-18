@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "christmassurvival:shed_antler"
+    },
+    {
+      "item": "christmassurvival:shed_antler"
+    },
+    {
+      "item": "christmassurvival:rudolph_nose"
+    },
+    {
+      "item": "minecraft:saddle"
+    }
+  ],
+  "result": {
+    "id": "christmassurvival:reindeer_tack",
+    "count": 1
+  }
+}

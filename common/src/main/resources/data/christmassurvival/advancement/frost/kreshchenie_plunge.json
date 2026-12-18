@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ice_lantern"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.kreshchenie_plunge.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.kreshchenie_plunge.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "plunge": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "kreshchenie_plunge"
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/banya_prorub"
+}

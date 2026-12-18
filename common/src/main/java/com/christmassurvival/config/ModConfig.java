@@ -56,12 +56,20 @@ public final class ModConfig {
     public boolean modChestLoot = true;
     /** Newly generated villages are decorated: a lit fir tree by the bell, wreaths and lights over the doors. */
     public boolean festiveVillages = true;
+    /** Villagers wear cozy winter hats & scarves during the winter season. */
+    public boolean villagerWinterWardrobe = true;
+    /** Winter Peddlers (Korobeinik) visit in calm weather and run cozy cottages in select villages. */
+    public boolean winterPeddlerEnabled = true;
 
     // Realistic Snow & Ice Physics
     public boolean realisticSnowPhysics = true;
     public boolean realisticIcePhysics = true;
     public boolean hangingIciclesEnabled = true;
     public boolean snowyLeavesEnabled = true;
+    /** Whether snowfall accumulates on frozen lake ice outside active hockey/curling rinks. */
+    public boolean snowOnLakeIce = true;
+    /** Give new players one illustrated Winter Almanac on first world join. */
+    public boolean giveAlmanacOnFirstJoin = true;
 
     // Festive Wearables
     public boolean wearableEffectsEnabled = true;

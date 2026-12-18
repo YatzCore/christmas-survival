@@ -114,6 +114,7 @@ public final class DeliveryManager {
             player.displayClientMessage(
                     Component.translatable("message.christmassurvival.pech_warm_wake").withStyle(ChatFormatting.GOLD),
                     true);
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.PECH_SLEEP);
         }
         PlayerKarmaRecord record = KarmaManager.getRecord(player);
         if (!record.isPendingMorningDelivery()) return;
@@ -171,6 +172,7 @@ public final class DeliveryManager {
         RandomSource rand = level.random;
         boolean placedAny = false;
         int bonusRolls = com.christmassurvival.wearable.WearableLoot.giftBonusRolls(player, tier.isNaughty());
+        WishlistTheme wishedTheme = consumeNearbyWishlist(level, player, anchor);
 
         BlockPos plateCenter = anchor != null ? anchor.pos() : player.blockPosition();
         if (consumeMilkAndCookiesPlateNear(level, plateCenter, ModConfig.get().treeSearchRadius)) {
@@ -218,6 +220,7 @@ public final class DeliveryManager {
                     giftBe.setTreeBonus(true);
                     giftBe.setDecorationBonuses(baubles, ornaments, garland, grandStar);
                     giftBe.setBonusRolls(bonusRolls);
+                    if (wishedTheme != null) giftBe.setWishlistTheme(wishedTheme);
                 }
                 level.sendParticles(ParticleTypes.END_ROD, giftPos.getX() + 0.5, giftPos.getY() + 0.6, giftPos.getZ() + 0.5, 16, 0.35, 0.35, 0.35, 0.04);
                 placedAny = true;
@@ -245,6 +248,7 @@ public final class DeliveryManager {
                     giftBe.setTier(tier);
                     giftBe.setTreeBonus(false);
                     giftBe.setBonusRolls(bonusRolls);
+                    if (wishedTheme != null) giftBe.setWishlistTheme(wishedTheme);
                 }
             } else {
                 for (ItemStack item : GiftLootTable.rollLoot(tier, false, false, false, false, false, bonusRolls, rand)) {
@@ -258,6 +262,10 @@ public final class DeliveryManager {
                 ? "message.christmassurvival.delivery_saint"
                 : (tier == KarmaTier.NICE ? "message.christmassurvival.delivery_nice" : "message.christmassurvival.delivery_neutral");
         player.sendSystemMessage(Component.translatable(msgKey).withStyle(tier.getChatColor()));
+        if (wishedTheme != null && !tier.isNaughty()) {
+            player.sendSystemMessage(Component.translatable("message.christmassurvival.wishlist_fulfilled",
+                    Component.translatable(wishedTheme.translationKey())).withStyle(ChatFormatting.GOLD));
+        }
     }
 
     /**
@@ -341,6 +349,64 @@ public final class DeliveryManager {
         player.sendSystemMessage(Component.translatable("message.christmassurvival.delivery_coal").withStyle(ChatFormatting.RED));
         KarmaManager.maybeSendSniperGlint(player, true);
         KarmaManager.recordDeed(player, DeedType.DEBT_PAID_COAL);
+        deliverComplianceDenial(player);
+    }
+
+    @Nullable
+    private static WishlistTheme consumeNearbyWishlist(ServerLevel level, ServerPlayer player, @Nullable AnchorResult anchor) {
+        if (anchor != null && anchor.isTree()
+                && level.getBlockEntity(anchor.pos()) instanceof ChristmasTreeBlockEntity treeBe) {
+            WishlistTheme w = treeBe.consumeTreeWish(player.getUUID());
+            if (w != null) return w;
+        }
+        com.christmassurvival.block.FestiveMailboxBlockEntity box = findNearestMailbox(level, player.blockPosition(), 24);
+        if (box != null) {
+            return box.consumeWishFor(player.getUUID());
+        }
+        return null;
+    }
+
+    @Nullable
+    private static com.christmassurvival.block.FestiveMailboxBlockEntity findNearestMailbox(ServerLevel level, BlockPos center, int radius) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        com.christmassurvival.block.FestiveMailboxBlockEntity best = null;
+        double bestSq = Double.MAX_VALUE;
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                for (int dy = -6; dy <= 6; dy++) {
+                    cursor.set(center.getX() + dx, center.getY() + dy, center.getZ() + dz);
+                    if (level.getBlockEntity(cursor) instanceof com.christmassurvival.block.FestiveMailboxBlockEntity box) {
+                        double dSq = cursor.distSqr(center);
+                        if (dSq < bestSq) {
+                            bestSq = dSq;
+                            best = box;
+                        }
+                    }
+                }
+            }
+        }
+        return best;
+    }
+
+    private static void deliverComplianceDenial(ServerPlayer player) {
+        if (ModItems.DENIED_LETTER == null || com.christmassurvival.wearable.ModDataComponents.DENIED_DATA == null) return;
+        ServerLevel level = player.serverLevel();
+        com.christmassurvival.block.FestiveMailboxBlockEntity mailbox = findNearestMailbox(level, player.blockPosition(), 24);
+        WishlistTheme consumed = mailbox != null ? mailbox.consumeWishFor(player.getUUID()) : null;
+        if (mailbox == null && consumed == null && level.random.nextFloat() > 0.45f) return;
+
+        PlayerKarmaRecord record = KarmaManager.getRecord(player);
+        int invoice = 1000 + Math.floorMod(player.getUUID().hashCode() ^ (int) level.getGameTime(), 8999);
+        DeniedData data = WishlistMailRules.buildDeniedData(record, player.getScoreboardName(), invoice);
+        ItemStack letter = new ItemStack(ModItems.DENIED_LETTER.get());
+        letter.set(com.christmassurvival.wearable.ModDataComponents.DENIED_DATA.get(), data);
+
+        if (mailbox != null) {
+            mailbox.addDeniedReply(letter);
+            player.sendSystemMessage(Component.translatable("message.christmassurvival.denied_mailed").withStyle(ChatFormatting.RED));
+        } else {
+            Block.popResource(level, player.blockPosition(), letter);
+        }
     }
 
     private static void launchRaid(ServerPlayer player, boolean includeKrampus) {

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:curling_house"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.curling_end.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.curling_end.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "score": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "curling_end_scored"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/curling_throw"
+}

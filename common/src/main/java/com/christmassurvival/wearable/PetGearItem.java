@@ -48,10 +48,13 @@ public class PetGearItem extends Item {
     }
 
     public static boolean fits(Kind kind, EntityType<?> type) {
+        boolean isReindeer = com.christmassurvival.registry.ModEntities.REINDEER != null
+                && type == com.christmassurvival.registry.ModEntities.REINDEER.get();
         return switch (kind) {
             case COLLAR -> type == EntityType.WOLF || type == EntityType.CAT;
-            case TACK -> type == EntityType.HORSE || type == EntityType.DONKEY || type == EntityType.MULE;
-            case HARNESS, DOG_COSTUME -> type == EntityType.WOLF;
+            case TACK -> type == EntityType.HORSE || type == EntityType.DONKEY || type == EntityType.MULE || isReindeer;
+            case HARNESS -> type == EntityType.WOLF || isReindeer;
+            case DOG_COSTUME -> type == EntityType.WOLF;
             case CAT_COSTUME -> type == EntityType.CAT;
         };
     }
@@ -60,6 +63,9 @@ public class PetGearItem extends Item {
         if (entity instanceof TamableAnimal t) return t.isTame() && t.isOwnedBy(player);
         if (entity instanceof AbstractHorse h) {
             return h.isTamed() && (h.getOwnerUUID() == null || h.getOwnerUUID().equals(player.getUUID()));
+        }
+        if (entity instanceof com.christmassurvival.entity.wildlife.WildReindeerEntity r) {
+            return r.isTamed() && (r.getOwnerUUID() == null || r.getOwnerUUID().equals(player.getUUID()));
         }
         return false;
     }

@@ -1,0 +1,8 @@
+{"parent":"minecraft:block/block","elements":[
+{"from":[3.0,0.0,1.0],"to":[4.0,2.0,2.0],"faces":{"east":{"texture":"#mat"}}},
+{"from":[4.0,0.0,0.0],"to":[5.0,2.0,1.0],"faces":{"east":{"texture":"#mat"}}},
+{"from":[0.0,1.0,0.0],"to":[5.0,2.0,1.0],"faces":{"up":{"texture":"#mat"}}},
+{"from":[0.0,1.0,1.0],"to":[4.0,2.0,2.0],"faces":{"up":{"texture":"#mat"}}},
+{"from":[0.0,0.0,1.0],"to":[4.0,2.0,2.0],"faces":{"south":{"texture":"#mat"}}},
+{"from":[4.0,0.0,0.0],"to":[5.0,2.0,1.0],"faces":{"south":{"texture":"#mat"}}}
+]}

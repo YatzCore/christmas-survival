@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:kamenka"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.tab.frost.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.tab.frost.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/packed_ice.png"
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

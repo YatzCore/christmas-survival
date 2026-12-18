@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:santa_sleigh"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.fly_santa_sleigh.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.fly_santa_sleigh.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fly": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "fly_santa_sleigh"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/troika"
+}

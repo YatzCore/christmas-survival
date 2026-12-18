@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:nettle_venik"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.all_veniks.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.all_veniks.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "item_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:venik"
+            ]
+          }
+        ]
+      }
+    },
+    "item_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:oak_venik"
+            ]
+          }
+        ]
+      }
+    },
+    "item_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:nettle_venik"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/craft_venik",
+  "requirements": [
+    [
+      "item_0"
+    ],
+    [
+      "item_1"
+    ],
+    [
+      "item_2"
+    ]
+  ]
+}

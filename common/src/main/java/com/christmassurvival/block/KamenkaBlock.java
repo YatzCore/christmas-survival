@@ -121,7 +121,7 @@ public class KamenkaBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof KamenkaBlockEntity be)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
         int fuel = fuelTicksFor(stack);
-        if (fuel > 0 && be.addFuel(fuel)) {
+        if (fuel > 0 && be.addFuel(fuel, com.christmassurvival.thermal.FirewoodRules.isSeasonedFirewood(stack))) {
             if (!player.getAbilities().instabuild) stack.shrink(1);
             level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.65f, 1.05f);
             boolean white = ChimneyBlock.traceStove(level, pos).draught().good;
@@ -205,12 +205,14 @@ public class KamenkaBlock extends BaseEntityBlock {
         }
     }
 
-    private static int fuelTicksFor(ItemStack stack) {
+    public static int fuelTicksFor(ItemStack stack) {
         if (stack.isEmpty()) return 0;
+        int wood = com.christmassurvival.thermal.FirewoodRules.firewoodFuelTicks(stack);
+        if (wood > 0) return wood;
         if (stack.is(Items.COAL) || stack.is(Items.CHARCOAL) || (ModItems.CURSED_COAL != null && stack.is(ModItems.CURSED_COAL.get()))) {
             return 2400;
         }
-        if (stack.is(ItemTags.LOGS_THAT_BURN)) return 600;
+        if (com.christmassurvival.thermal.FirewoodRules.isChoppableLog(stack)) return 600;
         if (stack.is(ItemTags.PLANKS)) return 400;
         return 0;
     }

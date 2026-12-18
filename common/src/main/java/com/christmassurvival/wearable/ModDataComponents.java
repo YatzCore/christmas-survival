@@ -23,6 +23,14 @@ public final class ModDataComponents {
     public static Supplier<DataComponentType<com.christmassurvival.fishing.FishCatchData>> FISH_CATCH;
     /** Species, weight, trophy, angler, and cure mode preserved on cooked/cured winter fish. */
     public static Supplier<DataComponentType<com.christmassurvival.fishing.CookedFishData>> COOKED_FISH;
+    /** Remaining burn ticks on a lit Sparkler. */
+    public static Supplier<DataComponentType<Integer>> SPARKLER_TICKS;
+    /** Remaining ember heat ticks on a Brass Hand Warmer. */
+    public static Supplier<DataComponentType<Integer>> HAND_WARMER_TICKS;
+    /** Signed theme and note on a Wishlist Letter. */
+    public static Supplier<DataComponentType<com.christmassurvival.delivery.WishlistData>> WISHLIST_DATA;
+    /** Red-stamped compliance denial data on a Denied Letter. */
+    public static Supplier<DataComponentType<com.christmassurvival.delivery.DeniedData>> DENIED_DATA;
 
     private ModDataComponents() {}
 
@@ -90,6 +98,34 @@ public final class ModDataComponents {
         return DataComponentType.<com.christmassurvival.fishing.CookedFishData>builder()
                 .persistent(com.christmassurvival.fishing.CookedFishData.CODEC)
                 .networkSynchronized(com.christmassurvival.fishing.CookedFishData.STREAM_CODEC)
+                .build();
+    }
+
+    public static DataComponentType<Integer> createSparklerTicks() {
+        return DataComponentType.<Integer>builder()
+                .persistent(Codec.INT)
+                .networkSynchronized(ByteBufCodecs.VAR_INT)
+                .build();
+    }
+
+    public static DataComponentType<Integer> createHandWarmerTicks() {
+        return DataComponentType.<Integer>builder()
+                .persistent(Codec.INT)
+                .networkSynchronized(ByteBufCodecs.VAR_INT)
+                .build();
+    }
+
+    public static DataComponentType<com.christmassurvival.delivery.WishlistData> createWishlistData() {
+        return DataComponentType.<com.christmassurvival.delivery.WishlistData>builder()
+                .persistent(com.christmassurvival.delivery.WishlistData.CODEC)
+                .networkSynchronized(com.christmassurvival.delivery.WishlistData.STREAM_CODEC)
+                .build();
+    }
+
+    public static DataComponentType<com.christmassurvival.delivery.DeniedData> createDeniedData() {
+        return DataComponentType.<com.christmassurvival.delivery.DeniedData>builder()
+                .persistent(com.christmassurvival.delivery.DeniedData.CODEC)
+                .networkSynchronized(com.christmassurvival.delivery.DeniedData.STREAM_CODEC)
                 .build();
     }
 }

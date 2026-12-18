@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:santa_hat"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.tier_saint.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.tier_saint.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tier": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "tier_saint"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/morozko_trial"
+}

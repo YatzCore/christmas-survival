@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:tip_up"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.zherlitsa.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.zherlitsa.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "catch": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "zherlitsa_caught"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/ice_hole"
+}

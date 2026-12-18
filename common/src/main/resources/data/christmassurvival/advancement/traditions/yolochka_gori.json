@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:christmas_lights"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.yolochka_gori.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.yolochka_gori.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "shout": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "yolochka_gori"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/star_topper"
+}

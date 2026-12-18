@@ -42,11 +42,22 @@ public final class ModWearables {
             p -> p.component(DataComponents.DYED_COLOR, new DyedItemColor(0xB3312C, true)));
     public static final Ref<WearableItem> ICE_SKATES = armor("ice_skates", ArmorStats.FROST, ArmorItem.Type.BOOTS, WearableSet.NONE, 3, p -> p);
     public static final Ref<WearableItem> SNOWSHOES = armor("snowshoes", ArmorStats.FROST, ArmorItem.Type.BOOTS, WearableSet.NONE, 2, p -> p);
+    public static final Ref<WearableItem> WOODEN_SKIS = armor("wooden_skis", ArmorStats.FROST, ArmorItem.Type.BOOTS, WearableSet.NONE, 2, p -> p);
     public static final Ref<WearableItem> COZY_SLIPPERS = armor("cozy_slippers", ArmorStats.KNIT, ArmorItem.Type.BOOTS, WearableSet.NONE, 3, p -> p);
     public static final Ref<WearableItem> USHANKA = armor("ushanka", ArmorStats.FUR, ArmorItem.Type.HELMET, WearableSet.NONE, 2, p -> p);
     public static final Ref<WearableItem> SHUBA = armor("shuba", ArmorStats.FUR, ArmorItem.Type.CHESTPLATE, WearableSet.NONE, 2, p -> p.rarity(Rarity.UNCOMMON));
     public static final Ref<WearableItem> VALENKI = armor("valenki", ArmorStats.FUR, ArmorItem.Type.BOOTS, WearableSet.NONE, 2, p -> p);
     public static final Ref<WearableItem> BANYA_TOWEL = armor("banya_towel", ArmorStats.LINEN, ArmorItem.Type.LEGGINGS, WearableSet.NONE, 3, p -> p);
+    public static final Ref<WearableItem> PAPER_PARTY_CROWN = armor("paper_party_crown", ArmorStats.KNIT, ArmorItem.Type.HELMET, WearableSet.NONE, 1,
+            p -> p.component(DataComponents.DYED_COLOR, new DyedItemColor(0xE9C46A, true)));
+
+    // --- Pond Hockey Team Gear (Red & Blue) ---------------------------------------------------
+    public static final Ref<WearableItem> HOCKEY_HELMET_RED = armor("hockey_helmet_red", ArmorStats.FROST, ArmorItem.Type.HELMET, WearableSet.NONE, 2, p -> p);
+    public static final Ref<WearableItem> HOCKEY_HELMET_BLUE = armor("hockey_helmet_blue", ArmorStats.FROST, ArmorItem.Type.HELMET, WearableSet.NONE, 2, p -> p);
+    public static final Ref<WearableItem> HOCKEY_JERSEY_RED = armor("hockey_jersey_red", ArmorStats.KNIT, ArmorItem.Type.CHESTPLATE, WearableSet.NONE, 2, p -> p);
+    public static final Ref<WearableItem> HOCKEY_JERSEY_BLUE = armor("hockey_jersey_blue", ArmorStats.KNIT, ArmorItem.Type.CHESTPLATE, WearableSet.NONE, 2, p -> p);
+    public static final Ref<WearableItem> HOCKEY_PADS_RED = armor("hockey_pads_red", ArmorStats.FROST, ArmorItem.Type.LEGGINGS, WearableSet.NONE, 2, p -> p);
+    public static final Ref<WearableItem> HOCKEY_PADS_BLUE = armor("hockey_pads_blue", ArmorStats.FROST, ArmorItem.Type.LEGGINGS, WearableSet.NONE, 2, p -> p);
 
     public static final Ref<SantasSackItem> SANTAS_SACK = register("santas_sack",
             () -> new SantasSackItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
@@ -59,9 +70,13 @@ public final class ModWearables {
             () -> new SnowGlobePendantItem(new Item.Properties().stacksTo(1), TrinketSlot.NECKLACE, 2));
     public static final Ref<TrinketItem> KARMA_BADGE = trinket("karma_badge", TrinketSlot.CHARM, 2, p -> p.rarity(Rarity.UNCOMMON));
     public static final Ref<TrinketItem> KRAMPUS_BELL = trinket("krampus_bell", TrinketSlot.CHARM, 2, p -> p.rarity(Rarity.UNCOMMON));
+    public static final Ref<TrinketItem> TEAM_FLAG_RED = trinket("team_flag_red", TrinketSlot.CHARM, 2, p -> p);
+    public static final Ref<TrinketItem> TEAM_FLAG_BLUE = trinket("team_flag_blue", TrinketSlot.CHARM, 2, p -> p);
     public static final Ref<TrinketItem> MITTENS = trinket("mittens", TrinketSlot.HAND, 2,
             p -> p.component(DataComponents.DYED_COLOR, new DyedItemColor(0xB3312C, true)));
     public static final Ref<TrinketItem> CURSED_COAL_GLOVES = trinket("cursed_coal_gloves", TrinketSlot.HAND, 2, p -> p.rarity(Rarity.UNCOMMON).fireResistant());
+    public static final Ref<TrinketItem> HOCKEY_GLOVES_RED = trinket("hockey_gloves_red", TrinketSlot.HAND, 2, p -> p);
+    public static final Ref<TrinketItem> HOCKEY_GLOVES_BLUE = trinket("hockey_gloves_blue", TrinketSlot.HAND, 2, p -> p);
 
     // --- Pet gear -----------------------------------------------------------------------------
     public static final Ref<PetGearItem> JINGLE_COLLAR = register("jingle_collar",
@@ -164,6 +179,14 @@ public final class ModWearables {
 
         public void bind(Supplier<? extends Item> registered) {
             this.bound = registered;
+        }
+
+        public boolean isBound() {
+            return bound != null;
+        }
+
+        public boolean matches(net.minecraft.world.item.ItemStack stack) {
+            return bound != null && stack != null && !stack.isEmpty() && stack.is(get());
         }
 
         @Override

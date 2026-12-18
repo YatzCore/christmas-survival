@@ -119,6 +119,7 @@ public class PitkaBlock extends BaseEntityBlock {
 
         if (foundCoin && player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
             sp.addEffect(new MobEffectInstance(MobEffects.LUCK, 24000, 0));
+            com.christmassurvival.advancement.WinterEventTrigger.award(sp, com.christmassurvival.registry.ModCriteriaTriggers.PITKA_COIN);
             ItemStack coin = new ItemStack(Items.GOLD_NUGGET);
             if (!sp.getInventory().add(coin)) {
                 sp.drop(coin, false);

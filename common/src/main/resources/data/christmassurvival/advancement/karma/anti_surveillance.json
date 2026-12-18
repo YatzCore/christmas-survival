@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:anti_surveillance_beanie"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.anti_surveillance.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.anti_surveillance.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:anti_surveillance_beanie"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/first_mischief"
+}

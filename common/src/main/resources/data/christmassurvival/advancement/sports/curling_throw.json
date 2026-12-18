@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:curling_stone_red"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.curling_throw.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.curling_throw.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:curling_stone_red",
+              "christmassurvival:curling_stone_blue"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/rink_resurface"
+}

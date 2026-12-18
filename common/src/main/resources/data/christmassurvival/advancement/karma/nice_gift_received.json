@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:wooden_gift_box"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.nice_gift_received.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.nice_gift_received.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "nice_gift_opened"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/tier_nice"
+}

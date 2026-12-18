@@ -92,8 +92,7 @@ public final class WearableRenderer {
     }
 
     /**
-     * First person: hand wearables (gloves, mittens) drawn on the visible arm, after vanilla draws the arm and
-     * sleeve. Vanilla shows no armor in first person, so the bare-arm mesh is used.
+     * Gloves fit the vanilla arm. When playing hockey, also show the sweater ending at the glove cuff.
      */
     public static void renderFirstPersonArm(PoseStack ps, MultiBufferSource buffers, int light,
                                             net.minecraft.client.player.AbstractClientPlayer player,
@@ -103,7 +102,9 @@ public final class WearableRenderer {
         float partialTick = net.minecraft.client.Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
         for (ItemStack stack : WearableQuery.allWorn(player, true)) {
             String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-            WearableModel model = WearableModels.get(id + BARE);
+            boolean jersey = id.startsWith("hockey_jersey_") && SkiAnimation.isRenderingFirstPersonArm()
+                    && com.christmassurvival.client.sports.HockeyAnimation.isHockeyStick(player.getMainHandItem());
+            WearableModel model = WearableModels.get(jersey ? id : id + BARE);
             if (model == null) continue;
             java.util.function.Consumer<WearableModel> poser = m -> m.poseSingleArm(right, arm, isSlim(player));
             poser.accept(model);
@@ -185,11 +186,18 @@ public final class WearableRenderer {
     private static void renderBulbs(PoseStack ps, com.mojang.blaze3d.vertex.VertexConsumer glow, WearableModel model,
                                     UUID link, float time) {
         if (model.bulbCount() == 0) return;
+        com.christmassurvival.lights.LightShowOverride.ActiveShow show = link == null ? null
+                : com.christmassurvival.lights.LightShowOverride.resolveClient(link, null, (long) time);
         LightGroup group = link == null ? null : LightGroupsClient.get(link);
         for (int i = 0; i < model.bulbCount(); i++) {
-            LightShow.BulbState b = group != null
-                    ? LightShow.bulb(group.mode, group.palette(), group.speed, group.brightness / 100f, group.power, time, i)
-                    : LightShow.bulb(LightMode.TWINKLE, CLASSIC, 5, 1f, true, time, i);
+            LightShow.BulbState b;
+            if (show != null) {
+                b = com.christmassurvival.lights.LightShowOverride.bulb(show, time, i);
+            } else if (group != null) {
+                b = LightShow.bulb(group.mode, group.palette(), group.speed, group.brightness / 100f, group.power, time, i);
+            } else {
+                b = LightShow.bulb(LightMode.TWINKLE, CLASSIC, 5, 1f, true, time, i);
+            }
             int r = (int) (((b.rgb() >> 16) & 0xFF) * b.brightness());
             int g = (int) (((b.rgb() >> 8) & 0xFF) * b.brightness());
             int bl = (int) ((b.rgb() & 0xFF) * b.brightness());

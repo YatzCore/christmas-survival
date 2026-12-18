@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:santas_ledger"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.root.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/dark_oak_planks.png"
+  },
+  "criteria": {
+    "ledger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:santas_ledger"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -28,7 +28,8 @@ public final class TrackTrail {
     public enum Style {
         SLED_RUNNER,
         SLEIGH_RUNNER,
-        SKATE_BLADE
+        SKATE_BLADE,
+        SKI_TRACK
     }
 
     public static final class Segment {

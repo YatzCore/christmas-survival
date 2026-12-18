@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:brass_gramophone"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.gramophone_sync.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.gramophone_sync.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "play": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "gramophone_sync"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/garland_symphony"
+}

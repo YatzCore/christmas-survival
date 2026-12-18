@@ -232,11 +232,14 @@ public class PechBlock extends BaseEntityBlock {
         int fuel = fuelTicksFor(stack);
         if (fuel > 0 && hit.getDirection() != Direction.UP) {
             if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
-            if (be.addFuel(fuel)) {
+            if (be.addFuel(fuel, com.christmassurvival.thermal.FirewoodRules.isSeasonedFirewood(stack))) {
                 if (!player.getAbilities().instabuild) stack.shrink(1);
                 level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.7f, 1.0f);
                 if (!be.draught().good) {
                     player.displayClientMessage(Component.translatable("message.christmassurvival.pech_smoky"), true);
+                    com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.PECH_SMOKY);
+                } else {
+                    com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.PECH_LIT);
                 }
             }
             return ItemInteractionResult.CONSUME;   // a full firebox takes no more, but the click is still the stove's
@@ -270,11 +273,13 @@ public class PechBlock extends BaseEntityBlock {
 
     public static int fuelTicksFor(ItemStack stack) {
         if (stack.isEmpty()) return 0;
+        int wood = com.christmassurvival.thermal.FirewoodRules.firewoodFuelTicks(stack);
+        if (wood > 0) return wood;
         if (stack.is(Items.COAL) || stack.is(Items.CHARCOAL) || (ModItems.CURSED_COAL != null && stack.is(ModItems.CURSED_COAL.get()))) {
             return 2400;
         }
         if (stack.is(Items.COAL_BLOCK)) return 14400;
-        if (stack.is(ItemTags.LOGS_THAT_BURN)) return 600;
+        if (com.christmassurvival.thermal.FirewoodRules.isChoppableLog(stack)) return 600;
         if (stack.is(ItemTags.PLANKS)) return 400;
         if (stack.is(Items.STICK)) return 150;
         return 0;

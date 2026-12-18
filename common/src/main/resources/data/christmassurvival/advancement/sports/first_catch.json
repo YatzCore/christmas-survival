@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:perch"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.first_catch.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.first_catch.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "perch": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "fish_caught_perch"
+      }
+    },
+    "smelt": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "fish_caught_frost_smelt"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/ice_hole",
+  "requirements": [
+    [
+      "perch",
+      "smelt"
+    ]
+  ]
+}

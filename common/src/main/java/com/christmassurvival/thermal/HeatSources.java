@@ -49,6 +49,7 @@ public final class HeatSources {
     public static final Heat CHIMNEY_HOT = new Heat(23f, 4.0f);  // active brick chimney carrying hot flue gases
     public static final Heat SOUL_CAMPFIRE = new Heat(22f, 5f);  // the blue flame burns cooler
     public static final Heat BLAST_FURNACE = new Heat(22f, 4f);
+    public static final Heat GREENHOUSE_HEATER = new Heat(18f, 6f); // gentle radiant conservatory radiator stove
     public static final Heat SMOKER = new Heat(18f, 3.5f);
     public static final Heat FURNACE = new Heat(17f, 3.5f);
     public static final Heat SOUL_FIRE = new Heat(15f, 3.5f);
@@ -172,6 +173,7 @@ public final class HeatSources {
             return pipe ? (heat == 2 ? PIPE_HOT : PIPE_WARM) : (heat == 2 ? CHIMNEY_HOT : CHIMNEY_WARM);
         }
         if (ModBlocks.SAMOVAR != null && b == ModBlocks.SAMOVAR.get()) return SAMOVAR;
+        if (ModBlocks.GREENHOUSE_HEATER != null && b == ModBlocks.GREENHOUSE_HEATER.get()) return GREENHOUSE_HEATER;
         if (st.hasProperty(LightPower.PROPERTY) && st.getValue(LightPower.PROPERTY) == LightPower.OFF) return null;
         if (ModBlocks.CHRISTMAS_TREE != null && b == ModBlocks.CHRISTMAS_TREE.get()) return CHRISTMAS_TREE;
         if (st.is(ModBlocks.HEAT_SOURCES)) {

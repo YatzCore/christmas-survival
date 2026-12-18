@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:netherite_snow_shovel"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.candy_coat_frost.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.candy_coat_frost.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:netherite_snow_shovel"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/blizzard_survivor"
+}

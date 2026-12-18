@@ -189,6 +189,9 @@ public class SantaSleighEntity extends SledEntity implements HasCustomInventoryS
             if (driver instanceof ServerPlayer sp) {
                 boolean naughty = KarmaManager.effectiveTier(KarmaManager.getRecord(sp)).isNaughty();
                 if (isNaughtyPilot() != naughty) entityData.set(NAUGHTY_PILOT, naughty);
+                if (tickCount % 5 == 0 && level().noCollision(this, getBoundingBox().move(0.0, -2.0, 0.0))) {
+                    com.christmassurvival.advancement.WinterEventTrigger.award(sp, com.christmassurvival.registry.ModCriteriaTriggers.FLY_SANTA_SLEIGH);
+                }
             }
         }
         super.tick();

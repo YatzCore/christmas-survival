@@ -198,6 +198,10 @@ public final class GiftUnwrapHandler {
             KarmaManager.recordDeed(opener, DeedType.STEAL_GIFT);
         }
 
+        if (!GiftCaptureRules.isNaughtyPayload(payload)
+                && !GiftCaptureRules.isStolenGift(payload, opener.getUUID(), opener.getName().getString())) {
+            com.christmassurvival.advancement.WinterEventTrigger.award(opener, com.christmassurvival.registry.ModCriteriaTriggers.NICE_GIFT_OPENED);
+        }
         // 2. Sender karma (only when opened by a DIFFERENT player)
         if (payload.senderUuid().isEmpty() || GiftCaptureRules.isSelfOpen(payload, opener)) {
             return;

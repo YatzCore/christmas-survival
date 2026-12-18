@@ -26,6 +26,18 @@ public final class ModBlockEntities {
     public static Supplier<BlockEntityType<com.christmassurvival.fishing.IceTentBlockEntity>> ICE_TENT;
     public static Supplier<BlockEntityType<com.christmassurvival.fishing.FishTrophyPlaqueBlockEntity>> FISH_TROPHY_PLAQUE;
     public static Supplier<BlockEntityType<com.christmassurvival.fishing.PlacedCookedFishBlockEntity>> PLACED_COOKED_FISH;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.BirdFeederBlockEntity>> BIRD_FEEDER;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.CarvedVoxelBlockEntity>> CARVED_VOXEL;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.PresetSculptureBlockEntity>> PRESET_SCULPTURE;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.ChoppingBlockEntity>> CHOPPING_BLOCK;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.IceCellarBoxBlockEntity>> ICE_CELLAR_BOX;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.IceCellarPartBlockEntity>> ICE_CELLAR_PART;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.GreenhouseHeaterBlockEntity>> GREENHOUSE_HEATER;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.BrassGramophoneBlockEntity>> BRASS_GRAMOPHONE;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.HockeyGoalBlockEntity>> HOCKEY_GOAL;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.FestiveMailboxBlockEntity>> FESTIVE_MAILBOX;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.AdventCalendarBlockEntity>> ADVENT_CALENDAR;
+    public static Supplier<BlockEntityType<com.christmassurvival.block.MaslenitsaEffigyBlockEntity>> MASLENITSA_EFFIGY;
 
     private ModBlockEntities() {}
 }

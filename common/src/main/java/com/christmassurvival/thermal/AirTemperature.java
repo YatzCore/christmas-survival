@@ -85,10 +85,13 @@ public final class AirTemperature {
             src = Source.SHELTER;
         }
 
-        // in a stove-heated house the stove's own room temperature is the air
+        // in a stove-heated house or conservatory-warmed greenhouse the enclosure's room warmth applies
         float house = PechRooms.roomCAt(level, pos);
-        if (!Float.isNaN(house) && house > c) {
-            c = house;
+        float conservatory = GreenhouseHeaterRooms.roomCAt(level, pos);
+        float enclosed = Float.isNaN(house) ? conservatory
+                : (Float.isNaN(conservatory) ? house : Math.max(house, conservatory));
+        if (!Float.isNaN(enclosed) && enclosed > c) {
+            c = enclosed;
             src = Source.HOUSE;
         }
         float lift = HeatSources.liftAt(level, pos);

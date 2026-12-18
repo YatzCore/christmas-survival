@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "chops=0,has_log=false": {
+      "model": "christmassurvival:block/chopping_block"
+    },
+    "chops=0,has_log=true": {
+      "model": "christmassurvival:block/chopping_block"
+    },
+    "chops=1,has_log=false": {
+      "model": "christmassurvival:block/chopping_block"
+    },
+    "chops=1,has_log=true": {
+      "model": "christmassurvival:block/chopping_block"
+    },
+    "chops=2,has_log=false": {
+      "model": "christmassurvival:block/chopping_block"
+    },
+    "chops=2,has_log=true": {
+      "model": "christmassurvival:block/chopping_block"
+    }
+  }
+}

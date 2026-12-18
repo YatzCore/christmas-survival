@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ice_hole"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.ice_hole.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.ice_hole.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "drill": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "ice_hole_drilled"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/ice_auger"
+}

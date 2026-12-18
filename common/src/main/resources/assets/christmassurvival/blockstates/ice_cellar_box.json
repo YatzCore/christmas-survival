@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "christmassurvival:block/ice_cellar_box"
+    },
+    "formed=true": {
+      "model": "christmassurvival:block/ice_cellar_box"
+    }
+  }
+}

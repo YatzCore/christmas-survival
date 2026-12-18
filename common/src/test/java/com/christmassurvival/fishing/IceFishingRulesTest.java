@@ -6,6 +6,28 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class IceFishingRulesTest {
+    @Test
+    void searchTakesTimeEvenWithPerfectTackleAndConstantJigging() {
+        assertEquals(280, IceFishingRules.computeBiteTicks(0, FishingBait.NONE, 0, false, 0));
+        assertEquals(560, IceFishingRules.computeBiteTicks(0, FishingBait.NONE, 0, false, 1));
+        int fastest = IceFishingRules.computeBiteTicks(3, FishingBait.LIVE_FISH, 0, true, 0);
+        assertTrue(fastest >= 180);
+        assertTrue(IceFishingRules.computeBiteTicks(3, FishingBait.LIVE_FISH, 2, true, 0) > fastest);
+        int remaining = fastest, budget = fastest / 6, elapsed = 0;
+        while (remaining > 0) {
+            remaining--;
+            if (++elapsed % IceFishingRules.JIG_COOLDOWN_TICKS == 0) {
+                int saved = IceFishingRules.jigSavings(remaining, budget);
+                remaining -= saved;
+                budget -= saved;
+            }
+        }
+        assertEquals(fastest - fastest / 6, elapsed);
+        assertEquals(0, IceFishingRules.jigSavings(8, 18));
+        assertEquals(1, IceFishingRules.jigSavings(IceFishingRules.APPROACH_TICKS + 1, 18));
+        assertEquals(0, IceFishingRules.jigSavings(200, 0));
+    }
+
 
     @Test
     void shallowWaterNeverSpawnsDeepSpecies() {

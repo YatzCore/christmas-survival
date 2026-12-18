@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:carved_ice"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.voxel_carver.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.voxel_carver.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "voxel": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "voxel_carved"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/sculpt_winter_art"
+}

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:hockey_stick"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.hockey_stick_craft.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.hockey_stick_craft.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:hockey_stick"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/rink_resurface"
+}

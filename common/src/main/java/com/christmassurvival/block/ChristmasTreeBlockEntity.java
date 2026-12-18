@@ -9,6 +9,7 @@ import com.christmassurvival.tree.OrnamentStyle;
 import com.christmassurvival.tree.StarTier;
 import com.christmassurvival.tree.TreeDecorationSlot;
 import com.christmassurvival.tree.TreeStage;
+import com.christmassurvival.world.VillageTreeRestoration;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -42,9 +43,13 @@ public class ChristmasTreeBlockEntity extends BlockEntity implements LinkableLig
     private TreeStage stage = TreeStage.SMALL;
     private final EnumMap<TreeDecorationSlot, ItemStack> decorations = new EnumMap<>(TreeDecorationSlot.class);
     private boolean masterpieceAwarded = false;
+    // Consumed before awarding the celebration. Ordinary, wild and previously saved trees default to false.
+    private boolean villagePoorTree;
+    @Nullable private java.util.UUID pendingDecorator;
     private boolean fromFlowerPot = false;
     @Nullable
     private java.util.UUID lightGroup;
+    private final java.util.Map<java.util.UUID, com.christmassurvival.delivery.WishlistTheme> treeWishes = new java.util.HashMap<>();
 
     public ChristmasTreeBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CHRISTMAS_TREE.get(), pos, state);
@@ -69,6 +74,7 @@ public class ChristmasTreeBlockEntity extends BlockEntity implements LinkableLig
             if (s.getItem() instanceof TreeDecorationItem d) decorations.put(d.getSlot(), s.copyWithCount(1));
         }
         this.masterpieceAwarded = finished;
+        this.villagePoorTree = !finished;
         setChanged();
     }
 
@@ -184,8 +190,25 @@ public class ChristmasTreeBlockEntity extends BlockEntity implements LinkableLig
         }
 
         updateLitState();
+        if (villagePoorTree && level instanceof ServerLevel serverLevel) {
+            // A linked controller may still be switched off when the last decoration goes on.
+            pendingDecorator = player.getUUID();
+            tryRestore(serverLevel, getBlockState());
+        }
         syncToClients();
         return true;
+    }
+
+    private void tryRestore(ServerLevel level, BlockState state) {
+        if (pendingDecorator == null || !VillageTreeRestoration.ready(villagePoorTree,
+                state.getValue(ChristmasTreeBlock.LIT) && state.getValue(LightPower.PROPERTY) != LightPower.OFF,
+                this::hasDecoration)) return;
+        ServerPlayer player = level.getServer().getPlayerList().getPlayer(pendingDecorator);
+        if (player == null) return;
+        villagePoorTree = false;
+        pendingDecorator = null;
+        setChanged();
+        VillageTreeRestoration.celebrate(level, worldPosition, player);
     }
 
     public ItemStack removeDecoration(TreeDecorationSlot slot) {
@@ -269,6 +292,7 @@ public class ChristmasTreeBlockEntity extends BlockEntity implements LinkableLig
         long time = serverLevel.getGameTime();
         // grown or re-lit trees get new parts: keep them on the controller's power
         if (be.lightGroup != null && time % 20L == 0L) com.christmassurvival.lights.LightApplier.applyMember(serverLevel, pos);
+        if (be.pendingDecorator != null && time % 20L == 0L) be.tryRestore(serverLevel, be.getBlockState());
         // a controller switched off (or to brightness 0) means no warmth, aura or sparkles
         boolean lightsOn = be.hasDecoration(TreeDecorationSlot.LIGHTS)
                 && !(state.hasProperty(LightPower.PROPERTY) && state.getValue(LightPower.PROPERTY) == LightPower.OFF);
@@ -296,13 +320,34 @@ public class ChristmasTreeBlockEntity extends BlockEntity implements LinkableLig
         }
     }
 
+    public void setTreeWish(java.util.UUID playerUuid, com.christmassurvival.delivery.WishlistTheme theme) {
+        treeWishes.put(playerUuid, theme);
+        setChanged();
+    }
+
+    @Nullable
+    public com.christmassurvival.delivery.WishlistTheme consumeTreeWish(java.util.UUID playerUuid) {
+        com.christmassurvival.delivery.WishlistTheme removed = treeWishes.remove(playerUuid);
+        if (removed != null) setChanged();
+        return removed;
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putString("stage", stage.getId());
         tag.putBoolean("masterpieceAwarded", masterpieceAwarded);
+        if (villagePoorTree) tag.putBoolean("villagePoorTree", true);
+        if (pendingDecorator != null) tag.putUUID("pendingDecorator", pendingDecorator);
         tag.putBoolean("fromFlowerPot", fromFlowerPot);
         if (lightGroup != null) tag.putUUID("light_group", lightGroup);
+        if (!treeWishes.isEmpty()) {
+            CompoundTag wishTag = new CompoundTag();
+            for (var e : treeWishes.entrySet()) {
+                wishTag.putString(e.getKey().toString(), e.getValue().id());
+            }
+            tag.put("treeWishes", wishTag);
+        }
 
         CompoundTag decTag = new CompoundTag();
         for (Map.Entry<TreeDecorationSlot, ItemStack> entry : decorations.entrySet()) {
@@ -320,8 +365,20 @@ public class ChristmasTreeBlockEntity extends BlockEntity implements LinkableLig
             this.stage = TreeStage.byId(tag.getString("stage"));
         }
         this.masterpieceAwarded = tag.getBoolean("masterpieceAwarded");
+        this.villagePoorTree = tag.getBoolean("villagePoorTree");
+        this.pendingDecorator = villagePoorTree && tag.hasUUID("pendingDecorator") ? tag.getUUID("pendingDecorator") : null;
         this.fromFlowerPot = tag.getBoolean("fromFlowerPot");
         this.lightGroup = tag.hasUUID("light_group") ? tag.getUUID("light_group") : null;
+        this.treeWishes.clear();
+        if (tag.contains("treeWishes")) {
+            CompoundTag wishTag = tag.getCompound("treeWishes");
+            for (String k : wishTag.getAllKeys()) {
+                try {
+                    this.treeWishes.put(java.util.UUID.fromString(k),
+                            com.christmassurvival.delivery.WishlistTheme.byId(wishTag.getString(k)));
+                } catch (IllegalArgumentException ignored) {}
+            }
+        }
 
         this.decorations.clear();
         CompoundTag decTag = tag.getCompound("decorations");

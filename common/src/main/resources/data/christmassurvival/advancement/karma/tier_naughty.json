@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:krampus_bell"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.tier_naughty.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.tier_naughty.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tier": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "tier_naughty"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/extinguish_village_hearth"
+}

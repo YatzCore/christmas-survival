@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:knit_scarf"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.friendly_snowman.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.friendly_snowman.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "build": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "build_snowman"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/sculpt_winter_art"
+}

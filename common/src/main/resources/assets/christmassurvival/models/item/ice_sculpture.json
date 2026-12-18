@@ -1,0 +1,275 @@
+{
+  "parent": "christmassurvival:block/ice_sculpture_snowflake",
+  "overrides": [
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.0
+      },
+      "model": "christmassurvival:block/ice_sculpture_snowflake"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.015625
+      },
+      "model": "christmassurvival:block/ice_sculpture_swan"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.03125
+      },
+      "model": "christmassurvival:block/ice_sculpture_bear"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.046875
+      },
+      "model": "christmassurvival:block/ice_sculpture_reindeer"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.0625
+      },
+      "model": "christmassurvival:block/ice_sculpture_ded_moroz"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.078125
+      },
+      "model": "christmassurvival:block/ice_sculpture_owl"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.09375
+      },
+      "model": "christmassurvival:block/ice_sculpture_fox"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.109375
+      },
+      "model": "christmassurvival:block/ice_sculpture_hare"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.125
+      },
+      "model": "christmassurvival:block/ice_sculpture_penguin"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.140625
+      },
+      "model": "christmassurvival:block/ice_sculpture_snowman"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.15625
+      },
+      "model": "christmassurvival:block/ice_sculpture_fir"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.171875
+      },
+      "model": "christmassurvival:block/ice_sculpture_gift"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.1875
+      },
+      "model": "christmassurvival:block/ice_sculpture_sleigh"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.203125
+      },
+      "model": "christmassurvival:block/ice_sculpture_cottage"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.21875
+      },
+      "model": "christmassurvival:block/ice_sculpture_gingerbread"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.25
+      },
+      "model": "christmassurvival:item/ice_sculpture_snowflake_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.265625
+      },
+      "model": "christmassurvival:item/ice_sculpture_swan_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.28125
+      },
+      "model": "christmassurvival:item/ice_sculpture_bear_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.296875
+      },
+      "model": "christmassurvival:item/ice_sculpture_reindeer_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.3125
+      },
+      "model": "christmassurvival:item/ice_sculpture_ded_moroz_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.328125
+      },
+      "model": "christmassurvival:item/ice_sculpture_owl_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.34375
+      },
+      "model": "christmassurvival:item/ice_sculpture_fox_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.359375
+      },
+      "model": "christmassurvival:item/ice_sculpture_hare_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.375
+      },
+      "model": "christmassurvival:item/ice_sculpture_penguin_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.390625
+      },
+      "model": "christmassurvival:item/ice_sculpture_snowman_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.40625
+      },
+      "model": "christmassurvival:item/ice_sculpture_fir_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.421875
+      },
+      "model": "christmassurvival:item/ice_sculpture_gift_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.4375
+      },
+      "model": "christmassurvival:item/ice_sculpture_sleigh_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.453125
+      },
+      "model": "christmassurvival:item/ice_sculpture_cottage_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.46875
+      },
+      "model": "christmassurvival:item/ice_sculpture_gingerbread_small"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.5
+      },
+      "model": "christmassurvival:item/ice_sculpture_snowflake_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.515625
+      },
+      "model": "christmassurvival:item/ice_sculpture_swan_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.53125
+      },
+      "model": "christmassurvival:item/ice_sculpture_bear_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.546875
+      },
+      "model": "christmassurvival:item/ice_sculpture_reindeer_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.5625
+      },
+      "model": "christmassurvival:item/ice_sculpture_ded_moroz_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.578125
+      },
+      "model": "christmassurvival:item/ice_sculpture_owl_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.59375
+      },
+      "model": "christmassurvival:item/ice_sculpture_fox_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.609375
+      },
+      "model": "christmassurvival:item/ice_sculpture_hare_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.625
+      },
+      "model": "christmassurvival:item/ice_sculpture_penguin_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.640625
+      },
+      "model": "christmassurvival:item/ice_sculpture_snowman_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.65625
+      },
+      "model": "christmassurvival:item/ice_sculpture_fir_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.671875
+      },
+      "model": "christmassurvival:item/ice_sculpture_gift_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.6875
+      },
+      "model": "christmassurvival:item/ice_sculpture_sleigh_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.703125
+      },
+      "model": "christmassurvival:item/ice_sculpture_cottage_large"
+    },
+    {
+      "predicate": {
+        "christmassurvival:motif": 0.71875
+      },
+      "model": "christmassurvival:item/ice_sculpture_gingerbread_large"
+    }
+  ]
+}

@@ -69,6 +69,31 @@ public final class KarmaManager {
                 playSubtleApprovalCue(player);
             }
         }
+        String deedEvent = switch (deed) {
+            case FEED_WINTER_BIRDS -> com.christmassurvival.registry.ModCriteriaTriggers.FEED_WINTER_BIRDS;
+            case RESTORE_VILLAGE_TREE -> com.christmassurvival.registry.ModCriteriaTriggers.RESTORE_VILLAGE_TREE;
+            case MOROZKO_PASSED -> com.christmassurvival.registry.ModCriteriaTriggers.MOROZKO_PASSED;
+            case CHRISTMAS_EVE_KUTIA -> com.christmassurvival.registry.ModCriteriaTriggers.KUTIA_EVE;
+            case BUILD_SNOWMAN -> com.christmassurvival.registry.ModCriteriaTriggers.BUILD_SNOWMAN;
+            case SHARE_CRACKER -> com.christmassurvival.registry.ModCriteriaTriggers.CRACKER_POPPED;
+            case RELEASE_SKY_LANTERN -> com.christmassurvival.registry.ModCriteriaTriggers.SKY_LANTERN_RELEASED;
+            case NEW_YEAR_TOAST -> com.christmassurvival.registry.ModCriteriaTriggers.MIDNIGHT_CHIMES_TOAST;
+            case CELEBRATE_MASLENITSA -> com.christmassurvival.registry.ModCriteriaTriggers.MASLENITSA_IGNITED;
+            case SHARE_WARM_DRINK -> com.christmassurvival.registry.ModCriteriaTriggers.SHARE_WARM_DRINK;
+            case RESCUE_FROZEN_MOB -> com.christmassurvival.registry.ModCriteriaTriggers.RESCUE_FROZEN_MOB;
+            case REGIFT_FRUITCAKE -> com.christmassurvival.registry.ModCriteriaTriggers.REGIFT_FRUITCAKE;
+            case IMPERSONATE_SANTA -> com.christmassurvival.registry.ModCriteriaTriggers.IMPERSONATE_SANTA;
+            case STEAL_VILLAGE_CROPS, VANDALIZE_VILLAGE, EVICT_VILLAGER, STEAL_GIFT -> com.christmassurvival.registry.ModCriteriaTriggers.PETTY_SIN_RECORDED;
+            default -> null;
+        };
+        if (deedEvent != null) {
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, deedEvent);
+        }
+        if (effectiveDelta > 0) {
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.NICE_DEED_EARNED);
+        } else if (effectiveDelta < 0) {
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.NAUGHTY_DEED_EARNED);
+        }
         return true;
     }
 

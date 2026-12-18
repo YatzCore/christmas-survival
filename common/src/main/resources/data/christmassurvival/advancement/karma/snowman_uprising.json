@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:evil_snowball"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.snowman_uprising.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.snowman_uprising.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:evil_snowball"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/tier_naughty"
+}

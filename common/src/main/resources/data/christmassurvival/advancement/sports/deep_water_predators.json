@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:pike"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.deep_water_predators.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.deep_water_predators.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pike": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "fish_caught_pike"
+      }
+    },
+    "burbot": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "fish_caught_burbot"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/first_catch",
+  "requirements": [
+    [
+      "pike",
+      "burbot"
+    ]
+  ]
+}

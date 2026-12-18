@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ice_fishing_rod"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.all_winter_fish.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.all_winter_fish.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "perch": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "fish_caught_perch"
+      }
+    },
+    "smelt": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "fish_caught_frost_smelt"
+      }
+    },
+    "pike": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "fish_caught_pike"
+      }
+    },
+    "burbot": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "fish_caught_burbot"
+      }
+    },
+    "sturgeon": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "fish_caught_sturgeon"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/deep_water_predators",
+  "requirements": [
+    [
+      "perch"
+    ],
+    [
+      "smelt"
+    ],
+    [
+      "pike"
+    ],
+    [
+      "burbot"
+    ],
+    [
+      "sturgeon"
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:fruitcake"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.regift_fruitcake.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.regift_fruitcake.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cake": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "regift_fruitcake"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/gift_trap"
+}

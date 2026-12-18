@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:bird_feeder"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.bird_feeder_stock.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.bird_feeder_stock.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "feed": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "feed_winter_birds"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/root"
+}

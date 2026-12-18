@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:frostlight_shard"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.slay_blizz_wisp.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.slay_blizz_wisp.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "christmassurvival:blizz_wisp"
+        }
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/ice_lantern"
+}

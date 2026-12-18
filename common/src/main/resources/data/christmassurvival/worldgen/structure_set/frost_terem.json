@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "christmassurvival:frost_terem",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 54,
+    "separation": 24,
+    "salt": 7420649
+  }
+}

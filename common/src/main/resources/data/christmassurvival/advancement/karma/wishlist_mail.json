@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:festive_mailbox"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.wishlist_mail.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.wishlist_mail.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mail": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "wishlist_mailed"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/wishlist_write"
+}

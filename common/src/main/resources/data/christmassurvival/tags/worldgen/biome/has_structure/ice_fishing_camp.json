@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:frozen_river",
+    "minecraft:snowy_beach",
+    "minecraft:taiga",
+    "minecraft:snowy_taiga"
+  ]
+}

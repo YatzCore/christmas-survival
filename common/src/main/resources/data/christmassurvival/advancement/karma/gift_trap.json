@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:player_gift_box"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.gift_trap.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.gift_trap.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trap": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "gift_trap_set"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/petty_theft"
+}

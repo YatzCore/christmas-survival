@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:festive_sapling"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.plant_festive_tree.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.plant_festive_tree.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tree": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "christmassurvival:christmas_tree"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/root"
+}

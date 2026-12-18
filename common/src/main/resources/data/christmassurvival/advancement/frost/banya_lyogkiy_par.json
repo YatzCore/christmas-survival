@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:banya_towel"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.banya_lyogkiy_par.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.banya_lyogkiy_par.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rounds3": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "banya_lyogkiy_par"
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/banya_room"
+}

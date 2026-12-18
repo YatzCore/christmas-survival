@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:split_firewood"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.chop_firewood.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.chop_firewood.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chop": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "chop_firewood"
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/chopping_block"
+}

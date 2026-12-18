@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:cozy_slippers"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.pech_sleep.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.pech_sleep.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sleep": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "pech_sleep"
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/pech_borscht"
+}

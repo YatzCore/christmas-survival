@@ -1,0 +1,12 @@
+{
+  "parent": "christmassurvival:block/sculpture/sleigh_small",
+  "textures": {
+    "inlay": "christmassurvival:block/sculpture_inlay",
+    "light": "christmassurvival:block/sculpture_light",
+    "ribbon": "christmassurvival:block/sculpture_ribbon",
+    "amber": "christmassurvival:block/sculpture_amber",
+    "mat": "christmassurvival:block/sculpture_ice",
+    "deep": "christmassurvival:block/sculpture_deep_ice",
+    "particle": "#mat"
+  }
+}

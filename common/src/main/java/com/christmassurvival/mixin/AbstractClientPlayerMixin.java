@@ -2,6 +2,7 @@ package com.christmassurvival.mixin;
 
 import com.christmassurvival.client.vehicle.SledEffects;
 import com.christmassurvival.client.wearable.IceSkatesClient;
+import com.christmassurvival.client.wearable.SkisClient;
 import com.christmassurvival.vehicle.SledEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -27,7 +28,7 @@ public abstract class AbstractClientPlayerMixin {
             boost = SledEffects.fovBoost(sled.observedVelocity().horizontalDistance());
             if (sled.isBoosting()) boost += 0.04F;
         } else if (self instanceof LocalPlayer lp) {
-            boost = IceSkatesClient.fovBoost(lp);
+            boost = Math.max(IceSkatesClient.fovBoost(lp), SkisClient.fovBoost(lp));
         }
         if (boost <= 1.0F) return;
         float scale = Minecraft.getInstance().options.fovEffectScale().get().floatValue();

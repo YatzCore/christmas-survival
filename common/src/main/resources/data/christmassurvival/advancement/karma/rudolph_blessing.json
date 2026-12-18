@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:rudolph_nose"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.rudolph_blessing.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.rudolph_blessing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:rudolph_nose",
+              "christmassurvival:posokh"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/morozko_trial"
+}

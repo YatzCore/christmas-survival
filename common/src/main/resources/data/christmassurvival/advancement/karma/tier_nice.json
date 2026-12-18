@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:karma_badge"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.tier_nice.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.tier_nice.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tier": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "tier_nice"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/restore_village_tree"
+}

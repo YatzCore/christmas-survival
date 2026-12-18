@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ice_fishing_tent"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.ice_tent.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.ice_tent.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tent": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "christmassurvival:ice_tent"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/ice_hole"
+}

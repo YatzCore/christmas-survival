@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:wind_up_key"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.wind_nutcracker.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.wind_nutcracker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "wind": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "nutcracker_wound"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/befriend_spirit"
+}

@@ -26,6 +26,13 @@ public record SyncIceFishingPayload(
     public static final byte PHASE_WAITING = 1;
     public static final byte PHASE_BITE = 2;
     public static final byte PHASE_TUG = 3;
+    // Display-only stages of the server's waiting phase.
+    public static final byte PHASE_JIG_READY = 4;
+    public static final byte PHASE_DRIFT = 5;
+    public static final byte PHASE_APPROACH = 6;
+    public static final byte PHASE_RETRIEVED = 7;
+    public static final SyncIceFishingPayload RETRIEVED =
+            new SyncIceFishingPayload(false, PHASE_RETRIEVED, 0f, 0f, false, "", BlockPos.ZERO, 0, "none", "none");
 
     public static final SyncIceFishingPayload NONE =
             new SyncIceFishingPayload(false, PHASE_IDLE, 0f, 0f, false, "", BlockPos.ZERO, 0, "none", "none");

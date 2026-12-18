@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:kasha"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.befriend_spirit.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.befriend_spirit.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "befriend": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "befriend_hearth_spirit"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/root"
+}

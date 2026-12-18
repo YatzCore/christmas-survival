@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:smoked_winter_fish"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.preserved_fish.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.preserved_fish.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "item_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:smoked_winter_fish"
+            ]
+          }
+        ]
+      }
+    },
+    "item_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:dried_winter_fish"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/first_catch",
+  "requirements": [
+    [
+      "item_0"
+    ],
+    [
+      "item_1"
+    ]
+  ]
+}

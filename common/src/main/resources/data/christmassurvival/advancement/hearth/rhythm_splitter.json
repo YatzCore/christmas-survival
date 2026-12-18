@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:split_firewood"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.rhythm_splitter.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.rhythm_splitter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rhythm": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "rhythm_chop"
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/chop_firewood"
+}

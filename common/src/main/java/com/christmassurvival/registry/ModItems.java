@@ -44,6 +44,7 @@ public final class ModItems {
 
     public static Supplier<CursedCoalItem> CURSED_COAL;
     public static Supplier<SantasLedgerItem> SANTAS_LEDGER;
+    public static Supplier<com.christmassurvival.item.WinterAlmanacItem> WINTER_ALMANAC;
     public static Supplier<CandyCaneItem> CANDY_CANE;
     public static Supplier<IcicleSwordItem> ICICLE_SWORD;
     public static Supplier<KrampusHornItem> KRAMPUS_HORN;
@@ -75,6 +76,21 @@ public final class ModItems {
     public static Supplier<Item> KRAMPUS_SPAWN_EGG;
     public static Supplier<Item> DED_MOROZ_SPAWN_EGG;
     public static Supplier<com.christmassurvival.item.PosokhItem> POSOKH;
+
+    // Wildlife & Folklore
+    public static Supplier<BlockItem> BIRD_FEEDER;
+    public static Supplier<Item> FESTIVE_FEATHER;
+    public static Supplier<Item> BULLFINCH_SPAWN_EGG;
+    public static Supplier<Item> SHED_ANTLER;
+    public static Supplier<Item> REINDEER_SPAWN_EGG;
+    public static Supplier<Item> DOMOVOI_SPAWN_EGG;
+    public static Supplier<Item> BANNIK_SPAWN_EGG;
+    public static Supplier<com.christmassurvival.item.WindUpKeyItem> WIND_UP_KEY;
+    public static Supplier<com.christmassurvival.item.NutcrackerItem> NUTCRACKER;
+    public static Supplier<Item> NUTCRACKER_SPAWN_EGG;
+    public static Supplier<BlockItem> ICE_LANTERN;
+    public static Supplier<Item> FROSTLIGHT_SHARD;
+    public static Supplier<Item> BLIZZ_WISP_SPAWN_EGG;
 
     // Festive Foods, Warm Drinks & Treats
     public static Supplier<Item> UNFIRED_CLAY_MUG;
@@ -160,6 +176,63 @@ public final class ModItems {
     public static Supplier<Item> RAW_FISH_CUTLETS;
     public static Supplier<com.christmassurvival.food.EasternFoodItem> FISH_CUTLETS;
 
+    // Cozy Building, Winter Craft & Survival Loops
+    public static Supplier<com.christmassurvival.item.CarvingChiselItem> ICE_CHISEL;
+    public static Supplier<com.christmassurvival.item.CarvingChiselItem> SNOW_CHISEL;
+    public static Supplier<com.christmassurvival.item.AuroraBrushItem> AURORA_BRUSH;
+    public static Supplier<BlockItem> CARVED_ICE_LANTERN;
+    public static Supplier<com.christmassurvival.item.WinterSculptureItem> ICE_SCULPTURE;
+    public static Supplier<com.christmassurvival.item.WinterSculptureItem> SNOW_SCULPTURE;
+    public static Supplier<BlockItem> CARVED_ICE;
+    public static Supplier<BlockItem> CARVED_SNOW;
+    public static Supplier<BlockItem> CHOPPING_BLOCK;
+    public static Supplier<com.christmassurvival.item.FirewoodItem> SPLIT_FIREWOOD;
+    public static Supplier<com.christmassurvival.item.FirewoodItem> SEASONED_FIREWOOD;
+    public static Supplier<com.christmassurvival.item.SkiPolesItem> SKI_POLES;
+    public static Supplier<Item> FRIENDLY_SNOWMAN_SPAWN_EGG;
+    public static Supplier<Item> WINTER_PEDDLER_SPAWN_EGG;
+    public static Supplier<BlockItem> CLEMENTINE_SAPLING;
+    public static Supplier<BlockItem> CLEMENTINE_LEAVES;
+    public static Supplier<BlockItem> ICE_CELLAR_BOX;
+    public static Supplier<BlockItem> GREENHOUSE_HEATER;
+
+    // Pillar IV: Rituals, Toys, Ice Sports & Mail
+    public static Supplier<BlockItem> BRASS_GRAMOPHONE;
+    public static Supplier<com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_SLEIGH_WALTZ;
+    public static Supplier<com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_WINTER_BELL_CAROL;
+    public static Supplier<com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_SNOWSTORM_LULLABY;
+    public static Supplier<com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_HEARTH_POLKA;
+    public static Supplier<com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_MIDNIGHT_CHIMES;
+    public static Supplier<com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_TOY_SOLDIER_MARCH;
+    public static Supplier<Item> MUSIC_DISC_CHRISTMAS_SURVIVAL;
+
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.item.JukeboxSong> CHRISTMAS_SURVIVAL_SONG =
+            net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.core.registries.Registries.JUKEBOX_SONG,
+                    com.christmassurvival.ChristmasSurvival.id("christmas_survival"));
+    public static Supplier<com.christmassurvival.item.SparklerItem> SPARKLER;
+    public static Supplier<com.christmassurvival.item.HandWarmerItem> HAND_WARMER;
+    public static Supplier<com.christmassurvival.item.ChristmasCrackerItem> CHRISTMAS_CRACKER;
+    public static Supplier<com.christmassurvival.item.PaperSkyLanternItem> PAPER_SKY_LANTERN;
+    public static Supplier<com.christmassurvival.item.HockeyStickItem> HOCKEY_STICK;
+    public static Supplier<com.christmassurvival.item.HockeyPuckItem> HOCKEY_PUCK;
+    public static Supplier<BlockItem> HOCKEY_GOAL;
+    public static Supplier<BlockItem> CURLING_HOUSE;
+    public static Supplier<com.christmassurvival.item.RefereeWhistleItem> REFEREE_WHISTLE;
+    public static Supplier<com.christmassurvival.item.RinkScraperItem> RINK_SCRAPER;
+    public static Supplier<com.christmassurvival.item.CurlingStoneItem> CURLING_STONE_RED;
+    public static Supplier<com.christmassurvival.item.CurlingStoneItem> CURLING_STONE_BLUE;
+    public static Supplier<com.christmassurvival.item.WishlistLetterItem> WISHLIST_LETTER;
+    public static Supplier<com.christmassurvival.item.DeniedLetterItem> DENIED_LETTER;
+    public static Supplier<BlockItem> FESTIVE_MAILBOX;
+    public static Supplier<BlockItem> ADVENT_CALENDAR;
+    public static Supplier<BlockItem> MASLENITSA_EFFIGY;
+    public static Supplier<Item> RAW_KHOLODETS;
+    public static Supplier<com.christmassurvival.food.EasternFoodItem> KHOLODETS;
+    public static Supplier<com.christmassurvival.food.EasternFoodItem> STROGANINA;
+    public static Supplier<Item> PLOMBIR_MIX;
+    public static Supplier<com.christmassurvival.food.EasternFoodItem> PLOMBIR;
+
     private ModItems() {}
 
     public static CursedCoalItem createCursedCoal() {
@@ -168,6 +241,10 @@ public final class ModItems {
 
     public static SantasLedgerItem createSantasLedger() {
         return new SantasLedgerItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    }
+
+    public static com.christmassurvival.item.WinterAlmanacItem createWinterAlmanac() {
+        return new com.christmassurvival.item.WinterAlmanacItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     }
 
     public static CandyCaneItem createCandyCane() {
@@ -609,5 +686,161 @@ public final class ModItems {
         return new com.christmassurvival.food.EasternFoodItem(new Item.Properties().rarity(Rarity.RARE).food(food),
                 false, 20f, 30f, 10f, "tooltip.christmassurvival.caviar_bliny", com.christmassurvival.food.FestiveFood::bliny)
                 .placeable(() -> ModBlocks.PLACED_CAVIAR_BLINY.get(), net.minecraft.sounds.SoundEvents.DECORATED_POT_PLACE);
+    }
+
+    public static Item createFestiveFeather() {
+        return new Item(new Item.Properties().rarity(Rarity.UNCOMMON));
+    }
+
+    public static Item createShedAntler() {
+        return new Item(new Item.Properties());
+    }
+
+    public static com.christmassurvival.item.WindUpKeyItem createWindUpKey() {
+        return new com.christmassurvival.item.WindUpKeyItem(new Item.Properties().stacksTo(1));
+    }
+
+    public static com.christmassurvival.item.NutcrackerItem createNutcrackerItem() {
+        return new com.christmassurvival.item.NutcrackerItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    }
+
+    public static Item createFrostlightShard() {
+        return new Item(new Item.Properties().rarity(Rarity.UNCOMMON));
+    }
+
+    public static com.christmassurvival.item.CarvingChiselItem createIceChisel() {
+        return new com.christmassurvival.item.CarvingChiselItem(
+                com.christmassurvival.sculpt.SculptingRecipes.Material.ICE,
+                new Item.Properties().durability(128));
+    }
+
+    public static com.christmassurvival.item.CarvingChiselItem createSnowChisel() {
+        return new com.christmassurvival.item.CarvingChiselItem(
+                com.christmassurvival.sculpt.SculptingRecipes.Material.SNOW,
+                new Item.Properties().durability(128));
+    }
+
+    public static com.christmassurvival.item.WinterSculptureItem createIceSculptureItem() {
+        return new com.christmassurvival.item.WinterSculptureItem(ModBlocks.ICE_SCULPTURE.get(), true, new Item.Properties());
+    }
+
+    public static com.christmassurvival.item.WinterSculptureItem createSnowSculptureItem() {
+        return new com.christmassurvival.item.WinterSculptureItem(ModBlocks.SNOW_SCULPTURE.get(), false, new Item.Properties());
+    }
+
+    public static com.christmassurvival.item.FirewoodItem createSplitFirewood() {
+        return new com.christmassurvival.item.FirewoodItem(false, new Item.Properties());
+    }
+
+    public static com.christmassurvival.item.FirewoodItem createSeasonedFirewood() {
+        return new com.christmassurvival.item.FirewoodItem(true, new Item.Properties());
+    }
+
+    public static com.christmassurvival.item.SkiPolesItem createSkiPoles() {
+        return new com.christmassurvival.item.SkiPolesItem(new Item.Properties().durability(160));
+    }
+
+    public static Item createRawKholodets() {
+        return new Item(new Item.Properties().stacksTo(16));
+    }
+
+    public static com.christmassurvival.food.EasternFoodItem createKholodets() {
+        FoodProperties food = new FoodProperties.Builder().nutrition(9).saturationModifier(0.85f).alwaysEdible()
+                .effect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 35, 0), 1.0f)
+                .effect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 10, 0), 1.0f)
+                .build();
+        return new com.christmassurvival.food.EasternFoodItem(new Item.Properties().stacksTo(16).food(food),
+                true, 5f, 5f, 0f, "tooltip.christmassurvival.kholodets", null)
+                .placeable(() -> ModBlocks.PLACED_KHOLODETS.get(), net.minecraft.sounds.SoundEvents.WOOD_PLACE);
+    }
+
+    public static com.christmassurvival.food.EasternFoodItem createStroganina() {
+        FoodProperties food = new FoodProperties.Builder().nutrition(8).saturationModifier(0.8f).alwaysEdible()
+                .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 25, 0), 1.0f)
+                .effect(new MobEffectInstance(MobEffects.WATER_BREATHING, 20 * 45, 0), 1.0f)
+                .build();
+        return new com.christmassurvival.food.EasternFoodItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).food(food),
+                true, 0f, 5f, 0f, "tooltip.christmassurvival.stroganina", null)
+                .placeable(() -> ModBlocks.PLACED_STROGANINA.get(), net.minecraft.sounds.SoundEvents.GLASS_PLACE);
+    }
+
+    public static Item createPlombirMix() {
+        return new Item(new Item.Properties().stacksTo(16));
+    }
+
+    public static com.christmassurvival.food.EasternFoodItem createPlombir() {
+        FoodProperties food = new FoodProperties.Builder().nutrition(6).saturationModifier(0.75f).alwaysEdible().fast()
+                .effect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 40, 0), 1.0f)
+                .effect(new MobEffectInstance(MobEffects.LUCK, 20 * 60, 0), 1.0f)
+                .build();
+        return new com.christmassurvival.food.EasternFoodItem(new Item.Properties().stacksTo(16).food(food),
+                true, 0f, 0f, 0f, "tooltip.christmassurvival.plombir", null);
+    }
+
+    public static Supplier<com.christmassurvival.item.MusicRollItem> musicRoll(com.christmassurvival.music.MusicTrack track) {
+        if (track == null) return null;
+        return switch (track) {
+            case SLEIGH_WALTZ -> MUSIC_ROLL_SLEIGH_WALTZ;
+            case WINTER_BELL_CAROL -> MUSIC_ROLL_WINTER_BELL_CAROL;
+            case SNOWSTORM_LULLABY -> MUSIC_ROLL_SNOWSTORM_LULLABY;
+            case HEARTH_POLKA -> MUSIC_ROLL_HEARTH_POLKA;
+            case MIDNIGHT_CHIMES -> MUSIC_ROLL_MIDNIGHT_CHIMES;
+            case TOY_SOLDIER_MARCH -> MUSIC_ROLL_TOY_SOLDIER_MARCH;
+        };
+    }
+
+    public static com.christmassurvival.item.MusicRollItem createMusicRoll(com.christmassurvival.music.MusicTrack track) {
+        return new com.christmassurvival.item.MusicRollItem(track, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    }
+
+    public static Item createChristmasSurvivalDisc() {
+        return new Item(new Item.Properties()
+                .stacksTo(1)
+                .rarity(Rarity.RARE)
+                .jukeboxPlayable(CHRISTMAS_SURVIVAL_SONG));
+    }
+
+    public static com.christmassurvival.item.SparklerItem createSparkler() {
+        return new com.christmassurvival.item.SparklerItem(new Item.Properties().stacksTo(16));
+    }
+
+    public static com.christmassurvival.item.HandWarmerItem createHandWarmer() {
+        return new com.christmassurvival.item.HandWarmerItem(new Item.Properties().stacksTo(1));
+    }
+
+    public static com.christmassurvival.item.ChristmasCrackerItem createChristmasCracker() {
+        return new com.christmassurvival.item.ChristmasCrackerItem(new Item.Properties().stacksTo(16));
+    }
+
+    public static com.christmassurvival.item.PaperSkyLanternItem createPaperSkyLantern() {
+        return new com.christmassurvival.item.PaperSkyLanternItem(new Item.Properties().stacksTo(16));
+    }
+
+    public static com.christmassurvival.item.HockeyStickItem createHockeyStick() {
+        return new com.christmassurvival.item.HockeyStickItem(new Item.Properties().stacksTo(1));
+    }
+
+    public static com.christmassurvival.item.HockeyPuckItem createHockeyPuck() {
+        return new com.christmassurvival.item.HockeyPuckItem(new Item.Properties().stacksTo(16));
+    }
+
+    public static com.christmassurvival.item.CurlingStoneItem createCurlingStone(int team) {
+        return new com.christmassurvival.item.CurlingStoneItem(team, new Item.Properties().stacksTo(4));
+    }
+
+    public static com.christmassurvival.item.RefereeWhistleItem createRefereeWhistle() {
+        return new com.christmassurvival.item.RefereeWhistleItem(new Item.Properties().stacksTo(1));
+    }
+
+    public static com.christmassurvival.item.RinkScraperItem createRinkScraper() {
+        return new com.christmassurvival.item.RinkScraperItem(new Item.Properties().stacksTo(1).durability(256));
+    }
+
+    public static com.christmassurvival.item.WishlistLetterItem createWishlistLetter() {
+        return new com.christmassurvival.item.WishlistLetterItem(new Item.Properties().stacksTo(1));
+    }
+
+    public static com.christmassurvival.item.DeniedLetterItem createDeniedLetter() {
+        return new com.christmassurvival.item.DeniedLetterItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     }
 }

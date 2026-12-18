@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:kutia"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.kutia_eve.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.kutia_eve.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "eat": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "kutia_eve"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/wishlist_mail"
+}

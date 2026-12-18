@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:pitka"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.pitka_coin.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.pitka_coin.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "coin": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "pitka_coin"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/kutia_eve"
+}

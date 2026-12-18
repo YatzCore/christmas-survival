@@ -52,6 +52,11 @@ public final class SurveillanceTracker {
     private static final Map<BlockPos, Long> RECENTLY_BROKEN_SAPLINGS = new HashMap<>();
     private static final Map<String, Long> BILLED_BOXED_VILLAGERS = new HashMap<>();
     private static final Map<BlockPos, Long> BILLED_FLOATING_TREES = new HashMap<>();
+    private static final Map<UUID, ShoveRecord> RECENT_SHOVERS = new HashMap<>();
+    private static final Map<BlockPos, FeastRecord> RECENT_FEAST_EATERS = new HashMap<>();
+
+    private record ShoveRecord(UUID attackerUuid, long expiresAtTick) {}
+    private record FeastRecord(Set<UUID> eaters, long expiresAtTick) {}
 
     private SurveillanceTracker() {}
 
@@ -105,6 +110,21 @@ public final class SurveillanceTracker {
             if (isInOrNearVillage(level, pos)) {
                 KarmaManager.recordDeed(player, DeedType.VANDALIZE_VILLAGE);
             }
+            return;
+        }
+
+        // 5. Extinguishing a village hearth during a blizzard
+        boolean isLitHearth = (state.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock
+                && state.hasProperty(net.minecraft.world.level.block.CampfireBlock.LIT)
+                && state.getValue(net.minecraft.world.level.block.CampfireBlock.LIT))
+                || state.is(Blocks.FIRE)
+                || (com.christmassurvival.registry.ModBlocks.PECH != null
+                && state.is(com.christmassurvival.registry.ModBlocks.PECH.get())
+                && state.hasProperty(com.christmassurvival.block.PechBlock.LIT)
+                && state.getValue(com.christmassurvival.block.PechBlock.LIT));
+        if (isLitHearth && isBlizzardWeather() && isInOrNearVillage(level, pos)) {
+            KarmaManager.recordDeed(player, DeedType.EXTINGUISH_VILLAGE_HEARTH);
+            com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.EXTINGUISH_VILLAGE_HEARTH);
         }
     }
 
@@ -122,6 +142,25 @@ public final class SurveillanceTracker {
 
         if (state.is(BlockTags.CROPS) && isInOrNearVillage(level, pos)) {
             KarmaManager.recordDeed(player, DeedType.REPLANT_CROPS);
+            return;
+        }
+
+        boolean isWarmthBlock = state.getBlock() instanceof net.minecraft.world.level.block.CampfireBlock
+                || (com.christmassurvival.registry.ModBlocks.PECH != null && state.is(com.christmassurvival.registry.ModBlocks.PECH.get()))
+                || (com.christmassurvival.registry.ModBlocks.GREENHOUSE_HEATER != null && state.is(com.christmassurvival.registry.ModBlocks.GREENHOUSE_HEATER.get()));
+        if (isWarmthBlock && isSevereWinterWeather()) {
+            net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(pos).inflate(8.0);
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box)) {
+                if (e == player) continue;
+                if (e instanceof Villager || e instanceof ServerPlayer) {
+                    boolean cold = e instanceof Villager || e.getTicksFrozen() > 0;
+                    if (cold) {
+                        KarmaManager.recordDeed(player, DeedType.WARM_STRANGER);
+                        com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.WARM_STRANGER);
+                        break;
+                    }
+                }
+            }
         }
     }
 
@@ -150,14 +189,69 @@ public final class SurveillanceTracker {
         }
         if (victim instanceof Animal animal && animal.isBaby()) {
             KarmaManager.recordDeed(killer, DeedType.KILL_BABY_ANIMAL);
+            return;
+        }
+        if (victim instanceof com.christmassurvival.entity.KrampusEntity) {
+            com.christmassurvival.advancement.WinterEventTrigger.award(killer, com.christmassurvival.registry.ModCriteriaTriggers.KRAMPUS_DEFEATED);
         }
     }
 
     public static void onEntityHurt(ServerPlayer attacker, LivingEntity victim) {
         if (attacker.isSpectator() || !victim.isAlive()) return;
+        if (victim instanceof Villager || victim instanceof ServerPlayer) {
+            RECENT_SHOVERS.put(victim.getUUID(), new ShoveRecord(attacker.getUUID(), victim.level().getGameTime() + 60L));
+        }
         if (victim instanceof Villager) {
             KarmaManager.recordDeed(attacker, DeedType.HARM_VILLAGER);
         }
+    }
+
+    public static void onThinIceVictimStep(Entity victim, ServerLevel level) {
+        if (victim == null || level == null) return;
+        ShoveRecord rec = RECENT_SHOVERS.get(victim.getUUID());
+        if (rec == null || level.getGameTime() > rec.expiresAtTick()) {
+            if (rec != null) RECENT_SHOVERS.remove(victim.getUUID());
+            return;
+        }
+        if (rec.attackerUuid().equals(victim.getUUID())) return;
+        ServerPlayer attacker = level.getServer().getPlayerList().getPlayer(rec.attackerUuid());
+        if (attacker != null && !attacker.isSpectator()) {
+            RECENT_SHOVERS.remove(victim.getUUID());
+            KarmaManager.recordDeed(attacker, DeedType.SHOVE_INTO_THIN_ICE);
+            com.christmassurvival.advancement.WinterEventTrigger.award(attacker, com.christmassurvival.registry.ModCriteriaTriggers.SHOVE_INTO_THIN_ICE);
+        }
+    }
+
+    public static void onFeastEaten(ServerPlayer eater, ServerLevel level, BlockPos pos) {
+        if (eater == null || level == null || pos == null) return;
+        long now = level.getGameTime();
+        FeastRecord rec = RECENT_FEAST_EATERS.get(pos);
+        if (rec == null || now > rec.expiresAtTick()) {
+            Set<UUID> set = new HashSet<>();
+            set.add(eater.getUUID());
+            RECENT_FEAST_EATERS.put(pos.immutable(), new FeastRecord(set, now + 6000L));
+            return;
+        }
+        if (rec.eaters().add(eater.getUUID()) && rec.eaters().size() >= 2) {
+            for (UUID id : rec.eaters()) {
+                ServerPlayer participant = level.getServer().getPlayerList().getPlayer(id);
+                if (participant != null) {
+                    KarmaManager.recordDeed(participant, DeedType.HOST_FEAST);
+                    com.christmassurvival.advancement.WinterEventTrigger.award(participant, com.christmassurvival.registry.ModCriteriaTriggers.HOST_FEAST);
+                }
+            }
+        }
+    }
+
+    private static boolean isBlizzardWeather() {
+        var phase = com.christmassurvival.season.ChristmasSeason.getServerPhase();
+        return phase == com.christmassurvival.season.WinterWeatherPhase.BLIZZARD
+                || phase == com.christmassurvival.season.WinterWeatherPhase.BLIZZARD_EASING;
+    }
+
+    private static boolean isSevereWinterWeather() {
+        var phase = com.christmassurvival.season.ChristmasSeason.getServerPhase();
+        return isBlizzardWeather() || phase == com.christmassurvival.season.WinterWeatherPhase.HEAVY_SNOW;
     }
 
     public static void onVillagerTrade(Player player, ItemStack tradedStack) {

@@ -8,8 +8,9 @@ import com.christmassurvival.season.WinterWeatherPhase;
  */
 public final class IceFishingRules {
     public static final int BITE_WINDOW_TICKS = 50; // 2.5s reaction window
-    public static final int JIG_COOLDOWN_TICKS = 14;
-    public static final int JIG_SPEEDUP_TICKS = 40;
+    public static final int JIG_COOLDOWN_TICKS = 50;
+    public static final int JIG_SPEEDUP_TICKS = 18;
+    public static final int APPROACH_TICKS = 40;
     public static final float SWEET_MIN = 0.28f;
     public static final float SWEET_MAX = 0.78f;
     public static final int SNAP_OVERLOAD_TICKS = 14; // 0.7s redline warning grace
@@ -36,23 +37,23 @@ public final class IceFishingRules {
 
     private IceFishingRules() {}
 
-    /**
-     * Computes active bite countdown in ticks (20 ticks = 1s).
-     * Responsive ~5-11s base wait, shortened by the Lure enchantment, the bait on the rod, sitting on an Ice Stool,
-     * and open water. The fitted lure item plays no part here: it only chooses the species.
-     */
+    /** Default open water takes 14–28s. Bait, Lure and the stool shorten the search, not the approach. */
     public static int computeBiteTicks(int lureLevel, FishingBait bait, int slushLevel,
                                        boolean seatedOnStool, double unitRand) {
-        double r = Math.max(0.0, Math.min(1.0, unitRand));
-        float base = 100f + (float) (r * 120.0); // 5.0s .. 11.0s
-        base *= bait != null ? bait.waitMultiplier() : 1.0f;
-        base *= Math.max(0.45f, 1.0f - Math.max(0, lureLevel) * 0.14f);
-        if (seatedOnStool) base *= 0.88f;
-        if (slushLevel > 0) base *= (1.0f + slushLevel * 0.35f);
-        return Math.max(10, Math.round(Math.max(30f, base) / biteSpeed()));
+        double search = 140 + 280 * Math.clamp(unitRand, 0, 1);
+        if (bait != null) search *= bait.waitMultiplier();
+        search *= 1 - Math.clamp(lureLevel, 0, 3) * .11;
+        if (seatedOnStool) search *= .88;
+        search *= 1 + Math.clamp(slushLevel, 0, 2) * .30;
+        return Math.max(APPROACH_TICKS + 1, (int) Math.round((140 + search) / biteSpeed()));
     }
 
-    /** Passive Tip-Up (Zherlitsa) strike countdown in ticks (~75-120s unbaited, ~30-55s base when baited). */
+    /** A few deliberate lifts help. Never skip the swirl and swim cue, or postpone an imminent bite. */
+    public static int jigSavings(int remaining, int budget) {
+        return Math.max(0, Math.min(Math.min(JIG_SPEEDUP_TICKS, budget), remaining - APPROACH_TICKS));
+    }
+
+    /** Passive Tip-Up (Zherlitsa) strike countdown in ticks (~75-120s unbaited, ~50-90s base when baited). */
     public static int computeTipUpStrikeTicks(FishingBait bait, int waterDepth, double unitRand) {
         double r = Math.max(0.0, Math.min(1.0, unitRand));
         if (bait == null || bait == FishingBait.NONE) {
@@ -60,10 +61,10 @@ public final class IceFishingRules {
             if (waterDepth >= 3) base *= 0.90f;
             return Math.max(200, Math.round(Math.max(900f, base) / biteSpeed()));
         }
-        float base = 600f + (float) (r * 500.0); // 30s .. 55s
+        float base = 1000f + (float) (r * 800.0); // 50s .. 90s
         base *= bait.waitMultiplier();
         if (waterDepth >= 3) base *= 0.85f;
-        return Math.max(100, Math.round(Math.max(320f, base) / biteSpeed()));
+        return Math.max(100, Math.round(Math.max(540f, base) / biteSpeed()));
     }
 
     /** Rolls FISH, TREASURE, or JUNK based on Luck of the Sea, depth, bait, and Tip-Up mode. */

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ledyanka"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.carve_gorka.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.carve_gorka.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ride": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "gorka_ride"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/wooden_skis_craft"
+}

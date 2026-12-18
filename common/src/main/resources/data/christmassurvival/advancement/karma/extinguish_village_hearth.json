@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:wooden_shovel"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.extinguish_village_hearth.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.extinguish_village_hearth.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ext": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "extinguish_village_hearth"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/shove_thin_ice"
+}

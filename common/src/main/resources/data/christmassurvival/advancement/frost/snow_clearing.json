@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:iron_snow_shovel"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.snow_clearing.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.snow_clearing.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:wooden_snow_shovel",
+              "christmassurvival:stone_snow_shovel",
+              "christmassurvival:iron_snow_shovel",
+              "christmassurvival:golden_snow_shovel",
+              "christmassurvival:diamond_snow_shovel",
+              "christmassurvival:netherite_snow_shovel"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/root"
+}

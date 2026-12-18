@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:gingerbread_man"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.petty_theft.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.petty_theft.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "petty": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "petty_sin_recorded"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/first_mischief"
+}

@@ -80,9 +80,23 @@ public final class IceSkates {
         return feet.is(BlockTags.SNOW) || below.is(BlockTags.SNOW);
     }
 
-    /**
-     * Compatibility overload without snow-coasting flag.
-     */
+    /** Returns true when a horizontal collision on ice was merely a minor step (not an actual wall stop). */
+    public static boolean isRealWallCollision(boolean horizontalCollision, double actualHorizDist, double intendedHorizDist) {
+        if (!horizontalCollision) return false;
+        if (intendedHorizDist <= 0.05) return true;
+        return actualHorizDist < intendedHorizDist * 0.40;
+    }
+
+    /** Computes sustained sprint intent so minor 1–2 layer snow edges on lakes never break a skater's sprint. */
+    public static boolean resolveSprintState(boolean wasSkateSprinting, boolean currentlySprinting, boolean sprintKeyDown,
+                                             float fwdInput, boolean sneaking, boolean usingItem, boolean canHungerSprint) {
+        if (!canHungerSprint || sneaking || usingItem || fwdInput <= 0.05f) {
+            return false;
+        }
+        return currentlySprinting || sprintKeyDown || wasSkateSprinting;
+    }
+
+    /** Compatibility overload without snow-coasting flag. */
     public static Result step(double vx, double vy, double vz, float playerYaw,
                               float forwardInput, float strafeInput,
                               boolean sprinting, boolean sneaking, boolean jumping,
@@ -93,9 +107,6 @@ public final class IceSkates {
 
     /**
      * Advances one tick of ice skating velocity. Pure math, no world access.
-     *
-     * @param forwardInput player forward axis (+1 W, -1 S)
-     * @param strafeInput  player strafe axis (+1 A/left, -1 D/right, matching Minecraft LocalPlayer.input.leftImpulse)
      */
     public static Result step(double vx, double vy, double vz, float playerYaw,
                               float forwardInput, float strafeInput,
@@ -193,7 +204,7 @@ public final class IceSkates {
         // Active stride with razor-sharp edge carving & smooth momentum build (+ carve-pumping bonus when weaving!).
         if (hasInput) {
             double maxSpeed = onBlueIce ? BLUE_ICE_MAX_SPEED : (sprinting ? SPRINT_MAX_SPEED : NORMAL_MAX_SPEED);
-            double accel = sprinting ? 0.050 : 0.036;
+            double accel = sprinting ? 0.052 : 0.036;
             if (onBlueIce) accel *= 1.15;
 
             double dirX, dirZ;
@@ -201,7 +212,6 @@ public final class IceSkates {
             if (speed > 0.04) {
                 double curX = vx / speed, curZ = vz / speed;
                 carveDeg = angleBetweenDeg(curX, curZ, wishX, wishZ);
-                // Carve-pumping: gentle speed-skater weaving (10°–42° edge push) adds a small extra speed cap!
                 if (carveDeg >= 10.0 && carveDeg <= 45.0 && speed > 0.35) {
                     maxSpeed += CARVE_PUMP_BONUS;
                 }

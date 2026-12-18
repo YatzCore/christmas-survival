@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,humid=false,lit=false": {
+      "model": "christmassurvival:block/greenhouse_heater"
+    },
+    "facing=north,humid=true,lit=false": {
+      "model": "christmassurvival:block/greenhouse_heater_humid"
+    },
+    "facing=north,humid=false,lit=true": {
+      "model": "christmassurvival:block/greenhouse_heater_lit"
+    },
+    "facing=north,humid=true,lit=true": {
+      "model": "christmassurvival:block/greenhouse_heater_lit_humid"
+    },
+    "facing=east,humid=false,lit=false": {
+      "model": "christmassurvival:block/greenhouse_heater",
+      "y": 90
+    },
+    "facing=east,humid=true,lit=false": {
+      "model": "christmassurvival:block/greenhouse_heater_humid",
+      "y": 90
+    },
+    "facing=east,humid=false,lit=true": {
+      "model": "christmassurvival:block/greenhouse_heater_lit",
+      "y": 90
+    },
+    "facing=east,humid=true,lit=true": {
+      "model": "christmassurvival:block/greenhouse_heater_lit_humid",
+      "y": 90
+    },
+    "facing=south,humid=false,lit=false": {
+      "model": "christmassurvival:block/greenhouse_heater",
+      "y": 180
+    },
+    "facing=south,humid=true,lit=false": {
+      "model": "christmassurvival:block/greenhouse_heater_humid",
+      "y": 180
+    },
+    "facing=south,humid=false,lit=true": {
+      "model": "christmassurvival:block/greenhouse_heater_lit",
+      "y": 180
+    },
+    "facing=south,humid=true,lit=true": {
+      "model": "christmassurvival:block/greenhouse_heater_lit_humid",
+      "y": 180
+    },
+    "facing=west,humid=false,lit=false": {
+      "model": "christmassurvival:block/greenhouse_heater",
+      "y": 270
+    },
+    "facing=west,humid=true,lit=false": {
+      "model": "christmassurvival:block/greenhouse_heater_humid",
+      "y": 270
+    },
+    "facing=west,humid=false,lit=true": {
+      "model": "christmassurvival:block/greenhouse_heater_lit",
+      "y": 270
+    },
+    "facing=west,humid=true,lit=true": {
+      "model": "christmassurvival:block/greenhouse_heater_lit_humid",
+      "y": 270
+    }
+  }
+}

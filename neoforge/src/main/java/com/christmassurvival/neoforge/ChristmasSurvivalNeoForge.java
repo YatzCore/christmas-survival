@@ -43,6 +43,7 @@ import com.christmassurvival.registry.ModBlockEntities;
 import com.christmassurvival.registry.ModBlocks;
 import com.christmassurvival.registry.ModEntities;
 import com.christmassurvival.registry.ModFeatures;
+import com.christmassurvival.registry.ModStructures;
 import com.christmassurvival.registry.ModItems;
 import com.christmassurvival.registry.ModSounds;
 import com.christmassurvival.season.ChristmasSeason;
@@ -136,6 +137,10 @@ public class ChristmasSurvivalNeoForge {
     public static final DeferredHolder<Block, com.christmassurvival.block.ThermometerBlock> THERMOMETER = BLOCKS.register("thermometer", ModBlocks::createThermometer);
     public static final DeferredRegister<net.minecraft.world.item.crafting.RecipeType<?>> RECIPE_TYPES =
             DeferredRegister.create(Registries.RECIPE_TYPE, ChristmasSurvival.MOD_ID);
+    public static final DeferredRegister<net.minecraft.advancements.CriterionTrigger<?>> TRIGGER_TYPES =
+            DeferredRegister.create(Registries.TRIGGER_TYPE, ChristmasSurvival.MOD_ID);
+    public static final DeferredHolder<net.minecraft.advancements.CriterionTrigger<?>, com.christmassurvival.advancement.WinterEventTrigger> WINTER_EVENT_TRIGGER =
+            TRIGGER_TYPES.register("winter_event", com.christmassurvival.registry.ModCriteriaTriggers::createWinterEvent);
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeType<?>, net.minecraft.world.item.crafting.RecipeType<com.christmassurvival.food.PechRecipe>> PECH_RECIPE_TYPE =
             RECIPE_TYPES.register("pech", com.christmassurvival.registry.ModRecipeTypes::createPechType);
     public static final DeferredHolder<net.minecraft.world.item.crafting.RecipeSerializer<?>, net.minecraft.world.item.crafting.RecipeSerializer<com.christmassurvival.food.PechRecipe>> PECH_RECIPE_SERIALIZER =
@@ -169,6 +174,30 @@ public class ChristmasSurvivalNeoForge {
     public static final DeferredHolder<Block, com.christmassurvival.block.PlacedLoafBlock> PLACED_FISH_PIE = BLOCKS.register("placed_fish_pie", ModBlocks::createPlacedFishPie);
     public static final DeferredHolder<Block, com.christmassurvival.block.PlacedDishBlock> PLACED_JELLIED_FISH = BLOCKS.register("placed_jellied_fish", ModBlocks::createPlacedJelliedFish);
     public static final DeferredHolder<Block, com.christmassurvival.block.PlacedBlinyBlock> PLACED_FISH_CUTLETS = BLOCKS.register("placed_fish_cutlets", ModBlocks::createPlacedFishCutlets);
+    // === Wildlife Blocks ===
+    public static final DeferredHolder<Block, com.christmassurvival.block.BirdFeederBlock> BIRD_FEEDER = BLOCKS.register("bird_feeder", ModBlocks::createBirdFeeder);
+    public static final DeferredHolder<Block, com.christmassurvival.block.IceLanternBlock> ICE_LANTERN = BLOCKS.register("ice_lantern", ModBlocks::createIceLantern);
+    // === Cozy Building, Winter Craft & Survival Loops ===
+    public static final DeferredHolder<Block, com.christmassurvival.block.CarvedIceLanternBlock> CARVED_ICE_LANTERN = BLOCKS.register("carved_ice_lantern", ModBlocks::createCarvedIceLantern);
+    public static final DeferredHolder<Block, com.christmassurvival.block.WinterSculptureBlock> ICE_SCULPTURE = BLOCKS.register("ice_sculpture", ModBlocks::createIceSculpture);
+    public static final DeferredHolder<Block, com.christmassurvival.block.WinterSculptureBlock> SNOW_SCULPTURE = BLOCKS.register("snow_sculpture", ModBlocks::createSnowSculpture);
+    public static final DeferredHolder<Block, com.christmassurvival.block.CarvedVoxelBlock> CARVED_ICE = BLOCKS.register("carved_ice", ModBlocks::createCarvedIce);
+    public static final DeferredHolder<Block, com.christmassurvival.block.CarvedVoxelBlock> CARVED_SNOW = BLOCKS.register("carved_snow", ModBlocks::createCarvedSnow);
+    public static final DeferredHolder<Block, com.christmassurvival.block.ChoppingBlock> CHOPPING_BLOCK = BLOCKS.register("chopping_block", ModBlocks::createChoppingBlock);
+    public static final DeferredHolder<Block, com.christmassurvival.block.FirewoodPileBlock> FIREWOOD_PILE = BLOCKS.register("firewood_pile", ModBlocks::createFirewoodPile);
+    public static final DeferredHolder<Block, com.christmassurvival.block.ClementineSaplingBlock> CLEMENTINE_SAPLING = BLOCKS.register("clementine_sapling", ModBlocks::createClementineSapling);
+    public static final DeferredHolder<Block, com.christmassurvival.block.ClementineLeavesBlock> CLEMENTINE_LEAVES = BLOCKS.register("clementine_leaves", ModBlocks::createClementineLeaves);
+    public static final DeferredHolder<Block, com.christmassurvival.block.IceCellarBoxBlock> ICE_CELLAR_BOX = BLOCKS.register("ice_cellar_box", ModBlocks::createIceCellarBox);
+    public static final DeferredHolder<Block, com.christmassurvival.block.IceCellarPartBlock> ICE_CELLAR_PART = BLOCKS.register("ice_cellar_part", ModBlocks::createIceCellarPart);
+    public static final DeferredHolder<Block, com.christmassurvival.block.GreenhouseHeaterBlock> GREENHOUSE_HEATER = BLOCKS.register("greenhouse_heater", ModBlocks::createGreenhouseHeater);
+    public static final DeferredHolder<Block, com.christmassurvival.block.BrassGramophoneBlock> BRASS_GRAMOPHONE = BLOCKS.register("brass_gramophone", ModBlocks::createBrassGramophone);
+    public static final DeferredHolder<Block, com.christmassurvival.block.HockeyGoalBlock> HOCKEY_GOAL = BLOCKS.register("hockey_goal", ModBlocks::createHockeyGoal);
+    public static final DeferredHolder<Block, com.christmassurvival.block.CurlingHouseBlock> CURLING_HOUSE = BLOCKS.register("curling_house", ModBlocks::createCurlingHouse);
+    public static final DeferredHolder<Block, com.christmassurvival.block.FestiveMailboxBlock> FESTIVE_MAILBOX = BLOCKS.register("festive_mailbox", ModBlocks::createFestiveMailbox);
+    public static final DeferredHolder<Block, com.christmassurvival.block.AdventCalendarBlock> ADVENT_CALENDAR = BLOCKS.register("advent_calendar", ModBlocks::createAdventCalendar);
+    public static final DeferredHolder<Block, com.christmassurvival.block.MaslenitsaEffigyBlock> MASLENITSA_EFFIGY = BLOCKS.register("maslenitsa_effigy", ModBlocks::createMaslenitsaEffigy);
+    public static final DeferredHolder<Block, com.christmassurvival.block.PlacedDishBlock> PLACED_STROGANINA = BLOCKS.register("placed_stroganina", ModBlocks::createPlacedStroganina);
+    public static final DeferredHolder<Block, com.christmassurvival.block.PlacedDishBlock> PLACED_KHOLODETS = BLOCKS.register("placed_kholodets", ModBlocks::createPlacedKholodets);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GiftBoxBlockEntity>> GIFT_BOX_BE =
             BLOCK_ENTITIES.register("gift_box", () -> BlockEntityType.Builder.of(GiftBoxBlockEntity::new, GIFT_BOX.get()).build(null));
@@ -181,6 +210,10 @@ public class ChristmasSurvivalNeoForge {
             MENUS.register("pech", () -> new net.minecraft.world.inventory.MenuType<>(com.christmassurvival.block.PechMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
     public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<com.christmassurvival.fishing.RodTackleMenu>> ROD_TACKLE_MENU =
             MENUS.register("rod_tackle", () -> new net.minecraft.world.inventory.MenuType<>(com.christmassurvival.fishing.RodTackleMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<com.christmassurvival.sculpt.SculptingMenu>> SCULPTING_MENU =
+            MENUS.register("sculpting", () -> new net.minecraft.world.inventory.MenuType<>(com.christmassurvival.sculpt.SculptingMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+    public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<com.christmassurvival.block.AdventCalendarMenu>> ADVENT_CALENDAR_MENU =
+            MENUS.register("advent_calendar", () -> new net.minecraft.world.inventory.MenuType<>(com.christmassurvival.block.AdventCalendarMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ChristmasTreeBlockEntity>> CHRISTMAS_TREE_BE =
             BLOCK_ENTITIES.register("christmas_tree", () -> BlockEntityType.Builder.of(ChristmasTreeBlockEntity::new, CHRISTMAS_TREE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WallLightsBlockEntity>> WALL_LIGHTS_BE =
@@ -211,6 +244,30 @@ public class ChristmasSurvivalNeoForge {
             BLOCK_ENTITIES.register("fish_trophy_plaque", () -> BlockEntityType.Builder.of(com.christmassurvival.fishing.FishTrophyPlaqueBlockEntity::new, FISH_TROPHY_PLAQUE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.fishing.PlacedCookedFishBlockEntity>> PLACED_COOKED_FISH_BE =
             BLOCK_ENTITIES.register("placed_cooked_fish", () -> BlockEntityType.Builder.of(com.christmassurvival.fishing.PlacedCookedFishBlockEntity::new, PLACED_COOKED_FISH.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.BirdFeederBlockEntity>> BIRD_FEEDER_BE =
+            BLOCK_ENTITIES.register("bird_feeder", () -> BlockEntityType.Builder.of(com.christmassurvival.block.BirdFeederBlockEntity::new, BIRD_FEEDER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.CarvedVoxelBlockEntity>> CARVED_VOXEL_BE =
+            BLOCK_ENTITIES.register("carved_voxel", () -> BlockEntityType.Builder.of(com.christmassurvival.block.CarvedVoxelBlockEntity::new, CARVED_ICE.get(), CARVED_SNOW.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.PresetSculptureBlockEntity>> PRESET_SCULPTURE_BE =
+            BLOCK_ENTITIES.register("preset_sculpture", () -> BlockEntityType.Builder.of(com.christmassurvival.block.PresetSculptureBlockEntity::new, ICE_SCULPTURE.get(), SNOW_SCULPTURE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.ChoppingBlockEntity>> CHOPPING_BLOCK_BE =
+            BLOCK_ENTITIES.register("chopping_block", () -> BlockEntityType.Builder.of(com.christmassurvival.block.ChoppingBlockEntity::new, CHOPPING_BLOCK.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.IceCellarBoxBlockEntity>> ICE_CELLAR_BOX_BE =
+            BLOCK_ENTITIES.register("ice_cellar_box", () -> BlockEntityType.Builder.of(com.christmassurvival.block.IceCellarBoxBlockEntity::new, ICE_CELLAR_BOX.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.IceCellarPartBlockEntity>> ICE_CELLAR_PART_BE =
+            BLOCK_ENTITIES.register("ice_cellar_part", () -> BlockEntityType.Builder.of(com.christmassurvival.block.IceCellarPartBlockEntity::new, ICE_CELLAR_PART.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.GreenhouseHeaterBlockEntity>> GREENHOUSE_HEATER_BE =
+            BLOCK_ENTITIES.register("greenhouse_heater", () -> BlockEntityType.Builder.of(com.christmassurvival.block.GreenhouseHeaterBlockEntity::new, GREENHOUSE_HEATER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.BrassGramophoneBlockEntity>> BRASS_GRAMOPHONE_BE =
+            BLOCK_ENTITIES.register("brass_gramophone", () -> BlockEntityType.Builder.of(com.christmassurvival.block.BrassGramophoneBlockEntity::new, BRASS_GRAMOPHONE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.HockeyGoalBlockEntity>> HOCKEY_GOAL_BE =
+            BLOCK_ENTITIES.register("hockey_goal", () -> BlockEntityType.Builder.of(com.christmassurvival.block.HockeyGoalBlockEntity::new, HOCKEY_GOAL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.FestiveMailboxBlockEntity>> FESTIVE_MAILBOX_BE =
+            BLOCK_ENTITIES.register("festive_mailbox", () -> BlockEntityType.Builder.of(com.christmassurvival.block.FestiveMailboxBlockEntity::new, FESTIVE_MAILBOX.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.AdventCalendarBlockEntity>> ADVENT_CALENDAR_BE =
+            BLOCK_ENTITIES.register("advent_calendar", () -> BlockEntityType.Builder.of(com.christmassurvival.block.AdventCalendarBlockEntity::new, ADVENT_CALENDAR.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.christmassurvival.block.MaslenitsaEffigyBlockEntity>> MASLENITSA_EFFIGY_BE =
+            BLOCK_ENTITIES.register("maslenitsa_effigy", () -> BlockEntityType.Builder.of(com.christmassurvival.block.MaslenitsaEffigyBlockEntity::new, MASLENITSA_EFFIGY.get()).build(null));
     public static final DeferredRegister<net.minecraft.world.effect.MobEffect> MOB_EFFECTS =
             DeferredRegister.create(Registries.MOB_EFFECT, ChristmasSurvival.MOD_ID);
     public static final DeferredHolder<net.minecraft.world.effect.MobEffect, com.christmassurvival.effect.HardenedMobEffect> HARDENED_EFFECT =
@@ -233,6 +290,22 @@ public class ChristmasSurvivalNeoForge {
             SOUNDS.register("ambient.sleigh_bells", () -> ModSounds.create("ambient.sleigh_bells"));
     public static final DeferredHolder<SoundEvent, SoundEvent> SANTA_HO_HO_HO =
             SOUNDS.register("ambient.santa_ho_ho_ho", () -> ModSounds.create("ambient.santa_ho_ho_ho"));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_SLEIGH_WALTZ =
+            SOUNDS.register("ritual.gramophone.sleigh_waltz", () -> ModSounds.create("ritual.gramophone.sleigh_waltz"));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_WINTER_BELL_CAROL =
+            SOUNDS.register("ritual.gramophone.winter_bell_carol", () -> ModSounds.create("ritual.gramophone.winter_bell_carol"));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_SNOWSTORM_LULLABY =
+            SOUNDS.register("ritual.gramophone.snowstorm_lullaby", () -> ModSounds.create("ritual.gramophone.snowstorm_lullaby"));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_HEARTH_POLKA =
+            SOUNDS.register("ritual.gramophone.hearth_polka", () -> ModSounds.create("ritual.gramophone.hearth_polka"));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_MIDNIGHT_CHIMES =
+            SOUNDS.register("ritual.gramophone.midnight_chimes", () -> ModSounds.create("ritual.gramophone.midnight_chimes"));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_TOY_SOLDIER_MARCH =
+            SOUNDS.register("ritual.gramophone.toy_soldier_march", () -> ModSounds.create("ritual.gramophone.toy_soldier_march"));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_CHRISTMAS_SURVIVAL_THEME =
+            SOUNDS.register("music.christmas_survival_theme", () -> ModSounds.create("music.christmas_survival_theme"));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_DISC_CHRISTMAS_SURVIVAL_SOUND =
+            SOUNDS.register("music_disc.christmas_survival", () -> ModSounds.create("music_disc.christmas_survival"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EvilSnowmanEntity>> EVIL_SNOWMAN =
             ENTITIES.register("evil_snowman", () -> ModEntities.evilSnowmanBuilder().build("evil_snowman"));
@@ -250,6 +323,29 @@ public class ChristmasSurvivalNeoForge {
             ENTITIES.register("seat", () -> ModEntities.seatBuilder().build("seat"));
     public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.moroz.MorozTroikaEntity>> MOROZ_TROIKA =
             ENTITIES.register("moroz_troika", () -> ModEntities.morozTroikaBuilder().build("moroz_troika"));
+    // === Wildlife Entities ===
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.wildlife.BullfinchEntity>> BULLFINCH =
+            ENTITIES.register("bullfinch", () -> ModEntities.bullfinchBuilder().build("bullfinch"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.wildlife.WildReindeerEntity>> REINDEER =
+            ENTITIES.register("reindeer", () -> ModEntities.reindeerBuilder().build("reindeer"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.wildlife.HearthSpiritEntity>> DOMOVOI =
+            ENTITIES.register("domovoi", () -> ModEntities.hearthSpiritBuilder().build("domovoi"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.wildlife.HearthSpiritEntity>> BANNIK =
+            ENTITIES.register("bannik", () -> ModEntities.hearthSpiritBuilder().build("bannik"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.wildlife.NutcrackerEntity>> NUTCRACKER =
+            ENTITIES.register("nutcracker", () -> ModEntities.nutcrackerBuilder().build("nutcracker"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.wildlife.BlizzWispEntity>> BLIZZ_WISP =
+            ENTITIES.register("blizz_wisp", () -> ModEntities.blizzWispBuilder().build("blizz_wisp"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.wildlife.FriendlySnowmanEntity>> FRIENDLY_SNOWMAN =
+            ENTITIES.register("friendly_snowman", () -> ModEntities.friendlySnowmanBuilder().build("friendly_snowman"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.WinterPeddlerEntity>> WINTER_PEDDLER =
+            ENTITIES.register("winter_peddler", () -> ModEntities.winterPeddlerBuilder().build("winter_peddler"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.SkyLanternEntity>> SKY_LANTERN =
+            ENTITIES.register("sky_lantern", () -> ModEntities.skyLanternBuilder().build("sky_lantern"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.HockeyPuckEntity>> HOCKEY_PUCK =
+            ENTITIES.register("hockey_puck", () -> ModEntities.hockeyPuckBuilder().build("hockey_puck"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.entity.CurlingStoneEntity>> CURLING_STONE =
+            ENTITIES.register("curling_stone", () -> ModEntities.curlingStoneBuilder().build("curling_stone"));
     public static final DeferredHolder<EntityType<?>, EntityType<com.christmassurvival.vehicle.SledEntity>> SLED =
             ENTITIES.register("sled", () -> com.christmassurvival.vehicle.ModVehicles.sledBuilder().build("sled"));
     public static final DeferredHolder<Item, com.christmassurvival.vehicle.SledItem> SLED_ITEM =
@@ -292,6 +388,7 @@ public class ChristmasSurvivalNeoForge {
 
     public static final DeferredHolder<Item, CursedCoalItem> CURSED_COAL = ITEMS.register("cursed_coal", ModItems::createCursedCoal);
     public static final DeferredHolder<Item, SantasLedgerItem> SANTAS_LEDGER = ITEMS.register("santas_ledger", ModItems::createSantasLedger);
+    public static final DeferredHolder<Item, com.christmassurvival.item.WinterAlmanacItem> WINTER_ALMANAC = ITEMS.register("winter_almanac", ModItems::createWinterAlmanac);
     public static final DeferredHolder<Item, CandyCaneItem> CANDY_CANE = ITEMS.register("candy_cane", ModItems::createCandyCane);
     public static final DeferredHolder<Item, IcicleSwordItem> ICICLE_SWORD = ITEMS.register("icicle_sword", ModItems::createIcicleSword);
     public static final DeferredHolder<Item, KrampusHornItem> KRAMPUS_HORN = ITEMS.register("krampus_horn", ModItems::createKrampusHorn);
@@ -325,6 +422,31 @@ public class ChristmasSurvivalNeoForge {
             () -> new DeferredSpawnEggItem(DED_MOROZ, 0x1E469C, 0xE6F2FF, new Item.Properties()));
     public static final DeferredHolder<Item, com.christmassurvival.item.PosokhItem> POSOKH =
             ITEMS.register("posokh", ModItems::createPosokh);
+    // === Wildlife Items ===
+    public static final DeferredHolder<Item, BlockItem> BIRD_FEEDER_ITEM = ITEMS.register("bird_feeder",
+            () -> new BlockItem(BIRD_FEEDER.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, Item> FESTIVE_FEATHER = ITEMS.register("festive_feather", ModItems::createFestiveFeather);
+    public static final DeferredHolder<Item, Item> BULLFINCH_SPAWN_EGG = ITEMS.register("bullfinch_spawn_egg",
+            () -> new DeferredSpawnEggItem(BULLFINCH, 0xC8342A, 0x4A5260, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> SHED_ANTLER = ITEMS.register("shed_antler", ModItems::createShedAntler);
+    public static final DeferredHolder<Item, Item> REINDEER_SPAWN_EGG = ITEMS.register("reindeer_spawn_egg",
+            () -> new DeferredSpawnEggItem(REINDEER, 0x6D4A32, 0xDCD5CC, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> DOMOVOI_SPAWN_EGG = ITEMS.register("domovoi_spawn_egg",
+            () -> new DeferredSpawnEggItem(DOMOVOI, 0x8F4E2E, 0xE6C999, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> BANNIK_SPAWN_EGG = ITEMS.register("bannik_spawn_egg",
+            () -> new DeferredSpawnEggItem(BANNIK, 0x5E8C4A, 0xDCE8EE, new Item.Properties()));
+    public static final DeferredHolder<Item, com.christmassurvival.item.WindUpKeyItem> WIND_UP_KEY = ITEMS.register("wind_up_key",
+            ModItems::createWindUpKey);
+    public static final DeferredHolder<Item, com.christmassurvival.item.NutcrackerItem> NUTCRACKER_ITEM = ITEMS.register("nutcracker",
+            ModItems::createNutcrackerItem);
+    public static final DeferredHolder<Item, Item> NUTCRACKER_SPAWN_EGG = ITEMS.register("nutcracker_spawn_egg",
+            () -> new DeferredSpawnEggItem(NUTCRACKER, 0xA61E24, 0xE5C158, new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> ICE_LANTERN_ITEM = ITEMS.register("ice_lantern",
+            () -> new BlockItem(ICE_LANTERN.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, Item> FROSTLIGHT_SHARD = ITEMS.register("frostlight_shard",
+            ModItems::createFrostlightShard);
+    public static final DeferredHolder<Item, Item> BLIZZ_WISP_SPAWN_EGG = ITEMS.register("blizz_wisp_spawn_egg",
+            () -> new DeferredSpawnEggItem(BLIZZ_WISP, 0x3D8AD4, 0xDDF4FF, new Item.Properties()));
 
     public static final DeferredHolder<Item, Item> UNFIRED_CLAY_MUG = ITEMS.register("unfired_clay_mug", ModItems::createUnfiredClayMug);
     public static final DeferredHolder<Item, Item> CERAMIC_MUG = ITEMS.register("ceramic_mug", ModItems::createCeramicMug);
@@ -422,6 +544,58 @@ public class ChristmasSurvivalNeoForge {
     public static final DeferredHolder<Item, Item> RAW_FISH_CUTLETS = ITEMS.register("raw_fish_cutlets", ModItems::createRawFishCutlets);
     public static final DeferredHolder<Item, com.christmassurvival.food.EasternFoodItem> FISH_CUTLETS = ITEMS.register("fish_cutlets", ModItems::createFishCutlets);
 
+    // === Cozy Building, Winter Craft & Survival Loops Items ===
+    public static final DeferredHolder<Item, com.christmassurvival.item.CarvingChiselItem> ICE_CHISEL = ITEMS.register("ice_chisel", ModItems::createIceChisel);
+    public static final DeferredHolder<Item, com.christmassurvival.item.CarvingChiselItem> SNOW_CHISEL = ITEMS.register("snow_chisel", ModItems::createSnowChisel);
+    public static final DeferredHolder<Item, com.christmassurvival.item.AuroraBrushItem> AURORA_BRUSH = ITEMS.register("aurora_brush", com.christmassurvival.item.AuroraBrushItem::new);
+    public static final DeferredHolder<Item, BlockItem> CARVED_ICE_LANTERN_ITEM = ITEMS.register("carved_ice_lantern", () -> new BlockItem(CARVED_ICE_LANTERN.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, com.christmassurvival.item.WinterSculptureItem> ICE_SCULPTURE_ITEM = ITEMS.register("ice_sculpture", () -> new com.christmassurvival.item.WinterSculptureItem(ICE_SCULPTURE.get(), true, new Item.Properties()));
+    public static final DeferredHolder<Item, com.christmassurvival.item.WinterSculptureItem> SNOW_SCULPTURE_ITEM = ITEMS.register("snow_sculpture", () -> new com.christmassurvival.item.WinterSculptureItem(SNOW_SCULPTURE.get(), false, new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> CARVED_ICE_ITEM = ITEMS.register("carved_ice", () -> new BlockItem(CARVED_ICE.get(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, BlockItem> CARVED_SNOW_ITEM = ITEMS.register("carved_snow", () -> new BlockItem(CARVED_SNOW.get(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Item, BlockItem> CHOPPING_BLOCK_ITEM = ITEMS.register("chopping_block", () -> new BlockItem(CHOPPING_BLOCK.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, com.christmassurvival.item.FirewoodItem> SPLIT_FIREWOOD = ITEMS.register("split_firewood", ModItems::createSplitFirewood);
+    public static final DeferredHolder<Item, com.christmassurvival.item.FirewoodItem> SEASONED_FIREWOOD = ITEMS.register("seasoned_firewood", ModItems::createSeasonedFirewood);
+    public static final DeferredHolder<Item, com.christmassurvival.item.SkiPolesItem> SKI_POLES = ITEMS.register("ski_poles", ModItems::createSkiPoles);
+    public static final DeferredHolder<Item, Item> FRIENDLY_SNOWMAN_SPAWN_EGG = ITEMS.register("friendly_snowman_spawn_egg",
+            () -> new DeferredSpawnEggItem(FRIENDLY_SNOWMAN, 0xEFF7FF, 0xDF7126, new Item.Properties()));
+    public static final DeferredHolder<Item, Item> WINTER_PEDDLER_SPAWN_EGG = ITEMS.register("winter_peddler_spawn_egg",
+            () -> new DeferredSpawnEggItem(WINTER_PEDDLER, 0x7C1C24, 0xE2B84A, new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> CLEMENTINE_SAPLING_ITEM = ITEMS.register("clementine_sapling", () -> new BlockItem(CLEMENTINE_SAPLING.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> CLEMENTINE_LEAVES_ITEM = ITEMS.register("clementine_leaves", () -> new BlockItem(CLEMENTINE_LEAVES.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> ICE_CELLAR_BOX_ITEM = ITEMS.register("ice_cellar_box", () -> new BlockItem(ICE_CELLAR_BOX.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> GREENHOUSE_HEATER_ITEM = ITEMS.register("greenhouse_heater", () -> new BlockItem(GREENHOUSE_HEATER.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> BRASS_GRAMOPHONE_ITEM = ITEMS.register("brass_gramophone", () -> new BlockItem(BRASS_GRAMOPHONE.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_SLEIGH_WALTZ = ITEMS.register("music_roll_sleigh_waltz", () -> ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.SLEIGH_WALTZ));
+    public static final DeferredHolder<Item, com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_WINTER_BELL_CAROL = ITEMS.register("music_roll_winter_bell_carol", () -> ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.WINTER_BELL_CAROL));
+    public static final DeferredHolder<Item, com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_SNOWSTORM_LULLABY = ITEMS.register("music_roll_snowstorm_lullaby", () -> ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.SNOWSTORM_LULLABY));
+    public static final DeferredHolder<Item, com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_HEARTH_POLKA = ITEMS.register("music_roll_hearth_polka", () -> ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.HEARTH_POLKA));
+    public static final DeferredHolder<Item, com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_MIDNIGHT_CHIMES = ITEMS.register("music_roll_midnight_chimes", () -> ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.MIDNIGHT_CHIMES));
+    public static final DeferredHolder<Item, com.christmassurvival.item.MusicRollItem> MUSIC_ROLL_TOY_SOLDIER_MARCH = ITEMS.register("music_roll_toy_soldier_march", () -> ModItems.createMusicRoll(com.christmassurvival.music.MusicTrack.TOY_SOLDIER_MARCH));
+    public static final DeferredHolder<Item, Item> MUSIC_DISC_CHRISTMAS_SURVIVAL = ITEMS.register("music_disc_christmas_survival", ModItems::createChristmasSurvivalDisc);
+    public static final DeferredHolder<Item, com.christmassurvival.item.SparklerItem> SPARKLER = ITEMS.register("sparkler", ModItems::createSparkler);
+    public static final DeferredHolder<Item, com.christmassurvival.item.HandWarmerItem> HAND_WARMER = ITEMS.register("hand_warmer", ModItems::createHandWarmer);
+    public static final DeferredHolder<Item, com.christmassurvival.item.ChristmasCrackerItem> CHRISTMAS_CRACKER = ITEMS.register("christmas_cracker", ModItems::createChristmasCracker);
+    public static final DeferredHolder<Item, com.christmassurvival.item.PaperSkyLanternItem> PAPER_SKY_LANTERN = ITEMS.register("paper_sky_lantern", ModItems::createPaperSkyLantern);
+    public static final DeferredHolder<Item, com.christmassurvival.item.HockeyStickItem> HOCKEY_STICK = ITEMS.register("hockey_stick", ModItems::createHockeyStick);
+    public static final DeferredHolder<Item, com.christmassurvival.item.HockeyPuckItem> HOCKEY_PUCK_ITEM = ITEMS.register("hockey_puck", ModItems::createHockeyPuck);
+    public static final DeferredHolder<Item, BlockItem> HOCKEY_GOAL_ITEM = ITEMS.register("hockey_goal", () -> new BlockItem(HOCKEY_GOAL.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> CURLING_HOUSE_ITEM = ITEMS.register("curling_house", () -> new BlockItem(CURLING_HOUSE.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, com.christmassurvival.item.RefereeWhistleItem> REFEREE_WHISTLE = ITEMS.register("referee_whistle", ModItems::createRefereeWhistle);
+    public static final DeferredHolder<Item, com.christmassurvival.item.RinkScraperItem> RINK_SCRAPER = ITEMS.register("rink_scraper", ModItems::createRinkScraper);
+    public static final DeferredHolder<Item, com.christmassurvival.item.CurlingStoneItem> CURLING_STONE_RED = ITEMS.register("curling_stone_red", () -> ModItems.createCurlingStone(0));
+    public static final DeferredHolder<Item, com.christmassurvival.item.CurlingStoneItem> CURLING_STONE_BLUE = ITEMS.register("curling_stone_blue", () -> ModItems.createCurlingStone(1));
+    public static final DeferredHolder<Item, com.christmassurvival.item.WishlistLetterItem> WISHLIST_LETTER = ITEMS.register("wishlist_letter", ModItems::createWishlistLetter);
+    public static final DeferredHolder<Item, com.christmassurvival.item.DeniedLetterItem> DENIED_LETTER = ITEMS.register("denied_letter", ModItems::createDeniedLetter);
+    public static final DeferredHolder<Item, BlockItem> FESTIVE_MAILBOX_ITEM = ITEMS.register("festive_mailbox", () -> new BlockItem(FESTIVE_MAILBOX.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> ADVENT_CALENDAR_ITEM = ITEMS.register("advent_calendar", () -> new BlockItem(ADVENT_CALENDAR.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> MASLENITSA_EFFIGY_ITEM = ITEMS.register("maslenitsa_effigy", () -> new BlockItem(MASLENITSA_EFFIGY.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, Item> RAW_KHOLODETS = ITEMS.register("raw_kholodets", ModItems::createRawKholodets);
+    public static final DeferredHolder<Item, com.christmassurvival.food.EasternFoodItem> KHOLODETS = ITEMS.register("kholodets", ModItems::createKholodets);
+    public static final DeferredHolder<Item, com.christmassurvival.food.EasternFoodItem> STROGANINA = ITEMS.register("stroganina", ModItems::createStroganina);
+    public static final DeferredHolder<Item, Item> PLOMBIR_MIX = ITEMS.register("plombir_mix", ModItems::createPlombirMix);
+    public static final DeferredHolder<Item, com.christmassurvival.food.EasternFoodItem> PLOMBIR = ITEMS.register("plombir", ModItems::createPlombir);
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DECOR_TAB = CREATIVE_TABS.register("decor",
             () -> com.christmassurvival.registry.ModCreativeTabs.buildTab(com.christmassurvival.registry.ModCreativeTabs.DECOR));
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FOOD_TAB = CREATIVE_TABS.register("food",
@@ -473,6 +647,7 @@ public class ChristmasSurvivalNeoForge {
         ModBlockEntities.THERMOMETER = THERMOMETER_BE;
         com.christmassurvival.registry.ModRecipeTypes.PECH = PECH_RECIPE_TYPE;
         com.christmassurvival.registry.ModRecipeTypes.PECH_SERIALIZER = PECH_RECIPE_SERIALIZER;
+        com.christmassurvival.registry.ModCriteriaTriggers.WINTER_EVENT = WINTER_EVENT_TRIGGER;
         com.christmassurvival.registry.ModParticles.BANYA_STEAM = BANYA_STEAM;
         com.christmassurvival.registry.ModParticles.BANYA_SMOKE = BANYA_SMOKE;
         com.christmassurvival.registry.ModParticles.VENIK_LEAF = VENIK_LEAF;
@@ -504,11 +679,79 @@ public class ChristmasSurvivalNeoForge {
         ModBlocks.PLACED_FISH_PIE = PLACED_FISH_PIE;
         ModBlocks.PLACED_JELLIED_FISH = PLACED_JELLIED_FISH;
         ModBlocks.PLACED_FISH_CUTLETS = PLACED_FISH_CUTLETS;
+        ModBlocks.BIRD_FEEDER = BIRD_FEEDER;
+        ModBlocks.ICE_LANTERN = ICE_LANTERN;
+        ModBlocks.CARVED_ICE_LANTERN = CARVED_ICE_LANTERN;
+        ModBlocks.ICE_SCULPTURE = ICE_SCULPTURE;
+        ModBlocks.SNOW_SCULPTURE = SNOW_SCULPTURE;
+        ModBlocks.CARVED_ICE = CARVED_ICE;
+        ModBlocks.CARVED_SNOW = CARVED_SNOW;
+        ModBlocks.CHOPPING_BLOCK = CHOPPING_BLOCK;
+        ModBlocks.FIREWOOD_PILE = FIREWOOD_PILE;
+        ModBlocks.CLEMENTINE_SAPLING = CLEMENTINE_SAPLING;
+        ModBlocks.CLEMENTINE_LEAVES = CLEMENTINE_LEAVES;
+        ModBlocks.ICE_CELLAR_BOX = ICE_CELLAR_BOX;
+        ModBlocks.ICE_CELLAR_PART = ICE_CELLAR_PART;
+        ModBlocks.GREENHOUSE_HEATER = GREENHOUSE_HEATER;
+        ModBlocks.BRASS_GRAMOPHONE = BRASS_GRAMOPHONE;
+        ModBlocks.HOCKEY_GOAL = HOCKEY_GOAL;
+        ModBlocks.CURLING_HOUSE = CURLING_HOUSE;
+        ModBlocks.FESTIVE_MAILBOX = FESTIVE_MAILBOX;
+        ModBlocks.ADVENT_CALENDAR = ADVENT_CALENDAR;
+        ModBlocks.MASLENITSA_EFFIGY = MASLENITSA_EFFIGY;
+        ModBlockEntities.BRASS_GRAMOPHONE = BRASS_GRAMOPHONE_BE;
+        ModBlockEntities.HOCKEY_GOAL = HOCKEY_GOAL_BE;
+        ModBlockEntities.FESTIVE_MAILBOX = FESTIVE_MAILBOX_BE;
+        ModBlockEntities.ADVENT_CALENDAR = ADVENT_CALENDAR_BE;
+        ModBlockEntities.MASLENITSA_EFFIGY = MASLENITSA_EFFIGY_BE;
+        ModEntities.SKY_LANTERN = SKY_LANTERN;
+        ModEntities.HOCKEY_PUCK = HOCKEY_PUCK;
+        ModEntities.CURLING_STONE = CURLING_STONE;
+        ModBlocks.PLACED_STROGANINA = PLACED_STROGANINA;
+        ModBlocks.PLACED_KHOLODETS = PLACED_KHOLODETS;
+        ModBlockEntities.BIRD_FEEDER = BIRD_FEEDER_BE;
+        ModBlockEntities.CARVED_VOXEL = CARVED_VOXEL_BE;
+        ModBlockEntities.PRESET_SCULPTURE = PRESET_SCULPTURE_BE;
+        ModBlockEntities.CHOPPING_BLOCK = CHOPPING_BLOCK_BE;
+        ModBlockEntities.ICE_CELLAR_BOX = ICE_CELLAR_BOX_BE;
+        ModBlockEntities.ICE_CELLAR_PART = ICE_CELLAR_PART_BE;
+        ModBlockEntities.GREENHOUSE_HEATER = GREENHOUSE_HEATER_BE;
+        ModEntities.BULLFINCH = BULLFINCH;
+        ModEntities.REINDEER = REINDEER;
+        ModEntities.DOMOVOI = DOMOVOI;
+        ModEntities.BANNIK = BANNIK;
+        ModEntities.NUTCRACKER = NUTCRACKER;
+        ModEntities.BLIZZ_WISP = BLIZZ_WISP;
+        ModEntities.FRIENDLY_SNOWMAN = FRIENDLY_SNOWMAN;
+        ModEntities.WINTER_PEDDLER = WINTER_PEDDLER;
+        ModItems.BIRD_FEEDER = BIRD_FEEDER_ITEM;
+        ModItems.FESTIVE_FEATHER = FESTIVE_FEATHER;
+        ModItems.BULLFINCH_SPAWN_EGG = BULLFINCH_SPAWN_EGG;
+        ModItems.SHED_ANTLER = SHED_ANTLER;
+        ModItems.REINDEER_SPAWN_EGG = REINDEER_SPAWN_EGG;
+        ModItems.DOMOVOI_SPAWN_EGG = DOMOVOI_SPAWN_EGG;
+        ModItems.BANNIK_SPAWN_EGG = BANNIK_SPAWN_EGG;
+        ModItems.WIND_UP_KEY = WIND_UP_KEY;
+        ModItems.NUTCRACKER = NUTCRACKER_ITEM;
+        ModItems.NUTCRACKER_SPAWN_EGG = NUTCRACKER_SPAWN_EGG;
+        ModItems.ICE_LANTERN = ICE_LANTERN_ITEM;
+        ModItems.FROSTLIGHT_SHARD = FROSTLIGHT_SHARD;
+        ModItems.BLIZZ_WISP_SPAWN_EGG = BLIZZ_WISP_SPAWN_EGG;
         ModBlockEntities.GIFT_BOX = GIFT_BOX_BE;
         ModBlockEntities.PLAYER_GIFT_BOX = PLAYER_GIFT_BOX_BE;
         com.christmassurvival.registry.ModMenus.GIFT_PACKING = GIFT_PACKING_MENU;
         com.christmassurvival.registry.ModMenus.PECH = PECH_MENU;
         com.christmassurvival.registry.ModMenus.ROD_TACKLE = ROD_TACKLE_MENU;
+        com.christmassurvival.registry.ModMenus.SCULPTING = SCULPTING_MENU;
+        com.christmassurvival.registry.ModMenus.ADVENT_CALENDAR = ADVENT_CALENDAR_MENU;
+        ModSounds.MUSIC_SLEIGH_WALTZ = MUSIC_SLEIGH_WALTZ;
+        ModSounds.MUSIC_WINTER_BELL_CAROL = MUSIC_WINTER_BELL_CAROL;
+        ModSounds.MUSIC_SNOWSTORM_LULLABY = MUSIC_SNOWSTORM_LULLABY;
+        ModSounds.MUSIC_HEARTH_POLKA = MUSIC_HEARTH_POLKA;
+        ModSounds.MUSIC_MIDNIGHT_CHIMES = MUSIC_MIDNIGHT_CHIMES;
+        ModSounds.MUSIC_TOY_SOLDIER_MARCH = MUSIC_TOY_SOLDIER_MARCH;
+        ModSounds.MUSIC_CHRISTMAS_SURVIVAL_THEME = MUSIC_CHRISTMAS_SURVIVAL_THEME;
+        ModSounds.MUSIC_DISC_CHRISTMAS_SURVIVAL = MUSIC_DISC_CHRISTMAS_SURVIVAL_SOUND;
         ModBlockEntities.CHRISTMAS_TREE = CHRISTMAS_TREE_BE;
         ModBlockEntities.WALL_LIGHTS = WALL_LIGHTS_BE;
         ModBlockEntities.SNOWLOGGED = SNOWLOGGED_BE;
@@ -567,6 +810,7 @@ public class ChristmasSurvivalNeoForge {
         ModItems.GOLD_WRAPPING_PAPER = GOLD_WRAPPING_PAPER;
         ModItems.CURSED_COAL = CURSED_COAL;
         ModItems.SANTAS_LEDGER = SANTAS_LEDGER;
+        ModItems.WINTER_ALMANAC = WINTER_ALMANAC;
         ModItems.CANDY_CANE = CANDY_CANE;
         ModItems.ICICLE_SWORD = ICICLE_SWORD;
         ModItems.KRAMPUS_HORN = KRAMPUS_HORN;
@@ -671,6 +915,54 @@ public class ChristmasSurvivalNeoForge {
         ModItems.JELLIED_FISH = JELLIED_FISH;
         ModItems.RAW_FISH_CUTLETS = RAW_FISH_CUTLETS;
         ModItems.FISH_CUTLETS = FISH_CUTLETS;
+        ModItems.ICE_CHISEL = ICE_CHISEL;
+        ModItems.SNOW_CHISEL = SNOW_CHISEL;
+        ModItems.AURORA_BRUSH = AURORA_BRUSH;
+        ModItems.CARVED_ICE_LANTERN = CARVED_ICE_LANTERN_ITEM;
+        ModItems.ICE_SCULPTURE = ICE_SCULPTURE_ITEM;
+        ModItems.SNOW_SCULPTURE = SNOW_SCULPTURE_ITEM;
+        ModItems.CARVED_ICE = CARVED_ICE_ITEM;
+        ModItems.CARVED_SNOW = CARVED_SNOW_ITEM;
+        ModItems.CHOPPING_BLOCK = CHOPPING_BLOCK_ITEM;
+        ModItems.SPLIT_FIREWOOD = SPLIT_FIREWOOD;
+        ModItems.SEASONED_FIREWOOD = SEASONED_FIREWOOD;
+        ModItems.SKI_POLES = SKI_POLES;
+        ModItems.FRIENDLY_SNOWMAN_SPAWN_EGG = FRIENDLY_SNOWMAN_SPAWN_EGG;
+        ModItems.WINTER_PEDDLER_SPAWN_EGG = WINTER_PEDDLER_SPAWN_EGG;
+        ModItems.CLEMENTINE_SAPLING = CLEMENTINE_SAPLING_ITEM;
+        ModItems.CLEMENTINE_LEAVES = CLEMENTINE_LEAVES_ITEM;
+        ModItems.ICE_CELLAR_BOX = ICE_CELLAR_BOX_ITEM;
+        ModItems.GREENHOUSE_HEATER = GREENHOUSE_HEATER_ITEM;
+        ModItems.BRASS_GRAMOPHONE = BRASS_GRAMOPHONE_ITEM;
+        ModItems.MUSIC_ROLL_SLEIGH_WALTZ = MUSIC_ROLL_SLEIGH_WALTZ;
+        ModItems.MUSIC_ROLL_WINTER_BELL_CAROL = MUSIC_ROLL_WINTER_BELL_CAROL;
+        ModItems.MUSIC_ROLL_SNOWSTORM_LULLABY = MUSIC_ROLL_SNOWSTORM_LULLABY;
+        ModItems.MUSIC_ROLL_HEARTH_POLKA = MUSIC_ROLL_HEARTH_POLKA;
+        ModItems.MUSIC_ROLL_MIDNIGHT_CHIMES = MUSIC_ROLL_MIDNIGHT_CHIMES;
+        ModItems.MUSIC_ROLL_TOY_SOLDIER_MARCH = MUSIC_ROLL_TOY_SOLDIER_MARCH;
+        ModItems.MUSIC_DISC_CHRISTMAS_SURVIVAL = MUSIC_DISC_CHRISTMAS_SURVIVAL;
+        ModItems.SPARKLER = SPARKLER;
+        ModItems.HAND_WARMER = HAND_WARMER;
+        ModItems.CHRISTMAS_CRACKER = CHRISTMAS_CRACKER;
+        ModItems.PAPER_SKY_LANTERN = PAPER_SKY_LANTERN;
+        ModItems.HOCKEY_STICK = HOCKEY_STICK;
+        ModItems.HOCKEY_PUCK = HOCKEY_PUCK_ITEM;
+        ModItems.HOCKEY_GOAL = HOCKEY_GOAL_ITEM;
+        ModItems.CURLING_HOUSE = CURLING_HOUSE_ITEM;
+        ModItems.REFEREE_WHISTLE = REFEREE_WHISTLE;
+        ModItems.RINK_SCRAPER = RINK_SCRAPER;
+        ModItems.CURLING_STONE_RED = CURLING_STONE_RED;
+        ModItems.CURLING_STONE_BLUE = CURLING_STONE_BLUE;
+        ModItems.WISHLIST_LETTER = WISHLIST_LETTER;
+        ModItems.DENIED_LETTER = DENIED_LETTER;
+        ModItems.FESTIVE_MAILBOX = FESTIVE_MAILBOX_ITEM;
+        ModItems.ADVENT_CALENDAR = ADVENT_CALENDAR_ITEM;
+        ModItems.MASLENITSA_EFFIGY = MASLENITSA_EFFIGY_ITEM;
+        ModItems.RAW_KHOLODETS = RAW_KHOLODETS;
+        ModItems.KHOLODETS = KHOLODETS;
+        ModItems.STROGANINA = STROGANINA;
+        ModItems.PLOMBIR_MIX = PLOMBIR_MIX;
+        ModItems.PLOMBIR = PLOMBIR;
 
         NeoForgeWearables.register(modBus, ITEMS);
 
@@ -678,15 +970,26 @@ public class ChristmasSurvivalNeoForge {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         RECIPE_TYPES.register(modBus);
+        TRIGGER_TYPES.register(modBus);
         MOB_EFFECTS.register(modBus);
         ENTITIES.register(modBus);
         FEATURES.register(modBus);
+
+        // === Structures ===
+        var structures = DeferredRegister.create(Registries.STRUCTURE_TYPE, ChristmasSurvival.MOD_ID);
+        var pieces = DeferredRegister.create(Registries.STRUCTURE_PIECE, ChristmasSurvival.MOD_ID);
+        structures.register(ModStructures.ID, () -> ModStructures.TYPE);
+        pieces.register(ModStructures.ID, () -> ModStructures.PIECE);
+        structures.register(modBus);
+        pieces.register(modBus);
+
         SOUNDS.register(modBus);
         PARTICLES.register(modBus);
         CREATIVE_TABS.register(modBus);
         MENUS.register(modBus);
 
         modBus.addListener(this::registerAttributes);
+        modBus.addListener(this::registerSpawnPlacements);
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
             if (Services.PLATFORM.isModLoaded("accessories")) {
                 com.christmassurvival.compat.accessories.AccessoriesCompat.init();
@@ -726,6 +1029,7 @@ public class ChristmasSurvivalNeoForge {
             com.christmassurvival.karma.KarmaTierSync.clear();
             com.christmassurvival.wearable.WearableEffects.clear();
             com.christmassurvival.thermal.ThermalManager.clear();
+            com.christmassurvival.thermal.GreenhouseManager.clear();
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.ServerChatEvent e) -> {
             ServerPlayer sender = e.getPlayer();
@@ -748,6 +1052,10 @@ public class ChristmasSurvivalNeoForge {
         NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickBlock e) -> {
             net.minecraft.world.InteractionResult res = com.christmassurvival.block.GorkaIceBuilder.onUseBlock(
                     e.getEntity(), e.getLevel(), e.getHand(), e.getHitVec());
+            if (res == net.minecraft.world.InteractionResult.PASS) {
+                res = com.christmassurvival.entity.wildlife.FriendlySnowmanBuilder.onUseBlock(
+                        e.getEntity(), e.getLevel(), e.getHand(), e.getHitVec());
+            }
             if (res != net.minecraft.world.InteractionResult.PASS) {
                 e.setCancellationResult(res);
                 e.setCanceled(true);
@@ -760,6 +1068,27 @@ public class ChristmasSurvivalNeoForge {
         event.put(KRAMPUS.get(), KrampusEntity.createAttributes().build());
         event.put(DED_MOROZ.get(), com.christmassurvival.entity.moroz.DedMorozEntity.createAttributes().build());
         event.put(SNEGUROCHKA.get(), com.christmassurvival.entity.moroz.SnegurochkaEntity.createAttributes().build());
+        event.put(BULLFINCH.get(), com.christmassurvival.entity.wildlife.BullfinchEntity.createAttributes().build());
+        event.put(REINDEER.get(), com.christmassurvival.entity.wildlife.WildReindeerEntity.createAttributes().build());
+        event.put(DOMOVOI.get(), com.christmassurvival.entity.wildlife.HearthSpiritEntity.createAttributes().build());
+        event.put(BANNIK.get(), com.christmassurvival.entity.wildlife.HearthSpiritEntity.createAttributes().build());
+        event.put(NUTCRACKER.get(), com.christmassurvival.entity.wildlife.NutcrackerEntity.createAttributes().build());
+        event.put(BLIZZ_WISP.get(), com.christmassurvival.entity.wildlife.BlizzWispEntity.createAttributes().build());
+        event.put(FRIENDLY_SNOWMAN.get(), com.christmassurvival.entity.wildlife.FriendlySnowmanEntity.createAttributes().build());
+        event.put(WINTER_PEDDLER.get(), com.christmassurvival.entity.WinterPeddlerEntity.createAttributes().build());
+    }
+
+    private void registerSpawnPlacements(net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent event) {
+        event.register(BULLFINCH.get(),
+                net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.christmassurvival.entity.wildlife.BullfinchEntity::checkBullfinchSpawnRules,
+                net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(REINDEER.get(),
+                net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.christmassurvival.entity.wildlife.WildReindeerEntity::checkReindeerSpawnRules,
+                net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {
@@ -844,6 +1173,46 @@ public class ChristmasSurvivalNeoForge {
                     if (ctx.player() instanceof ServerPlayer sp) {
                         ServerPacketHandlers.handleIceFishingReel(sp, payload);
                     }
+                }));
+        registrar.playToServer(com.christmassurvival.network.SelectSculpturePayload.TYPE, com.christmassurvival.network.SelectSculpturePayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) {
+                        ServerPacketHandlers.handleSelectSculpture(sp, payload);
+                    }
+                }));
+        registrar.playToServer(com.christmassurvival.network.SelectPaintPayload.TYPE, com.christmassurvival.network.SelectPaintPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) payload.handle(sp);
+                }));
+        registrar.playToServer(com.christmassurvival.network.CarveVoxelPayload.TYPE, com.christmassurvival.network.CarveVoxelPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) {
+                        com.christmassurvival.item.CarvingChiselItem.applyServerCarve(sp, payload);
+                    }
+                }));
+        registrar.playToClient(com.christmassurvival.network.SyncMusicShowPayload.TYPE, com.christmassurvival.network.SyncMusicShowPayload.STREAM_CODEC,
+                (payload, ctx) -> ClientPacketHandlers.handleSyncMusicShow(payload));
+        registrar.playToClient(com.christmassurvival.network.SyncAdventCalendarPayload.TYPE, com.christmassurvival.network.SyncAdventCalendarPayload.STREAM_CODEC,
+                (payload, ctx) -> ClientPacketHandlers.handleSyncAdventCalendar(payload));
+        registrar.playToClient(com.christmassurvival.network.SyncCelebrationPayload.TYPE, com.christmassurvival.network.SyncCelebrationPayload.STREAM_CODEC,
+                (payload, ctx) -> ClientPacketHandlers.handleSyncCelebration(payload));
+        registrar.playToServer(com.christmassurvival.network.SaveWishlistLetterPayload.TYPE, com.christmassurvival.network.SaveWishlistLetterPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) ServerPacketHandlers.handleSaveWishlistLetter(sp, payload);
+                }));
+        registrar.playToServer(com.christmassurvival.network.AdventCalendarActionPayload.TYPE, com.christmassurvival.network.AdventCalendarActionPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) ServerPacketHandlers.handleAdventCalendarAction(sp, payload);
+                }));
+        registrar.playToClient(com.christmassurvival.network.SyncSportsMatchPayload.TYPE, com.christmassurvival.network.SyncSportsMatchPayload.STREAM_CODEC,
+                (payload, ctx) -> ClientPacketHandlers.handleSyncSportsMatch(payload));
+        registrar.playToServer(com.christmassurvival.network.SportsMatchActionPayload.TYPE, com.christmassurvival.network.SportsMatchActionPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) com.christmassurvival.sports.SportsMatchManager.handleAction(sp, payload.actionId());
+                }));
+        registrar.playToServer(com.christmassurvival.network.HockeyStickSwingPayload.TYPE, com.christmassurvival.network.HockeyStickSwingPayload.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) com.christmassurvival.item.HockeyStickItem.tryShootPuck(sp.level(), sp, payload.slapshot());
                 }));
     }
 
@@ -945,6 +1314,10 @@ public class ChristmasSurvivalNeoForge {
     private void onFurnaceFuel(FurnaceFuelBurnTimeEvent event) {
         if (event.getItemStack().is(CURSED_COAL.get())) {
             event.setBurnTime(1600);
+        } else if (event.getItemStack().is(SPLIT_FIREWOOD.get())) {
+            event.setBurnTime(350);
+        } else if (event.getItemStack().is(SEASONED_FIREWOOD.get())) {
+            event.setBurnTime(550);
         }
     }
 }

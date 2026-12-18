@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ice_cellar_box"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.ice_cellar_crate.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.ice_cellar_crate.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:ice_cellar_box"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/pech_borscht"
+}

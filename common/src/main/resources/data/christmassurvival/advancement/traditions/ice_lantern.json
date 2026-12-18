@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:carved_ice_lantern"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.ice_lantern.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.ice_lantern.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:ice_lantern",
+              "christmassurvival:carved_ice_lantern"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/sculpt_winter_art"
+}

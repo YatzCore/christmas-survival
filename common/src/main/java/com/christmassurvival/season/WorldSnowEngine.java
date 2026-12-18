@@ -23,12 +23,17 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.KelpBlock;
+import net.minecraft.world.level.block.KelpPlantBlock;
+import net.minecraft.world.level.block.SeagrassBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.TallSeagrassBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -388,9 +393,11 @@ public final class WorldSnowEngine {
         // (3) full settle, re-reading the snow on top, so thickening is insulated like on live visits.
         // The ice cells and their inputs are gathered once; step (3) re-reads only the snow on top.
         ChunkIceGrid ice = null;
+        IceField.Stage[] preThinGrid = null;
         if (iceCatchUp) {
             ice = collectChunkIce(level, chunk, data, lightCutoff);
             if (ice != null) {
+                preThinGrid = ice.grid.clone();
                 settleChunkIce(level, chunk, data, ice, IceField.Stage.THIN);
             }
         }
@@ -405,6 +412,22 @@ public final class WorldSnowEngine {
                 applyChunkSnowDirect(level, chunk, worldDepth, targetEpoch, data);
             } else {
                 applyChunkThawDirect(level, chunk, worldDepth, !snowActive, targetEpoch, data);
+            }
+        } else if (snowActive && worldDepth > 0.015f && ice != null && preThinGrid != null) {
+            // Chunk already caught up its snow previously, but new ice cells just froze (e.g. algae holes healing)
+            int minX = chunk.getPos().getMinBlockX();
+            int minZ = chunk.getPos().getMinBlockZ();
+            boolean[][] precipGrid = sampleChunkPrecipGrid(level, chunk, minX, minZ);
+            if (precipGrid != null) {
+                for (int i = 0; i < 256; i++) {
+                    if (preThinGrid[i] == IceField.Stage.WATER && ice.grid[i] != IceField.Stage.WATER) {
+                        int lx = i & 15;
+                        int lz = i >> 4;
+                        if (precipGrid[lx >> 2][lz >> 2]) {
+                            applyColumnSnow(level, chunk, minX + lx, minZ + lz, lx, lz, worldDepth, lightCutoff, true);
+                        }
+                    }
+                }
             }
         }
         if (iceCatchUp) {
@@ -1000,6 +1023,10 @@ public final class WorldSnowEngine {
             belowLayers = SnowIcePhysics.getSnowLayers(belowState);
             if (level.getBrightness(LightLayer.BLOCK, top) >= lightCutoff || HeatMelt.preventsSnow(level, top)) return null;
         }
+        if (isAnyIce(belowState) && (!com.christmassurvival.config.ModConfig.get().snowOnLakeIce
+                || com.christmassurvival.sports.RinkZoneTracker.isProtectedRinkIce(level, top))) {
+            return null;
+        }
         return new ColumnTarget(top, hereState, belowState, belowLayers);
     }
 
@@ -1117,8 +1144,14 @@ public final class WorldSnowEngine {
                 }
                 level.setBlock(pos, Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
             }
-            case THIN -> level.setBlock(pos, ModBlocks.THIN_ICE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
-            case LAKE -> level.setBlock(pos, ModBlocks.LAKE_ICE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+            case THIN -> {
+                trimSubmergedAlgaeBelow(level, pos, chunk.getBlockState(pos));
+                level.setBlock(pos, ModBlocks.THIN_ICE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            case LAKE -> {
+                trimSubmergedAlgaeBelow(level, pos, chunk.getBlockState(pos));
+                level.setBlock(pos, ModBlocks.LAKE_ICE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
         }
         int cx = pos.getX() >> 4;
         int cz = pos.getZ() >> 4;
@@ -1133,13 +1166,69 @@ public final class WorldSnowEngine {
         }
     }
 
+    /** True for submerged aquatic plants (kelp & seagrass) that fill a full water block up to the surface. */
+    public static boolean isSubmergedAlgae(BlockState st) {
+        Block b = st.getBlock();
+        return b instanceof KelpBlock
+                || b instanceof KelpPlantBlock
+                || b instanceof SeagrassBlock
+                || b instanceof TallSeagrassBlock;
+    }
+
+    /** True for source water or submerged algae in source water that should freeze into surface ice. */
+    public static boolean isFreezableWater(BlockState st) {
+        if (st.is(Blocks.WATER)) {
+            return st.getFluidState().isSource();
+        }
+        if (!isSubmergedAlgae(st)) return false;
+        net.minecraft.world.level.material.FluidState fluid = st.getFluidState();
+        return fluid.isSource() && (fluid.is(net.minecraft.tags.FluidTags.WATER)
+                || net.minecraft.world.level.material.Fluids.WATER.isSame(fluid.getType()));
+    }
+
     /**
-     * Field stage of a block: water source, Thin Ice, or Lake Ice; null for anything the field leaves alone.
+     * Returns the safe replacement state for {@code pos.below()} when {@code replaced} is frozen into ice,
+     * or null if no trimming is needed. Prevents tall seagrass lower halves from turning into underwater air
+     * pockets via {@link DoublePlantBlock}'s shape check, and caps kelp stems with a full-age kelp head.
+     */
+    @Nullable
+    public static BlockState trimmedAlgaeStateBelow(BlockState replaced, BlockState below) {
+        Block rep = replaced.getBlock();
+        if (rep instanceof KelpBlock || rep instanceof KelpPlantBlock) {
+            if (below.is(Blocks.KELP_PLANT)) {
+                return Blocks.KELP.defaultBlockState().setValue(KelpBlock.AGE, KelpBlock.MAX_AGE);
+            }
+            if (below.getBlock() instanceof KelpPlantBlock) {
+                return Blocks.WATER.defaultBlockState();
+            }
+        } else if (rep instanceof TallSeagrassBlock) {
+            if (below.is(Blocks.TALL_SEAGRASS)) {
+                return Blocks.SEAGRASS.defaultBlockState();
+            }
+            if (below.getBlock() instanceof TallSeagrassBlock) {
+                return Blocks.WATER.defaultBlockState();
+            }
+        }
+        return null;
+    }
+
+    /** Cleanly trims any multi-block algae stem/base directly beneath {@code pos} before placing ice at {@code pos}. */
+    public static void trimSubmergedAlgaeBelow(ServerLevel level, BlockPos pos, BlockState replaced) {
+        if (!isSubmergedAlgae(replaced)) return;
+        BlockPos belowPos = pos.below();
+        BlockState trimmed = trimmedAlgaeStateBelow(replaced, level.getBlockState(belowPos));
+        if (trimmed != null) {
+            level.setBlock(belowPos, trimmed, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /**
+     * Field stage of a block: freezable water (including surface kelp/seagrass), Thin Ice, or Lake Ice; null for anything the field leaves alone.
      * Cracked Thin Ice is left alone by growth but retreats like Thin Ice after the season ({@code retreat}).
      */
     private static IceField.Stage fieldStage(BlockState st, boolean retreat) {
-        if (st.is(Blocks.WATER)) {
-            return st.getFluidState().isSource() ? IceField.Stage.WATER : null;
+        if (isFreezableWater(st)) {
+            return IceField.Stage.WATER;
         }
         if (st.getBlock() instanceof ThinIceBlock) {
             return IceField.thinIceStage(st.getValue(ThinIceBlock.CRACKS), retreat);
@@ -1159,13 +1248,14 @@ public final class WorldSnowEngine {
         return pos;
     }
 
-    /** The surface cell (water or engine ice, which was water) counts as 1, plus water below it, up to the scan cap. */
+    /** The surface cell (water or engine ice, which was water) counts as 1, plus water/submerged algae below it, up to the scan cap. */
     private static int waterDepth(LevelChunk chunk, BlockPos surface) {
         int depth = 1;
         BlockPos.MutableBlockPos cursor = surface.mutable();
         while (depth < IceField.MAX_DEPTH_SCAN) {
             cursor.move(Direction.DOWN);
-            if (!chunk.getBlockState(cursor).is(Blocks.WATER)) break;
+            BlockState below = chunk.getBlockState(cursor);
+            if (!below.is(Blocks.WATER) && !isSubmergedAlgae(below)) break;
             depth++;
         }
         return depth;
@@ -1429,6 +1519,7 @@ public final class WorldSnowEngine {
                 || state.is(Blocks.DEEPSLATE)
                 || state.is(Blocks.SNOW_BLOCK)
                 || state.is(Blocks.WATER)
+                || isSubmergedAlgae(state)
                 || state.is(Blocks.ICE)
                 || state.is(Blocks.PACKED_ICE)
                 || state.is(Blocks.BLUE_ICE)

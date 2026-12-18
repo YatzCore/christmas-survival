@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:advent_calendar"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.advent_calendar.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.advent_calendar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "advent_door_opened"
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/christmas_cracker"
+}

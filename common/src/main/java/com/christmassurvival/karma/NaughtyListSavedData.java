@@ -34,6 +34,8 @@ public class NaughtyListSavedData extends SavedData {
     private int preludeStage = 0;
     /** Hard winter survival in this world (see /christmas hardmode). */
     private boolean hardMode = false;
+    /** Maslenitsa Grand Spring Thaw active: holds back winter weather & snow until turned off. */
+    private boolean springThawed = false;
 
     /**
      * Global Overworld winter snow cover depth [0.0 .. 4.2]:
@@ -55,8 +57,12 @@ public class NaughtyListSavedData extends SavedData {
     /** Cold accumulation per temperature band (see ColdClimate); null until first load/seed. */
     private float[] coldBands = null;
     private final float[] driftWind = {1.0f, 0.0f};
+    /** Bump when the ice engine expands to new surface types so old worlds re-check settled chunks once. */
+    public static final int CURRENT_ICE_FORMAT_VERSION = 2;
+
     /** Per-chunk ice epoch 0..201, stored unsigned. */
     private final Map<Long, Byte> chunkIceEpochs = new HashMap<>();
+    private int iceFormatVersion = CURRENT_ICE_FORMAT_VERSION;
 
     public static final Factory<NaughtyListSavedData> FACTORY = new Factory<>(
             NaughtyListSavedData::new,
@@ -91,6 +97,15 @@ public class NaughtyListSavedData extends SavedData {
 
     public void setHardMode(boolean on) {
         this.hardMode = on;
+        setDirty();
+    }
+
+    public boolean isSpringThawed() {
+        return springThawed;
+    }
+
+    public void setSpringThawed(boolean thawed) {
+        this.springThawed = thawed;
         setDirty();
     }
 
@@ -235,6 +250,7 @@ public class NaughtyListSavedData extends SavedData {
         tag.putLong("winterArrivalTime", winterArrivalTime);
         tag.putInt("preludeStage", preludeStage);
         tag.putBoolean("hardMode", hardMode);
+        if (springThawed) tag.putBoolean("springThawed", true);
         tag.putFloat("worldSnowDepth", worldSnowDepth);
 
         int count = chunkSnowEpochs.size();
@@ -261,6 +277,7 @@ public class NaughtyListSavedData extends SavedData {
         tag.putFloat("driftWindX", driftWind[0]);
         tag.putFloat("driftWindZ", driftWind[1]);
 
+        tag.putInt("iceFormatVersion", iceFormatVersion);
         int iceCount = chunkIceEpochs.size();
         if (iceCount > 0) {
             long[] keys = new long[iceCount];
@@ -302,6 +319,7 @@ public class NaughtyListSavedData extends SavedData {
             data.lastBlizzardDay = tag.getLong("lastBlizzardDay");
         }
         data.hardMode = tag.getBoolean("hardMode");
+        data.springThawed = tag.getBoolean("springThawed");
         if (tag.contains("winterArrivalTime")) {
             data.winterArrivalTime = tag.getLong("winterArrivalTime");
             data.preludeStage = tag.getInt("preludeStage");
@@ -341,15 +359,22 @@ public class NaughtyListSavedData extends SavedData {
                 data.driftWind[1] = dz;
             }
         }
+        int loadedIceFormat = tag.getInt("iceFormatVersion");
+        boolean wakeOldIce = loadedIceFormat < CURRENT_ICE_FORMAT_VERSION;
+        data.iceFormatVersion = CURRENT_ICE_FORMAT_VERSION;
         if (tag.contains("iceChunkKeys") && tag.contains("iceChunkEpochs")) {
             long[] keys = tag.getLongArray("iceChunkKeys");
             byte[] vals = tag.getByteArray("iceChunkEpochs");
             int len = Math.min(keys.length, vals.length);
             for (int i = 0; i < len; i++) {
                 if (vals[i] != 0) {
-                    data.chunkIceEpochs.put(keys[i], vals[i]);
+                    byte epoch = wakeOldIce ? (byte) com.christmassurvival.season.SnowRules.ICE_EPOCH_WAKE : vals[i];
+                    data.chunkIceEpochs.put(keys[i], epoch);
                 }
             }
+        }
+        if (wakeOldIce && !data.chunkIceEpochs.isEmpty()) {
+            data.setDirty();
         }
         return data;
     }

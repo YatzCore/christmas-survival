@@ -91,10 +91,24 @@ public final class WearableEffects {
             onIce = IceSkates.isOnIce(level, player);
             SKATES_ON_ICE.put(player.getUUID(), onIce);
         }
-        setModifier(player, SKATES_SPEED, onIce ? 0.80 : -0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        if (onIce && player.onGround() && moved > 0.08 && time % 2 == 0) {
-            level.sendParticles(ParticleTypes.SNOWFLAKE, player.getX(), player.getY() + 0.05, player.getZ(),
-                    2, 0.15, 0.02, 0.15, 0.0);
+        setModifier(player, SKATES_SPEED, onIce ? 0.18 : -0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        if (onIce && player.onGround() && moved > 0.08) {
+            // Skates naturally shave away thin 1-layer frost on ice when sprinting/gliding fast!
+            if (player.isSprinting() || moved > 0.35) {
+                BlockPos feet = player.blockPosition();
+                BlockState feetState = level.getBlockState(feet);
+                if (feetState.is(net.minecraft.world.level.block.Blocks.SNOW)
+                        && feetState.getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) == 1
+                        && isIce(level.getBlockState(feet.below()))) {
+                    level.setBlock(feet, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+                    level.sendParticles(ParticleTypes.SNOWFLAKE, feet.getX() + 0.5, feet.getY() + 0.1, feet.getZ() + 0.5,
+                            4, 0.2, 0.05, 0.2, 0.03);
+                }
+            }
+            if (time % 2 == 0) {
+                level.sendParticles(ParticleTypes.SNOWFLAKE, player.getX(), player.getY() + 0.05, player.getZ(),
+                        2, 0.15, 0.02, 0.15, 0.0);
+            }
         }
     }
 
@@ -252,7 +266,8 @@ public final class WearableEffects {
     public static boolean canWalkOnPowderSnow(Entity entity) {
         if (PetGear.walksOnPowderSnow(entity)) return true;
         return entity instanceof LivingEntity living && ModConfig.get().wearableEffectsEnabled
-                && WearableQuery.wears(living, ModWearables.SNOWSHOES);
+                && (WearableQuery.wears(living, ModWearables.SNOWSHOES)
+                || WearableQuery.wears(living, ModWearables.WOODEN_SKIS));
     }
 
     public static boolean dampensVibrations(Entity entity) {
@@ -307,6 +322,9 @@ public final class WearableEffects {
         if (WearableQuery.wears(living, ModWearables.VALENKI)) {
             return 0.0f;
         }
+        if (WearableQuery.wears(living, ModWearables.WOODEN_SKIS)) {
+            return 0.25f;
+        }
         if (!WearableQuery.wears(living, ModWearables.ICE_SKATES)) {
             return 1.0f;
         }
@@ -315,7 +333,9 @@ public final class WearableEffects {
 
     public static boolean snowshoesIgnoreDeepSnow(LivingEntity entity) {
         if (PetGear.ignoresDeepSnow(entity)) return true;
-        return ModConfig.get().wearableEffectsEnabled && WearableQuery.wears(entity, ModWearables.SNOWSHOES);
+        return ModConfig.get().wearableEffectsEnabled
+                && (WearableQuery.wears(entity, ModWearables.SNOWSHOES)
+                || WearableQuery.wears(entity, ModWearables.WOODEN_SKIS));
     }
 
     // ------------------------------------------------------------------ helpers

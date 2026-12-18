@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:oak_venik"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.banya_prorub.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.banya_prorub.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "combo": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "banya_prorub_combo"
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/cut_prorub"
+}

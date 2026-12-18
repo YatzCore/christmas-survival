@@ -33,6 +33,6 @@ public final class WearableClient {
         return new Item[]{ModWearables.UGLY_SWEATER.get(), ModWearables.KNIT_SCARF.get(),
                 ModWearables.MITTENS.get(), ModWearables.JINGLE_COLLAR.get(),
                 ModWearables.DOG_WINTER_PARKA.get(), ModWearables.DOG_HUSKY_VEST.get(),
-                ModWearables.CAT_KNIT_SWEATER.get()};
+                ModWearables.CAT_KNIT_SWEATER.get(), ModWearables.PAPER_PARTY_CROWN.get()};
     }
 }

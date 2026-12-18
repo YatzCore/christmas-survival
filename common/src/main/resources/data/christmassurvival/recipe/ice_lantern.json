@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_nugget"
+    },
+    "S": {
+      "item": "christmassurvival:frostlight_shard"
+    }
+  },
+  "result": {
+    "id": "christmassurvival:ice_lantern",
+    "count": 1
+  }
+}

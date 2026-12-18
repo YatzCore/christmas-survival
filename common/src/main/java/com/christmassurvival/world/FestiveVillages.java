@@ -72,10 +72,44 @@ public final class FestiveVillages {
                 }
             }
         }
-        for (BlockPos bell : bells) plantTree(level, bell, chunkBox, northern, snowy, rand);
+        for (BlockPos bell : bells) {
+            plantTree(level, bell, chunkBox, northern, snowy, rand);
+            if (ModConfig.get().winterPeddlerEnabled && PeddlerCottageBuilder.shouldVillageHaveCottage(level.getSeed(), structureBox)) {
+                tryPlacePeddlerCottage(level, bell, chunkBox, rand);
+            }
+        }
         for (BlockPos door : doors) {
             if (rand.nextFloat() < 0.8f) decorateDoor(level, door, chunkBox, rand);
         }
+    }
+
+    /** Attempts to place a 7x7 Peddler's Cottage & Market Stall in a clear spot inside the bell's chunk. */
+    private static void tryPlacePeddlerCottage(WorldGenLevel level, BlockPos bell, BoundingBox chunkBox, RandomSource rand) {
+        List<BlockPos> spots = new ArrayList<>();
+        int minX = chunkBox.minX() + PeddlerCottageBuilder.HALF_EXTENT;
+        int maxX = chunkBox.maxX() - PeddlerCottageBuilder.HALF_EXTENT;
+        int minZ = chunkBox.minZ() + PeddlerCottageBuilder.HALF_EXTENT;
+        int maxZ = chunkBox.maxZ() - PeddlerCottageBuilder.HALF_EXTENT;
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                if (Math.max(Math.abs(x - bell.getX()), Math.abs(z - bell.getZ())) < 5) continue;
+                for (int dy = -2; dy <= 2; dy++) {
+                    BlockPos cand = new BlockPos(x, bell.getY() + dy, z);
+                    if (PeddlerCottageBuilder.fitsCleanly(level, cand, chunkBox)) {
+                        spots.add(cand);
+                        break;
+                    }
+                }
+            }
+        }
+        if (spots.isEmpty()) return;
+        BlockPos chosen = spots.get(rand.nextInt(spots.size()));
+        int ddx = bell.getX() - chosen.getX();
+        int ddz = bell.getZ() - chosen.getZ();
+        Direction facing = (Math.abs(ddx) >= Math.abs(ddz))
+                ? (ddx >= 0 ? Direction.EAST : Direction.WEST)
+                : (ddz >= 0 ? Direction.SOUTH : Direction.NORTH);
+        PeddlerCottageBuilder.build(level, chosen, facing, FLAGS);
     }
 
     // ---- the tree by the bell -------------------------------------------------------------------------------

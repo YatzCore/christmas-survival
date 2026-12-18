@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:snow_chisel"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.winter_chisel.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.winter_chisel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:snow_chisel",
+              "christmassurvival:ice_chisel"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:traditions/root"
+}

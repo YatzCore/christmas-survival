@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:ushat"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.cut_prorub.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.cut_prorub.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "plunge": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "prorub_plunge"
+      }
+    }
+  },
+  "parent": "christmassurvival:frost/banya_lyogkiy_par"
+}

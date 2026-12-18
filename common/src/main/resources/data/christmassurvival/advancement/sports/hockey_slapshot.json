@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:hockey_puck"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.hockey_slapshot.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.hockey_slapshot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "slap": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "hockey_slapshot"
+      }
+    }
+  },
+  "parent": "christmassurvival:sports/hockey_stick_craft"
+}

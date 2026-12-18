@@ -54,10 +54,41 @@ public class SleighEntity extends SledEntity {
         return HorseTeam.PAIR_MAX_ANIMALS;
     }
 
+    private double reindeerFraction() {
+        List<Entity> team = dogEntities();
+        int total = Math.min(maxTeam(), team.size());
+        if (total <= 0) return 0.0;
+        long reindeer = team.stream().limit(total)
+                .filter(e -> e instanceof com.christmassurvival.entity.wildlife.WildReindeerEntity)
+                .count();
+        return (double) reindeer / total;
+    }
+
+    @Override
+    public float maxUpStep() {
+        float base = super.maxUpStep();
+        double frac = reindeerFraction();
+        return frac > 0.0 ? Math.max(base, (float) (base + 0.25 * frac)) : base;
+    }
+
+    @Override
+    protected double adjustBumpKeep(double baseKeep) {
+        return com.christmassurvival.entity.wildlife.ReindeerRules.stepMomentumKeep(reindeerFraction(), baseKeep);
+    }
+
     @Override
     protected boolean canHitch(Player player, Mob animal) {
-        boolean tamed = animal instanceof AbstractHorse horse && horse.isTamed();
-        boolean owned = animal instanceof AbstractHorse horse && player.getUUID().equals(horse.getOwnerUUID());
+        boolean tamed;
+        boolean owned;
+        if (animal instanceof AbstractHorse horse) {
+            tamed = horse.isTamed();
+            owned = player.getUUID().equals(horse.getOwnerUUID());
+        } else if (animal instanceof com.christmassurvival.entity.wildlife.WildReindeerEntity reindeer) {
+            tamed = reindeer.isTamed();
+            owned = player.getUUID().equals(reindeer.getOwnerUUID());
+        } else {
+            return false;
+        }
         return SleighRules.canHitch(animal.getType(), tamed, owned, animal.isBaby(), animal.isVehicle());
     }
 
@@ -78,7 +109,18 @@ public class SleighEntity extends SledEntity {
                 .limit(maxTeam())
                 .mapToDouble(e -> ((LivingEntity) e).getAttributeValue(Attributes.MOVEMENT_SPEED))
                 .toArray();
-        return HorseTeam.pull(v, HorseTeam.topSpeed(attrs), g.surface(), g.pitch(), attrs.length, teamControls(), boosting);
+        int limited = attrs.length;
+        long reindeerCount = team.stream()
+                .filter(e -> e instanceof LivingEntity)
+                .limit(maxTeam())
+                .filter(e -> e instanceof com.christmassurvival.entity.wildlife.WildReindeerEntity)
+                .count();
+        double reindeerFrac = limited > 0 ? (double) reindeerCount / limited : 0.0;
+        int snowLayers = Math.max(
+                com.christmassurvival.season.SnowIcePhysics.getSnowLayers(level().getBlockState(blockPosition())),
+                com.christmassurvival.season.SnowIcePhysics.getSnowLayers(level().getBlockState(blockPosition().below())));
+        return HorseTeam.pull(v, HorseTeam.topSpeed(attrs), g.surface(), g.pitch(), limited,
+                teamControls(), boosting, reindeerFrac, snowLayers);
     }
 
     @Override

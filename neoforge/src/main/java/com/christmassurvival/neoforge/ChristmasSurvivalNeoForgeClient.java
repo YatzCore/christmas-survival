@@ -28,7 +28,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 public final class ChristmasSurvivalNeoForgeClient {
     private ChristmasSurvivalNeoForgeClient() {}
 
-    @EventBusSubscriber(modid = ChristmasSurvival.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    @EventBusSubscriber(modid = ChristmasSurvival.MOD_ID, value = Dist.CLIENT)
     public static final class ModEvents {
         @SubscribeEvent
         public static void onRegisterParticles(net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) {
@@ -40,6 +40,7 @@ public final class ChristmasSurvivalNeoForgeClient {
         @SubscribeEvent
         public static void onRegisterKeys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
             event.register(com.christmassurvival.client.wearable.WearableKeys.OPEN_SACK);
+            event.register(com.christmassurvival.client.sculpt.PaintPreview.OPEN_PALETTE);
             event.register(com.christmassurvival.client.config.ConfigScreenOpener.OPEN_CONFIG);
             event.register(com.christmassurvival.client.vehicle.VehicleKeys.BOOST);
             event.register(com.christmassurvival.client.vehicle.VehicleKeys.BRAKE);
@@ -52,6 +53,8 @@ public final class ChristmasSurvivalNeoForgeClient {
             event.register(ChristmasSurvivalNeoForge.GIFT_PACKING_MENU.get(), com.christmassurvival.client.gift.GiftPackingScreen::new);
             event.register(ChristmasSurvivalNeoForge.PECH_MENU.get(), com.christmassurvival.client.PechScreen::new);
             event.register(ChristmasSurvivalNeoForge.ROD_TACKLE_MENU.get(), com.christmassurvival.client.fishing.RodTackleScreen::new);
+            event.register(ChristmasSurvivalNeoForge.SCULPTING_MENU.get(), com.christmassurvival.client.sculpt.SculptingScreen::new);
+            event.register(ChristmasSurvivalNeoForge.ADVENT_CALENDAR_MENU.get(), com.christmassurvival.client.AdventCalendarPackScreen::new);
         }
 
         @SubscribeEvent
@@ -78,6 +81,18 @@ public final class ChristmasSurvivalNeoForgeClient {
                     net.minecraft.client.renderer.item.ItemProperties.register(giftBoxItem, ChristmasSurvival.id("wrap"),
                             (stack, level, entity, seed) -> (float) com.christmassurvival.gift.PlayerGiftBoxItem.getPayload(stack).wrapStyle().getIndex());
                 }
+                for (net.minecraft.world.item.Item sculptureItem : new net.minecraft.world.item.Item[]{
+                        ChristmasSurvivalNeoForge.ICE_SCULPTURE_ITEM.get(),
+                        ChristmasSurvivalNeoForge.SNOW_SCULPTURE_ITEM.get()}) {
+                    net.minecraft.client.renderer.item.ItemProperties.register(sculptureItem, ChristmasSurvival.id("motif"),
+                            (stack, level, entity, seed) -> com.christmassurvival.item.WinterSculptureItem.modelPredicate(stack));
+                }
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                        ChristmasSurvivalNeoForge.SPARKLER.get(), ChristmasSurvival.id("lit"),
+                        (stack, level, entity, seed) -> com.christmassurvival.item.SparklerItem.isLit(stack) ? 1f : 0f);
+                net.minecraft.client.renderer.item.ItemProperties.register(
+                        ChristmasSurvivalNeoForge.HAND_WARMER.get(), ChristmasSurvival.id("warm"),
+                        (stack, level, entity, seed) -> com.christmassurvival.item.HandWarmerItem.isWarm(stack) ? 1f : 0f);
                 if (com.christmassurvival.platform.Services.PLATFORM.isModLoaded("accessories")) {
                     com.christmassurvival.compat.accessories.AccessoriesClientCompat.init();
                 }
@@ -120,6 +135,8 @@ public final class ChristmasSurvivalNeoForgeClient {
                 ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.ICE_STOOL.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.ICE_TENT.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.ICE_TENT_PART.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.BIRD_FEEDER.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.ICE_LANTERN.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.FISH_TROPHY_PLAQUE.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.PLACED_UKHA.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.PLACED_CAVIAR_BLINY.get(), RenderType.cutout());
@@ -130,6 +147,30 @@ public final class ChristmasSurvivalNeoForgeClient {
                 ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.WALL_CHRISTMAS_LIGHTS.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.CHRISTMAS_TREE.get(), RenderType.cutout());
                 ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.CHRISTMAS_TREE_PART.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.CARVED_ICE_LANTERN.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.ICE_SCULPTURE.get(), RenderType.translucent());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.SNOW_SCULPTURE.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.CARVED_ICE.get(), RenderType.translucent());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.CHOPPING_BLOCK.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.FIREWOOD_PILE.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.CLEMENTINE_SAPLING.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.CLEMENTINE_LEAVES.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.ICE_CELLAR_BOX.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.ICE_CELLAR_PART.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.GREENHOUSE_HEATER.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.BRASS_GRAMOPHONE.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.HOCKEY_GOAL.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.CURLING_HOUSE.get(), RenderType.cutout());
+                com.christmassurvival.item.AuroraBrushItem.openPalette = com.christmassurvival.client.sculpt.PaintPreview::open;
+                com.christmassurvival.item.RefereeWhistleItem.openScoreboardClient = () ->
+                        net.minecraft.client.Minecraft.getInstance().setScreen(new com.christmassurvival.client.sports.SportsScoreboardScreen());
+                com.christmassurvival.item.HockeyStickItem.onClientShotRelease = () ->
+                        com.christmassurvival.client.sports.HockeyAnimation.triggerShotFollowThrough(true);
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.FESTIVE_MAILBOX.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.ADVENT_CALENDAR.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.MASLENITSA_EFFIGY.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.PLACED_STROGANINA.get(), RenderType.cutout());
+                ItemBlockRenderTypes.setRenderLayer(ChristmasSurvivalNeoForge.PLACED_KHOLODETS.get(), RenderType.cutout());
             });
         }
 
@@ -179,6 +220,22 @@ public final class ChristmasSurvivalNeoForgeClient {
                     com.christmassurvival.client.entity.DedMorozModel::createBodyLayer);
             event.registerLayerDefinition(com.christmassurvival.client.entity.SnegurochkaModel.LAYER_LOCATION,
                     com.christmassurvival.client.entity.SnegurochkaModel::createBodyLayer);
+            event.registerLayerDefinition(com.christmassurvival.client.wildlife.BullfinchModel.LAYER_LOCATION,
+                    com.christmassurvival.client.wildlife.BullfinchModel::createBodyLayer);
+            event.registerLayerDefinition(com.christmassurvival.client.wildlife.WildReindeerModel.LAYER_LOCATION,
+                    com.christmassurvival.client.wildlife.WildReindeerModel::createBodyLayer);
+            event.registerLayerDefinition(com.christmassurvival.client.wildlife.HearthSpiritModel.LAYER_LOCATION,
+                    com.christmassurvival.client.wildlife.HearthSpiritModel::createBodyLayer);
+            event.registerLayerDefinition(com.christmassurvival.client.wildlife.NutcrackerModel.LAYER_LOCATION,
+                    com.christmassurvival.client.wildlife.NutcrackerModel::createBodyLayer);
+            event.registerLayerDefinition(com.christmassurvival.client.wildlife.BlizzWispModel.LAYER_LOCATION,
+                    com.christmassurvival.client.wildlife.BlizzWispModel::createBodyLayer);
+            event.registerLayerDefinition(com.christmassurvival.client.wildlife.FriendlySnowmanModel.LAYER_LOCATION,
+                    com.christmassurvival.client.wildlife.FriendlySnowmanModel::createBodyLayer);
+            event.registerLayerDefinition(com.christmassurvival.client.entity.WinterPeddlerModel.LAYER_LOCATION,
+                    com.christmassurvival.client.entity.WinterPeddlerModel::createBodyLayer);
+            event.registerLayerDefinition(com.christmassurvival.client.entity.VillagerWinterWardrobeLayer.LAYER_LOCATION,
+                    com.christmassurvival.client.entity.VillagerWinterWardrobeLayer::createLayer);
             event.registerLayerDefinition(com.christmassurvival.client.vehicle.TroikaSleighModel.SLEIGH_LAYER,
                     com.christmassurvival.client.vehicle.TroikaMesh::createSleighLayer);
             event.registerLayerDefinition(com.christmassurvival.client.vehicle.TroikaSleighModel.DUGA_LAYER,
@@ -213,6 +270,9 @@ public final class ChristmasSurvivalNeoForgeClient {
                     if (layer != null) ((net.minecraft.client.renderer.entity.LivingEntityRenderer) renderer).addLayer(layer);
                 }
             }
+            if (event.getRenderer(net.minecraft.world.entity.EntityType.VILLAGER) instanceof net.minecraft.client.renderer.entity.VillagerRenderer vr) {
+                vr.addLayer(new com.christmassurvival.client.entity.VillagerWinterWardrobeLayer(vr, models));
+            }
         }
 
         @SuppressWarnings({"unchecked", "rawtypes"})
@@ -224,6 +284,7 @@ public final class ChristmasSurvivalNeoForgeClient {
 
         @SubscribeEvent
         public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
+            event.register(com.christmassurvival.item.AuroraBrushItem::itemColor, ChristmasSurvivalNeoForge.AURORA_BRUSH.get());
             event.register(com.christmassurvival.client.wearable.WearableClient::itemColor,
                     com.christmassurvival.client.wearable.WearableClient.dyeableItems());
             event.register(com.christmassurvival.client.wearable.WearableClient::itemColor, ChristmasSurvivalNeoForge.SLED_ITEM.get(),
@@ -251,12 +312,26 @@ public final class ChristmasSurvivalNeoForgeClient {
             event.registerBlockEntityRenderer(ChristmasSurvivalNeoForge.ICE_TENT_BE.get(), NeoForgeIceTentRenderer::new);
             event.registerBlockEntityRenderer(ChristmasSurvivalNeoForge.FISH_TROPHY_PLAQUE_BE.get(), com.christmassurvival.client.fishing.FishTrophyPlaqueRenderer::new);
             event.registerBlockEntityRenderer(ChristmasSurvivalNeoForge.PLACED_COOKED_FISH_BE.get(), com.christmassurvival.client.fishing.PlacedCookedFishRenderer::new);
+            event.registerBlockEntityRenderer(ChristmasSurvivalNeoForge.CARVED_VOXEL_BE.get(), com.christmassurvival.client.sculpt.CarvedVoxelRenderer::new);
+            event.registerBlockEntityRenderer(ChristmasSurvivalNeoForge.PRESET_SCULPTURE_BE.get(), com.christmassurvival.client.sculpt.PresetSculptureRenderer::new);
+            event.registerBlockEntityRenderer(ChristmasSurvivalNeoForge.CHOPPING_BLOCK_BE.get(), com.christmassurvival.client.sculpt.ChoppingBlockRenderer::new);
             event.registerEntityRenderer(ChristmasSurvivalNeoForge.EVIL_SNOWMAN.get(), EvilSnowmanRenderer::new);
             event.registerEntityRenderer(ChristmasSurvivalNeoForge.EVIL_SNOWBALL.get(), ThrownItemRenderer::new);
             event.registerEntityRenderer(ChristmasSurvivalNeoForge.THROWN_FRUITCAKE.get(), ThrownItemRenderer::new);
             event.registerEntityRenderer(ChristmasSurvivalNeoForge.KRAMPUS.get(), KrampusRenderer::new);
             event.registerEntityRenderer(ChristmasSurvivalNeoForge.DED_MOROZ.get(), com.christmassurvival.client.entity.DedMorozRenderer::new);
             event.registerEntityRenderer(ChristmasSurvivalNeoForge.SNEGUROCHKA.get(), com.christmassurvival.client.entity.SnegurochkaRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.BULLFINCH.get(), com.christmassurvival.client.wildlife.BullfinchRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.REINDEER.get(), com.christmassurvival.client.wildlife.WildReindeerRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.DOMOVOI.get(), com.christmassurvival.client.wildlife.HearthSpiritRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.BANNIK.get(), com.christmassurvival.client.wildlife.HearthSpiritRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.NUTCRACKER.get(), com.christmassurvival.client.wildlife.NutcrackerRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.BLIZZ_WISP.get(), com.christmassurvival.client.wildlife.BlizzWispRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.FRIENDLY_SNOWMAN.get(), com.christmassurvival.client.wildlife.FriendlySnowmanRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.WINTER_PEDDLER.get(), com.christmassurvival.client.entity.WinterPeddlerRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.SKY_LANTERN.get(), com.christmassurvival.client.SkyLanternRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.HOCKEY_PUCK.get(), com.christmassurvival.client.IceSportsRenderers.PuckRenderer::new);
+            event.registerEntityRenderer(ChristmasSurvivalNeoForge.CURLING_STONE.get(), com.christmassurvival.client.IceSportsRenderers.CurlingStoneRenderer::new);
             event.registerEntityRenderer(ChristmasSurvivalNeoForge.MOROZ_TROIKA.get(), com.christmassurvival.client.vehicle.MorozTroikaRenderer::new);
             event.registerEntityRenderer(ChristmasSurvivalNeoForge.SLED.get(), com.christmassurvival.client.vehicle.SledRenderer::new);
             event.registerEntityRenderer(ChristmasSurvivalNeoForge.SLEIGH.get(), context -> new com.christmassurvival.client.vehicle.SleighRenderer<>(context, false));
@@ -268,12 +343,16 @@ public final class ChristmasSurvivalNeoForgeClient {
         }
     }
 
-    @EventBusSubscriber(modid = ChristmasSurvival.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
+    @EventBusSubscriber(modid = ChristmasSurvival.MOD_ID, value = Dist.CLIENT)
     public static final class GameEvents {
         @SubscribeEvent
         public static void onRenderLevelStage(RenderLevelStageEvent event) {
             if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
                 com.christmassurvival.client.garland.HangingGarlandRenderer.renderOpaque(
+                        event.getPoseStack(), event.getCamera(),
+                        net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource(),
+                        event.getPartialTick().getGameTimeDeltaPartialTick(false));
+                com.christmassurvival.client.wearable.SkiAnimation.renderFirstPersonSkis(
                         event.getPoseStack(), event.getCamera(),
                         net.minecraft.client.Minecraft.getInstance().renderBuffers().bufferSource(),
                         event.getPartialTick().getGameTimeDeltaPartialTick(false));
@@ -311,6 +390,7 @@ public final class ChristmasSurvivalNeoForgeClient {
             WinterAmbienceClient.onClientTick();
             com.christmassurvival.client.config.ConfigScreenOpener.onClientTick();
             com.christmassurvival.client.wearable.WearableKeys.onClientTick();
+            com.christmassurvival.client.sculpt.PaintPreview.onClientTick();
             com.christmassurvival.client.vehicle.TrackRenderer.onClientTick();
             com.christmassurvival.client.garland.ClientGarlandState.onClientTick(net.minecraft.client.Minecraft.getInstance());
             com.christmassurvival.client.thermal.ClientThermalState.onClientTick();
@@ -335,7 +415,9 @@ public final class ChristmasSurvivalNeoForgeClient {
             com.christmassurvival.client.thermal.ClientThermalState.clear();
             com.christmassurvival.client.thermal.ClientBanyaState.clear();
             com.christmassurvival.lights.LightShowOverride.clearClient();
+            com.christmassurvival.client.GramophoneSoundInstance.clearAll();
             com.christmassurvival.client.fishing.ClientIceFishingState.clear();
+            com.christmassurvival.client.sports.ClientSportsState.reset();
         }
 
         @SubscribeEvent
@@ -344,6 +426,8 @@ public final class ChristmasSurvivalNeoForgeClient {
             com.christmassurvival.client.thermal.ThermalHudRenderer.render(event.getGuiGraphics());
             com.christmassurvival.client.thermal.BanyaHud.render(event.getGuiGraphics());
             com.christmassurvival.client.fishing.IceFishingHud.render(event.getGuiGraphics());
+            com.christmassurvival.client.sports.SportsHudOverlay.render(event.getGuiGraphics());
+            com.christmassurvival.client.sculpt.PaintPreview.hud(event.getGuiGraphics());
         }
     }
 }

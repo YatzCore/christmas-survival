@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:clementine_sapling"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.greenhouse_starter.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.greenhouse_starter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:clementine_sapling"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/first_warm_boots"
+}

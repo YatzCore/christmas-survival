@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:cursed_coal_gloves"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.tier_war_criminal.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.tier_war_criminal.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "tier": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "tier_war_criminal"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/tier_naughty"
+}

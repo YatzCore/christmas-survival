@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:sugar_cookie"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.first_good_deed.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.first_good_deed.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "good": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "nice_deed_earned"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/root"
+}

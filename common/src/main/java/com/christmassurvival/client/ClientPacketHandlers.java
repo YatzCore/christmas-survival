@@ -90,4 +90,34 @@ public final class ClientPacketHandlers {
     public static void handleSyncIceFishing(com.christmassurvival.network.SyncIceFishingPayload payload) {
         Minecraft.getInstance().execute(() -> com.christmassurvival.client.fishing.ClientIceFishingState.update(payload));
     }
+
+    public static void handleSyncMusicShow(com.christmassurvival.network.SyncMusicShowPayload payload) {
+        Minecraft.getInstance().execute(() -> {
+            com.christmassurvival.lights.LightShowOverride.applyClientMusic(payload);
+            if (payload.active()) {
+                GramophoneSoundInstance.play(payload.sourcePos(), com.christmassurvival.music.MusicTrack.byOrdinal(payload.trackOrdinal()));
+            } else {
+                GramophoneSoundInstance.stopAt(payload.sourcePos());
+            }
+        });
+    }
+
+    public static void handleSyncAdventCalendar(com.christmassurvival.network.SyncAdventCalendarPayload payload) {
+        Minecraft.getInstance().execute(() -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.screen instanceof AdventCalendarScreen acs) {
+                acs.applyUpdate(payload);
+            } else {
+                mc.setScreen(new AdventCalendarScreen(payload));
+            }
+        });
+    }
+
+    public static void handleSyncCelebration(com.christmassurvival.network.SyncCelebrationPayload payload) {
+        Minecraft.getInstance().execute(() -> ChristmasSeason.triggerClientAuroraBoost(payload.auroraBoostTicks()));
+    }
+
+    public static void handleSyncSportsMatch(com.christmassurvival.network.SyncSportsMatchPayload payload) {
+        Minecraft.getInstance().execute(() -> com.christmassurvival.client.sports.ClientSportsState.apply(payload));
+    }
 }

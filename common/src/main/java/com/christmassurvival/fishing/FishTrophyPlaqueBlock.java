@@ -141,6 +141,10 @@ public class FishTrophyPlaqueBlock extends BaseEntityBlock {
         if (!plaque.hasFish() && isMountableFish(stack)) {
             if (!level.isClientSide()) {
                 plaque.setMountedFish(stack);
+                if (com.christmassurvival.registry.ModItems.STURGEON != null
+                        && stack.is(com.christmassurvival.registry.ModItems.STURGEON.get())) {
+                    com.christmassurvival.advancement.WinterEventTrigger.award(player, com.christmassurvival.registry.ModCriteriaTriggers.TROPHY_STURGEON_MOUNTED);
+                }
                 if (!player.getAbilities().instabuild) {
                     stack.shrink(1);
                 }

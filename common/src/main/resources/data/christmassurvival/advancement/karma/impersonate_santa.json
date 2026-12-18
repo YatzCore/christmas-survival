@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:santa_hat"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.impersonate_santa.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.impersonate_santa.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "imp": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "impersonate_santa"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/anti_surveillance"
+}

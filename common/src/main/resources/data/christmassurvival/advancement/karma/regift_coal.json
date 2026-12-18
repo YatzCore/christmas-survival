@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:cursed_coal"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.karma.regift_coal.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.karma.regift_coal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "coal": {
+      "trigger": "christmassurvival:winter_event",
+      "conditions": {
+        "event": "regift_coal"
+      }
+    }
+  },
+  "parent": "christmassurvival:karma/regift_fruitcake"
+}

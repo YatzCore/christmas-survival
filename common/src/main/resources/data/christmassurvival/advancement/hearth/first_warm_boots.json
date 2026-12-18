@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "christmassurvival:valenki"
+    },
+    "title": {
+      "translate": "advancement.christmassurvival.first_warm_boots.title"
+    },
+    "description": {
+      "translate": "advancement.christmassurvival.first_warm_boots.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "christmassurvival:valenki",
+              "christmassurvival:cozy_slippers"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "christmassurvival:hearth/winter_thermometer"
+}

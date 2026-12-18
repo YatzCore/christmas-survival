@@ -2,6 +2,12 @@ package com.christmassurvival.thermal;
 
 import com.christmassurvival.entity.EvilSnowmanEntity;
 import com.christmassurvival.entity.KrampusEntity;
+import com.christmassurvival.entity.wildlife.BlizzWispEntity;
+import com.christmassurvival.entity.wildlife.BullfinchEntity;
+import com.christmassurvival.entity.wildlife.FriendlySnowmanEntity;
+import com.christmassurvival.entity.wildlife.HearthSpiritEntity;
+import com.christmassurvival.entity.wildlife.NutcrackerEntity;
+import com.christmassurvival.entity.wildlife.WildReindeerEntity;
 import com.christmassurvival.vehicle.SledHitch;
 import com.christmassurvival.wearable.PetGear;
 import net.minecraft.tags.EntityTypeTags;
@@ -45,6 +51,12 @@ public final class ThermalExemptions {
                 || entity instanceof Stray
                 || entity instanceof EvilSnowmanEntity
                 || entity instanceof KrampusEntity
+                || entity instanceof BullfinchEntity
+                || entity instanceof FriendlySnowmanEntity
+                || entity instanceof WildReindeerEntity
+                || entity instanceof HearthSpiritEntity
+                || entity instanceof NutcrackerEntity
+                || entity instanceof BlizzWispEntity
                 || entity instanceof Warden
                 || entity instanceof WitherBoss
                 || entity instanceof EnderDragon
