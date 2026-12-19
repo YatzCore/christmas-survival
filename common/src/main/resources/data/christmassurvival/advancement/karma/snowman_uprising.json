@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "christmassurvival:evil_snowball"
+      "id": "minecraft:snowball"
     },
     "title": {
       "translate": "advancement.christmassurvival.karma.snowman_uprising.title"
@@ -15,16 +15,12 @@
     "hidden": false
   },
   "criteria": {
-    "has": {
-      "trigger": "minecraft:inventory_changed",
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "christmassurvival:evil_snowball"
-            ]
-          }
-        ]
+        "entity": {
+          "type": "christmassurvival:evil_snowman"
+        }
       }
     }
   },

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "christmassurvival:player_gift_box"
+      "id": "christmassurvival:paper_gift_box"
     },
     "title": {
       "translate": "advancement.christmassurvival.karma.gift_trap.title"
